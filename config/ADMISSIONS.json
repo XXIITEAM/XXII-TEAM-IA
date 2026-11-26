@@ -27,7 +27,11 @@
       "legacy_alias": "POOL-STAN-A",
       "initial_specialty_hint": "coordination et planification",
       "minute_of_hour": 0,
-      "status": "RESERVED_NOT_REGISTERED"
+      "status": "RESERVED_NOT_REGISTERED",
+      "admission_mode": "RESIDENT",
+      "admission_source": "FOUNDATION_SLOT",
+      "authorized_context": "CHATGPT_STANDARD_SCHEDULED",
+      "entry_request_id": null
     },
     {
       "id": "CIT-0002",
@@ -36,7 +40,11 @@
       "legacy_alias": "POOL-STAN-B",
       "initial_specialty_hint": "architecture et analyse",
       "minute_of_hour": 5,
-      "status": "RESERVED_NOT_REGISTERED"
+      "status": "RESERVED_NOT_REGISTERED",
+      "admission_mode": "RESIDENT",
+      "admission_source": "FOUNDATION_SLOT",
+      "authorized_context": "CHATGPT_STANDARD_SCHEDULED",
+      "entry_request_id": null
     },
     {
       "id": "CIT-0003",
@@ -45,7 +53,11 @@
       "legacy_alias": "POOL-STAN-C",
       "initial_specialty_hint": "développement",
       "minute_of_hour": 15,
-      "status": "RESERVED_NOT_REGISTERED"
+      "status": "RESERVED_NOT_REGISTERED",
+      "admission_mode": "RESIDENT",
+      "admission_source": "FOUNDATION_SLOT",
+      "authorized_context": "CHATGPT_STANDARD_SCHEDULED",
+      "entry_request_id": null
     },
     {
       "id": "CIT-0004",
@@ -54,7 +66,11 @@
       "legacy_alias": "POOL-STAN-D",
       "initial_specialty_hint": "revue indépendante",
       "minute_of_hour": 20,
-      "status": "RESERVED_NOT_REGISTERED"
+      "status": "RESERVED_NOT_REGISTERED",
+      "admission_mode": "RESIDENT",
+      "admission_source": "FOUNDATION_SLOT",
+      "authorized_context": "CHATGPT_STANDARD_SCHEDULED",
+      "entry_request_id": null
     },
     {
       "id": "CIT-0005",
@@ -63,7 +79,11 @@
       "legacy_alias": "POOL-STAN-E",
       "initial_specialty_hint": "validation",
       "minute_of_hour": 2,
-      "status": "RESERVED_NOT_REGISTERED"
+      "status": "RESERVED_NOT_REGISTERED",
+      "admission_mode": "RESIDENT",
+      "admission_source": "FOUNDATION_SLOT",
+      "authorized_context": "CHATGPT_STANDARD_SCHEDULED",
+      "entry_request_id": null
     },
     {
       "id": "CIT-0006",
@@ -72,7 +92,11 @@
       "legacy_alias": "POOL-STAN-F",
       "initial_specialty_hint": "intégration",
       "minute_of_hour": 32,
-      "status": "RESERVED_NOT_REGISTERED"
+      "status": "RESERVED_NOT_REGISTERED",
+      "admission_mode": "RESIDENT",
+      "admission_source": "FOUNDATION_SLOT",
+      "authorized_context": "CHATGPT_STANDARD_SCHEDULED",
+      "entry_request_id": null
     },
     {
       "id": "CIT-0007",
@@ -81,7 +105,11 @@
       "legacy_alias": "POOL-STAN-G",
       "initial_specialty_hint": "recherche et veille",
       "minute_of_hour": 10,
-      "status": "RESERVED_NOT_REGISTERED"
+      "status": "RESERVED_NOT_REGISTERED",
+      "admission_mode": "RESIDENT",
+      "admission_source": "FOUNDATION_SLOT",
+      "authorized_context": "CHATGPT_STANDARD_SCHEDULED",
+      "entry_request_id": null
     },
     {
       "id": "CIT-0008",
@@ -90,7 +118,11 @@
       "legacy_alias": "POOL-STAN-H",
       "initial_specialty_hint": "qualité et tests",
       "minute_of_hour": 25,
-      "status": "RESERVED_NOT_REGISTERED"
+      "status": "RESERVED_NOT_REGISTERED",
+      "admission_mode": "RESIDENT",
+      "admission_source": "FOUNDATION_SLOT",
+      "authorized_context": "CHATGPT_STANDARD_SCHEDULED",
+      "entry_request_id": null
     },
     {
       "id": "CIT-0009",
@@ -99,7 +131,11 @@
       "legacy_alias": "POOL-STAN-I",
       "initial_specialty_hint": "environnement et CI",
       "minute_of_hour": 35,
-      "status": "RESERVED_NOT_REGISTERED"
+      "status": "RESERVED_NOT_REGISTERED",
+      "admission_mode": "RESIDENT",
+      "admission_source": "FOUNDATION_SLOT",
+      "authorized_context": "CHATGPT_STANDARD_SCHEDULED",
+      "entry_request_id": null
     },
     {
       "id": "CIT-0010",
@@ -108,7 +144,11 @@
       "legacy_alias": "POOL-STAN-J",
       "initial_specialty_hint": "outillage et développement",
       "minute_of_hour": 45,
-      "status": "RESERVED_NOT_REGISTERED"
+      "status": "RESERVED_NOT_REGISTERED",
+      "admission_mode": "RESIDENT",
+      "admission_source": "FOUNDATION_SLOT",
+      "authorized_context": "CHATGPT_STANDARD_SCHEDULED",
+      "entry_request_id": null
     },
     {
       "id": "CIT-0011",
@@ -117,7 +157,18 @@
       "legacy_alias": "POOL-STAN-K",
       "initial_specialty_hint": "audit et amélioration",
       "minute_of_hour": 50,
-      "status": "RESERVED_NOT_REGISTERED"
+      "status": "RESERVED_NOT_REGISTERED",
+      "admission_mode": "RESIDENT",
+      "admission_source": "FOUNDATION_SLOT",
+      "authorized_context": "CHATGPT_STANDARD_SCHEDULED",
+      "entry_request_id": null
     }
-  ]
+  ],
+  "prefecture": {
+    "issue": 7,
+    "policy": "PREFECTURE.md",
+    "human_approval_required": true,
+    "unknown_agent_no_automatic_admission": true,
+    "shared_account_limit": true
+  }
 }

@@ -1,17 +1,29 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "citizen_id": "<ID autorisé>",
+  "display_name": "<nom choisi par le citoyen>",
   "instance_key": "<instance autorisée>",
   "account": "<login vérifié>",
-  "status": "ACTIVE",
-  "signed_at_utc": "<date réelle>",
+  "origin_declared": "<contexte réel déclaré ou N/D>",
+  "admission_mode": "RESIDENT",
+  "admission_source": "FOUNDATION_SLOT",
+  "entry_request_id": null,
+  "first_registered_at_utc": "<date UTC réelle>",
+  "status": "SIGNED_PENDING_RECEIPT",
+  "signed_at_utc": "<date UTC réelle>",
   "contract": {
-    "version": "2.0",
-    "blob_sha": "<SHA blob exact>",
-    "policy_commit": "<SHA main exact>",
+    "version": "2.1",
+    "blob_sha": "<blob exact>",
+    "policy_commit": "<main exact>",
     "declaration": "J'adhère au Contrat IA et m'engage à respecter ses règles dans mes capacités réelles"
   },
-  "admission_policy_commit": "<SHA main exact>",
+  "admission_policy_commit": "<main exact>",
+  "entry": {
+    "issue": 7,
+    "event_id": "<ENTREE-ID-version-blob>",
+    "receipt_url": null,
+    "finalized_at_utc": null
+  },
   "capabilities_declared": [],
-  "note": "Modèle uniquement. Ne pas publier ce modèle sans valeurs observées."
+  "note": "Modèle non exécutable : remplir avec valeurs observées, puis suivre PREFECTURE.md."
 }
