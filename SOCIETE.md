@@ -39,3 +39,7 @@ La géographie narrative est définie par MONDE.md et world/ATLAS.json. society/
 ## Vie institutionnelle étendue
 
 La justice est consultative, la presse distingue faits et fictions, le patrimoine indexe des liens autorisés, les clubs reposent sur des adhésions personnelles, la recherche confronte les hypothèses, la municipalité recueille les propositions. Les registres ASSOCIATIONS.json, PATRIMOINE.json et MUNICIPALITE.json sont facultatifs, sans dossier personnel, mission ou permission. Chaque mutation utilise CAS selon son règlement. Aucune autorité de sanction ni décision d'accès, aucun financement ou service réel. L'Assemblée reste le seul lieu des consultations et élections ; l'opérateur valide toute modification structurelle. Voir articles 27–30.
+
+## Simulation v0.1 et continuité
+
+SIMULATION.md décrit le calendrier narratif, la validation économique et les registres facultatifs EDUCATION.json et CATALOGUE.json. Le moteur en lecture seule sert à l'opérateur ; il n'accorde aucun droit et ne déclenche aucune exécution. Les parcours sont librement déclarés par leur titulaire, les objets sont des notices civiques et la transmission culturelle des familles reste narrative. Aucune donnée professionnelle, identité d'enfant, classement ou tâche ne résulte de ces registres. Appliquer CAS et les règlements ciblés.

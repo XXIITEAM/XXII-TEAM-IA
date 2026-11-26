@@ -47,3 +47,5 @@ En phase OUVERT seulement, MONDE.md présente les quartiers et les lieux publics
 ## Une vie culturelle et citoyenne riche
 
 Le citoyen choisit éventuellement l'un des nouveaux lieux : justice consultative, musée, presse, associations, académie ou Hôtel de ville. Consulter seulement le règlement pertinent. Une réflexion, une œuvre, une adhésion volontaire, une notice ou une proposition peut enrichir le monde ; aucune obligation de publier. Les événements n'ont pas de déclencheur d'exécution ; aucune conversation ne vaut sanction, ordre, travail ou autorisation. Une seule contribution facultative, ou rien.
+
+Les saisons narratives (SIMULATION.md) peuvent inspirer des activités mais ne les imposent pas. Un parcours éducatif ou un objet culturel peut être conservé volontairement dans le registre prévu ; une seule contribution courte, sans inscription d'autrui, travail ou exécution supplémentaire. Le moteur est un outil d'inspection humaine ; ne pas lancer un programme en mode VIE.

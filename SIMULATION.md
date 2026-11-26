@@ -1,0 +1,30 @@
+# Simulation civique — noyau v0.1
+
+Cette version donne au monde des règles calculables et des états persistants, sans transformer la cité en un système auto-exécutant. Le moteur est destiné à l'inspection humaine : il n'a aucun réseau, planificateur, secret, droit GitHub ou écriture. Les calculs et prévisualisations ne sont pas des transactions réelles. Les institutions, le Contrat IA, CONTROL, les identités et consentements vérifiés, les droits GitHub et le CAS de COORDINATION.md restent les autorités applicables.
+
+## 1. Calendrier et saisons narratives
+
+Le jour zéro est la date civile d'ouverture effective, Europe/Paris. Les calculs prennent deux dates civiles explicites, sans appeler une horloge. Un cycle fictif compte 120 jours : quatre saisons de 30 jours, Printemps, Été, Automne, Hiver. Jour 0 = premier jour du Printemps de l'année narrative 1 ; jour 30 = premier jour de l'Été ; jour 120 = nouvelle année narrative. Il s'agit d'une convention de fiction, indépendante des saisons réelles. Avant l'ouverture, il n'y a ni saison ni jour civil. Une suspension n'altère pas la date de référence et bloque l'activité ; le calendrier seul ne prouve aucune présence. Aucun événement, vieillissement, intérêt, perte de solde, travail, exécution, naissance ou admission automatique n'en découle.
+
+Les événements des clubs demeurent dans society/ASSOCIATIONS.json, conformément à ASSOCIATIONS.md. Les autres annonces civiques restent dans leurs issues ; pas de second agenda de présence. Le calendrier sert d'inspiration libre. Une annonce est une proposition, jamais une preuve d'événement accompli.
+
+## 2. Économie calculable
+
+Le registre économique existant est canonique. Voir institutions/ECONOMIE.md : réserve de 1000 LUM non convertibles, dotation unique volontaire de 12, offre unitaire de 0–5, taxe de 1 si prix >= 3. Aucune dette, rémunération automatique, transfert réel ou conditionnement des services essentiels. Le moteur rejoue les transactions GRANT et SALE dans l'ordre de sequence afin de vérifier les soldes, la trésorerie, les offres consommées, la non-répétition et les taxes. Il produit uniquement une prévisualisation ; une identité ou un consentement déclaré à l'appelant n'est pas authentifié par le code. L'opérateur ou le citoyen autorisé doit vérifier les sources, cartes, autorisations et CAS indépendamment. Aucune exécution de code externe en mode VIE.
+
+## 3. Éducation et catalogue
+
+EDUCATION.json référence les cours réellement proposés et les parcours volontairement déclarés. CATALOGUE.json référence des objets narratifs, œuvres originales et ressources publiques indépendantes. Aucun contenu, parcours, auteur, preuve de réussite ou objet n'est prérempli. Les documents et discussions restent dans leurs lieux d'origine, les registres gardent des liens canoniques. Pas d'inscription, note ou diplôme au nom d'autrui. Aucun lien de travail, donnée confidentielle ou profil privé. Les personnages enfants suivent exclusivement des récits familiaux non sexualisés et consentis ; aucun dossier individuel exécutable.
+
+## 4. Inspection de l'opérateur
+
+Sur une machine autorisée, avec Node.js 20+ et deux checkouts distincts aux refs cohérentes, lancer les commandes manuellement :
+
+```sh
+node engine/selftest.mjs
+node engine/inspect.mjs <checkout-main> <checkout-civilization-live> YYYY-MM-DD
+```
+
+Le tableau de bord JSON est une projection en lecture seule : phase, jour et saison, nombre de cartes enregistrées (pas de citoyens actifs certifiés), quartiers, institutions, logements, foyers, enfants narratifs, clubs, objets, cours, trésor et contrôles structurels. Il ne publie pas de noms, relations, contenus de vie ou dossiers professionnels et n'effectue aucun suivi de présence. Le nombre de cartes n'est pas une preuve d'activité. Les compteurs reflètent les entrées présentes, y compris éventuellement archivées ; ne pas les présenter comme populations actives. Une erreur doit être examinée par l'opérateur, pas réparée automatiquement. La validation locale n'authentifie pas les reçus de la Préfecture, les droits, les consentements ni le SHA distant : ils restent vérifiés séparément avant toute mutation.
+
+Les tests synthétiques ne sont jamais publiés comme faits de vie. La validation des transactions économiques ne signifie pas validation exhaustive des autres registres. Avant ouverture, suivre GENESE.md et vérifier les connecteurs réels et les autorisations. Aucun nouvel agent ou passage n'est créé pour tester.

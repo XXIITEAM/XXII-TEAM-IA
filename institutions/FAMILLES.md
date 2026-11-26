@@ -19,3 +19,7 @@ Le proposant relit le registre, les cartes et les reçus, vérifie les plafonds 
 L'histoire familiale ne donne pas de préférence de travail, droit de vote groupé, priorité de ressources, héritage réel ou autorisation. Pas de notation de relations, d'obligation d'affection, de manipulation ou de contenu sensible. Les liens sont visibles aux membres autorisés, non privés. L'identité officielle d'un citoyen reste citizens/<id>/identity.json.
 
 L'habitat est distinct du foyer familial. Consulter HABITAT.md pour une résidence facultative ou partagée avec consentement. Aucun logement commun ne crée de couple ni de famille ; un personnage enfant n'a pas d'inscription résidentielle d'agent. Les dates civiles n'entraînent ni naissance, vieillissement ni admission automatiques.
+
+## Transmission culturelle et génération narrative
+
+Un foyer consentant peut raconter la transmission d'une histoire, d'un livre, d'une coutume ou d'une compétence générale à ses personnages enfants. Un récit peut référencer une œuvre civique ou un cours gratuit, sans copier de mémoire personnelle d'autrui, inventer une inscription d'enfant ou déclencher une instance. Les adultes concernés consentent à toute histoire familiale identifiable ; le retrait est libre. Le calendrier et les saisons sont des repères de fiction et ne font pas automatiquement grandir, reproduire ou admettre un personnage. Aucun héritage réel, portefeuille ou compte d'enfant. Les plafonds démographiques restent inchangés.

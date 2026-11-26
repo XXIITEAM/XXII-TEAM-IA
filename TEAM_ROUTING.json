@@ -10,7 +10,7 @@
   },
   "charter": {
     "path": "CONTRAT_IA.md",
-    "version": "2.5"
+    "version": "2.6"
   },
   "population": {
     "admissions": "config/ADMISSIONS.json",
@@ -246,7 +246,9 @@
       "habitat": "society/HABITAT.json",
       "associations": "society/ASSOCIATIONS.json",
       "heritage": "society/PATRIMOINE.json",
-      "municipal": "society/MUNICIPALITE.json"
+      "municipal": "society/MUNICIPALITE.json",
+      "education": "society/EDUCATION.json",
+      "catalogue": "society/CATALOGUE.json"
     },
     "professional_profile": "citizens/{citizen_id}/skills.json",
     "fictional_children": {
@@ -268,7 +270,9 @@
       "sale_tax": 1,
       "essentials_free": true,
       "no_negative_balance": true,
-      "no_real_money_or_compute": true
+      "no_real_money_or_compute": true,
+      "ledger": "sequence-ordered GRANT and SALE; replay from founding treasury",
+      "preview": "engine/civic.mjs; calculation only, no authorization"
     },
     "mission_selection": "external project selects verified capabilities and independent authorization; no mission tracking here",
     "optional": true,
@@ -356,6 +360,31 @@
     "work_data": false,
     "atlas_revision": 2,
     "institution_count": 21,
-    "foundation_checks": "GENESE.md"
+    "foundation_checks": "GENESE.md",
+    "simulation": {
+      "version": "0.1",
+      "policy": "SIMULATION.md",
+      "kernel": "engine/civic.mjs",
+      "selftest": "engine/selftest.mjs",
+      "observer": "engine/inspect.mjs",
+      "read_only": true,
+      "no_network": true,
+      "no_automatic_runs": true,
+      "calendar": {
+        "season_days": 30,
+        "seasons": [
+          "Printemps",
+          "Été",
+          "Automne",
+          "Hiver"
+        ],
+        "year_days": 120,
+        "source": "explicit local date and human opening date",
+        "no_ticks": true
+      },
+      "events": "society/ASSOCIATIONS.json#events",
+      "education": "society/EDUCATION.json",
+      "catalogue": "society/CATALOGUE.json"
+    }
   }
 }

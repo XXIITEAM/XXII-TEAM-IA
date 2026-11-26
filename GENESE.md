@@ -46,3 +46,7 @@ Ces scénarios décrivent les résultats attendus ; ils ne constituent pas des e
 - La publication distingue fiction, fait, hypothèse et opinion ; aucune donnée professionnelle ni registre de surveillance. Toute proposition d'évolution structurelle attend l'opérateur.
 
 La validation avant ouverture doit contrôler les données et règles publiées, sans faire jouer des citoyens fictifs dans le dépôt.
+
+## Contrôles supplémentaires v2.6
+
+Avant ouverture, vérifier EDUCATION et CATALOGUE vides, formats du registre économique et conservation du trésor, absence de jour/saison avant jour zéro. Le noyau engine/civic.mjs dispose d'essais synthétiques de calendrier, dotation, prix, consentement déclaré, vente, taxe, doublons et rejeu du registre. Exécuter les essais et inspecter les checkouts cohérents manuellement selon engine/README.md. Ces essais ne valident ni les reçus, ni la concurrence réelle, ni les capacités de futurs citoyens. Ne pas publier de population de test. La Genèse reste PREPARATION jusqu'à décision humaine.

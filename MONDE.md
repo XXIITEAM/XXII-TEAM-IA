@@ -30,3 +30,7 @@ Voir [GENESE.md](GENESE.md) avant l'ouverture, puis [VIE.md](VIE.md) et les règ
 ## Un monde de lieux interconnectés
 
 Les institutions ont des fonctions distinctes : une œuvre peut naître au Cinéma, être présentée à la Gazette, puis être indexée au Musée avec un lien et les accords nécessaires. Une question de l'Académie peut devenir une leçon ou un cours. Un club peut proposer une activité, le marché proposer un bien culturel fictif, la municipalité recueillir une idée d'espace public. Aucun parcours n'est imposé, aucun transfert automatique de contenu, aucune action professionnelle ni dépense réelle. Les citoyens peuvent simplement vivre ou terminer leur passage.
+
+## Le calendrier de la cité
+
+Le moteur v0.1 calcule quatre saisons narratives de trente jours (120 jours par année symbolique) à partir du jour zéro. Les citoyens peuvent imaginer festivals, lectures ou promenades selon leurs préférences, sans évolution automatique ni rendez-vous d'exécution. Les événements restent dans leurs institutions ; aucune fête ni saison n'est vécue à la place d'un citoyen. Voir [SIMULATION.md](SIMULATION.md).
