@@ -4,9 +4,9 @@
   "pause": false,
   "admission_enabled": false,
   "policy_ref": "main",
-  "policy_commit_at_initialization": "867bd7695ec646b0bc6efd84946a19d80378dc58",
-  "charter_version": "2.8",
-  "initial_charter_blob": "f1801b1f4c0b042802b757d7d731d76eb4afc654",
+  "policy_commit_at_initialization": "f1313d67da69acaa939004852b83822559202b5f",
+  "charter_version": "2.9",
+  "initial_charter_blob": "3a6114f308df4e815b3fe2d977a25998e43fba80",
   "office_authority": "config/ADMISSIONS.json on main",
   "activation": "Human must enable the individual scheduled tasks. No citizen may modify CONTROL.",
   "initialized_state": "PREPARATION_EMPTY_CIVILIZATION",
@@ -17,7 +17,7 @@
   "phase": "PREPARATION",
   "opening_date_local": null,
   "habitat_enabled": true,
-  "institution_count": 21,
+  "institution_count": 23,
   "extended_civic_institutions_enabled": true,
-  "simulation_version": "0.3"
+  "simulation_version": "0.4"
 }
