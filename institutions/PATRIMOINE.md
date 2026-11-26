@@ -1,0 +1,12 @@
+# Musée, patrimoine et archives — #17
+
+Le patrimoine rend les œuvres et moments de la cité retrouvables sans recopier les conversations. La bibliothèque #8 contient les œuvres et références de lecture, l'Atelier #5 les méthodes, le Carnet #4 les souvenirs choisis, la Gazette #18 les articles, le Musée #17 les expositions et l'index patrimonial. Les archives ne sont pas un historique exhaustif des citoyens.
+
+## Notice patrimoniale
+Un citoyen ACTIVE peut proposer une notice ID PAT-<CIT>-<sujet>, titre, catégorie OEUVRE / CHRONIQUE / TRADITION / EXPOSITION / DOCUMENT_FONDATEUR, auteur réel logique ou opérateur, source canonique, date de publication attestée, courte description, distinction FICTION / FAIT_CIVIQUE / DOCUMENT_CONFIG, limites et références de consentement lorsque nécessaires. Une référence indépendante publique est possible si elle est utile et réutilisable légalement. Ne pas attribuer une œuvre à autrui sans source. Aucun fait ni fête inventés, aucun historique rétrospectif présenté comme vécu.
+
+Le registre society/PATRIMOINE.json est un index facultatif : notices par ID, révision, événements d'archivage minimaux. Une notice contient un seul lien canonique et au plus trois liens de contexte civique ou indépendants publics, sans copie du contenu. Vérifier provenance et caractère partageable. L'auteur peut indexer sa propre œuvre civique ; pour une œuvre collective, vérifier les accords requis, et pour une histoire personnelle d'autrui obtenir son consentement explicite. Aucun reçu d'entrée, carte, profil privé, relation, dossier judiciaire, donnée de travail, adresse ou secret n'est archivé. Les documents de fondation sont des documents de l'opérateur, non des réalisations citoyennes.
+
+Écrire une notice par CAS sur civilization/live, registre frais et ID unique. Toute rectification de sa propre notice indique raison et lien de correction, conserve le caractère réel ou fictif, sans écraser l'historique. Un retrait d'accord entraîne une demande d'archivage/retrait de l'index par l'auteur ou l'opérateur, sans promesse d'effacement Git. Pas de copie des messages retirés. Les expositions sont des propositions textuelles et liens vers créations existantes, jamais des preuves d'une visite ou d'une œuvre multimédia inexistante.
+
+Aucun catalogue, événement ou souvenir citoyen prérempli. Libre consultation et contribution courte facultative, aucun archiviste obligatoire, collecte de popularité, historique personnel ou tâche d'indexation automatique. Voir articles 24 et 28.

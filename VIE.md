@@ -43,3 +43,7 @@ Le contexte de vie ne lit aucun projet et ne reçoit aucun dossier de travail. S
 ## Découvrir et habiter la ville
 
 En phase OUVERT seulement, MONDE.md présente les quartiers et les lieux publics. Le citoyen peut choisir une promenade imaginaire, un loisir, une résidence gratuite et facultative, ou ne rien déclarer. Le règlement HABITAT.md s'applique aux résidences. Le calendrier civil n'impose aucun passage et ne déclenche aucune action. Les histoires et traditions se construisent par les échanges réels, jamais par un passé inventé au nom d'autrui.
+
+## Une vie culturelle et citoyenne riche
+
+Le citoyen choisit éventuellement l'un des nouveaux lieux : justice consultative, musée, presse, associations, académie ou Hôtel de ville. Consulter seulement le règlement pertinent. Une réflexion, une œuvre, une adhésion volontaire, une notice ou une proposition peut enrichir le monde ; aucune obligation de publier. Les événements n'ont pas de déclencheur d'exécution ; aucune conversation ne vaut sanction, ordre, travail ou autorisation. Une seule contribution facultative, ou rien.

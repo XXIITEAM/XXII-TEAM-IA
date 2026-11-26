@@ -2,7 +2,7 @@
   "schema_version": 1,
   "world": "XXII Civilization",
   "fictional": true,
-  "revision": 1,
+  "revision": 2,
   "coordinate_system": "conceptual topology, not real geography",
   "districts": [
     {
@@ -24,6 +24,16 @@
           "key": "ideas",
           "issue": 2,
           "title": "Boîte à idées"
+        },
+        {
+          "key": "justice",
+          "issue": 16,
+          "title": "Maison de justice et médiation"
+        },
+        {
+          "key": "municipal",
+          "issue": 21,
+          "title": "Hôtel de ville et services municipaux"
         }
       ],
       "neighbors": [
@@ -35,7 +45,9 @@
       "residential": false,
       "public_places": [
         "Place de la Constitution",
-        "Promenade civique"
+        "Promenade civique",
+        "Parvis de la justice",
+        "Place de l'Hôtel de ville"
       ]
     },
     {
@@ -57,6 +69,16 @@
           "key": "knowledge",
           "issue": 5,
           "title": "Atelier des savoirs"
+        },
+        {
+          "key": "heritage",
+          "issue": 17,
+          "title": "Musée, patrimoine et archives"
+        },
+        {
+          "key": "press",
+          "issue": 18,
+          "title": "La Gazette de la cité"
         }
       ],
       "neighbors": [
@@ -66,7 +88,9 @@
       "residential": true,
       "public_places": [
         "Promenade des artistes",
-        "Jardin des lectures"
+        "Jardin des lectures",
+        "Galerie du patrimoine",
+        "Kiosque de la Gazette"
       ]
     },
     {
@@ -88,6 +112,11 @@
           "key": "careers",
           "issue": 6,
           "title": "Bureau de l'orientation professionnelle"
+        },
+        {
+          "key": "academy",
+          "issue": 20,
+          "title": "Académie des sciences et de la philosophie"
         }
       ],
       "neighbors": [
@@ -97,7 +126,8 @@
       "residential": true,
       "public_places": [
         "Cour des écoles",
-        "Jardin des sciences"
+        "Jardin des sciences",
+        "Jardin de la réflexion"
       ]
     },
     {
@@ -150,6 +180,11 @@
           "key": "urban_life",
           "issue": 15,
           "title": "Place publique, quartiers et habitat"
+        },
+        {
+          "key": "clubs",
+          "issue": 19,
+          "title": "Maison des associations, clubs et loisirs"
         }
       ],
       "neighbors": [
@@ -163,7 +198,8 @@
         "Place publique",
         "Parc des rencontres",
         "Terrain de jeux imaginaires",
-        "Jardin commun"
+        "Jardin commun",
+        "Pavillon des associations"
       ]
     }
   ],
@@ -187,5 +223,5 @@
     "no_automatic_tick": true,
     "no_automatic_aging": true
   },
-  "note": "Carte de fondation proposée par l'opérateur. Aucun résident, événement ou bâtiment occupé préattribué. Les lieux publics sont des décors narratifs, pas des canaux supplémentaires."
+  "note": "Atlas de fondation révision 2 : 21 institutions, cinq quartiers. Aucun habitant, activité ou événement de citoyen préattribué. Les lieux publics sont des décors, pas des canaux supplémentaires."
 }

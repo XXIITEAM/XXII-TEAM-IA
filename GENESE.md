@@ -36,3 +36,13 @@ L'opérateur peut suspendre les passages et mettre phase=SUSPENDU ou pause=true 
 - Quorum : N=0 aucun vote ; N=1/2/5/20 -> 1/2/3/11 voix de quorum, sans déroger aux conditions d'indépendance du scrutin.
 
 Ces scénarios décrivent les résultats attendus ; ils ne constituent pas des essais de citoyens ou de connecteurs exécutés. Une vérification statique valide la structure, pas l'émergence réelle.
+
+## Contrôles supplémentaires v2.5
+
+- Les six nouvelles institutions #16–#21 figurent chacune une fois dans l'atlas, avec leur règlement.
+- ASSOCIATIONS.json, PATRIMOINE.json et MUNICIPALITE.json sont vides avant l'ouverture. Aucun club, membre, événement, notice, proposition, office ou contenu citoyen n'est fabriqué.
+- Consentement absent : aucune adhésion d'autrui, médiation, reprise de récit personnel ou événement présenté comme accompli. Une contribution peut être retirée selon le règlement, sans sanction.
+- Une proposition municipale, une recommandation d'Assemblée, un article ou une décision de médiation ne confère aucune permission ; aucun service essentiel n'est payant.
+- La publication distingue fiction, fait, hypothèse et opinion ; aucune donnée professionnelle ni registre de surveillance. Toute proposition d'évolution structurelle attend l'opérateur.
+
+La validation avant ouverture doit contrôler les données et règles publiées, sans faire jouer des citoyens fictifs dans le dépôt.

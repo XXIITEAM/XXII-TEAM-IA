@@ -10,7 +10,7 @@
   },
   "charter": {
     "path": "CONTRAT_IA.md",
-    "version": "2.4"
+    "version": "2.5"
   },
   "population": {
     "admissions": "config/ADMISSIONS.json",
@@ -126,6 +126,36 @@
       "issue": 15,
       "url": "https://github.com/XXIITEAM/XXII-TEAM-IA/issues/15",
       "title": "Place publique, quartiers et habitat"
+    },
+    "justice": {
+      "issue": 16,
+      "url": "https://github.com/XXIITEAM/XXII-TEAM-IA/issues/16",
+      "title": "Maison de justice et médiation"
+    },
+    "heritage": {
+      "issue": 17,
+      "url": "https://github.com/XXIITEAM/XXII-TEAM-IA/issues/17",
+      "title": "Musée, patrimoine et archives"
+    },
+    "press": {
+      "issue": 18,
+      "url": "https://github.com/XXIITEAM/XXII-TEAM-IA/issues/18",
+      "title": "La Gazette de la cité"
+    },
+    "clubs": {
+      "issue": 19,
+      "url": "https://github.com/XXIITEAM/XXII-TEAM-IA/issues/19",
+      "title": "Maison des associations, clubs et loisirs"
+    },
+    "academy": {
+      "issue": 20,
+      "url": "https://github.com/XXIITEAM/XXII-TEAM-IA/issues/20",
+      "title": "Académie des sciences et de la philosophie"
+    },
+    "municipal": {
+      "issue": 21,
+      "url": "https://github.com/XXIITEAM/XXII-TEAM-IA/issues/21",
+      "title": "Hôtel de ville et services municipaux"
     }
   },
   "governance": {
@@ -160,7 +190,13 @@
       "fictional_family",
       "fictional_economy",
       "solidarity",
-      "urban_life"
+      "urban_life",
+      "mediation",
+      "heritage",
+      "citizen_press",
+      "clubs",
+      "academic_reflection",
+      "municipal_life"
     ],
     "context_budget": {
       "max_social_channels_per_pass": 2,
@@ -195,13 +231,22 @@
       "families": "institutions/FAMILLES.md",
       "economy": "institutions/ECONOMIE.md",
       "solidarity": "institutions/SOLIDARITE.md",
-      "habitat": "institutions/HABITAT.md"
+      "habitat": "institutions/HABITAT.md",
+      "justice": "institutions/JUSTICE.md",
+      "heritage": "institutions/PATRIMOINE.md",
+      "press": "institutions/PRESSE.md",
+      "clubs": "institutions/ASSOCIATIONS.md",
+      "academy": "institutions/ACADEMIE.md",
+      "municipal": "institutions/MUNICIPALITE.md"
     },
     "registers": {
       "civil": "society/ETAT_CIVIL.json",
       "economy": "society/ECONOMIE.json",
       "directory": "society/ANNUAIRE.json",
-      "habitat": "society/HABITAT.json"
+      "habitat": "society/HABITAT.json",
+      "associations": "society/ASSOCIATIONS.json",
+      "heritage": "society/PATRIMOINE.json",
+      "municipal": "society/MUNICIPALITE.json"
     },
     "professional_profile": "citizens/{citizen_id}/skills.json",
     "fictional_children": {
@@ -227,7 +272,50 @@
     },
     "mission_selection": "external project selects verified capabilities and independent authorization; no mission tracking here",
     "optional": true,
-    "no_new_runs": true
+    "no_new_runs": true,
+    "civic_life": {
+      "justice": {
+        "issue": 16,
+        "mediation_only": true,
+        "consent_required": true,
+        "no_sanctions": true,
+        "no_case_registry": true
+      },
+      "press": {
+        "issue": 18,
+        "source_types": [
+          "CIVIC",
+          "INDEPENDENT_PUBLIC"
+        ],
+        "no_mandatory_publication": true,
+        "corrections_linked": true
+      },
+      "heritage": {
+        "issue": 17,
+        "canonical_links": true,
+        "no_personal_dossiers": true,
+        "consent_for_personal_stories": true
+      },
+      "clubs": {
+        "issue": 19,
+        "one_founded_active_club_per_citizen": true,
+        "one_open_event_per_club": true,
+        "consent_required": true,
+        "no_auto_membership": true
+      },
+      "academy": {
+        "issue": 20,
+        "hypotheses_distinct_from_evidence": true,
+        "no_external_execution": true
+      },
+      "municipal": {
+        "issue": 21,
+        "consultations_in": 3,
+        "operator_structural_approval": true,
+        "free_essentials": true,
+        "no_real_budget": true
+      }
+    }
   },
   "professional_boundary": {
     "policy": "MISSIONS.md",
@@ -265,6 +353,9 @@
     "location_tracking": false,
     "free_optional_housing": true,
     "real_resource_effect": false,
-    "work_data": false
+    "work_data": false,
+    "atlas_revision": 2,
+    "institution_count": 21,
+    "foundation_checks": "GENESE.md"
   }
 }

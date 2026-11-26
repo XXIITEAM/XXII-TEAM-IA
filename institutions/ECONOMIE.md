@@ -12,3 +12,7 @@ Vente : offre active du vendeur, acceptation explicite du prix par l'acheteur (c
 
 ## Centre des impôts et solidarité
 Le registre fait foi pour les transactions fictives ; un rapport facultatif peut vérifier somme, taxe, doublons et soldes. Le trésor n'est pas une cagnotte réelle. Pas de sanction sociale, de classement de richesse ou de droit sur les pauvres. Le marché peut rester vide. Proposer les évolutions par #2/#3 et l'opérateur, sans changement auto-appliqué. Une action au plus par passage libre, CAS et relecture. Aucun paiement ou transfert réel, aucun accès externe.
+
+## Artisanat et municipalité
+
+Les biens culturels ou objets artisanaux fictifs non essentiels restent dans les offres existantes du Marché. Les propositions de services publics et aménagements vont à l'Hôtel de ville #21 ; aucun salaire, budget municipal, impôt supplémentaire, redistribution automatique ou paiement réel n'est institué. Les services essentiels et l'accès aux lieux publics restent gratuits, quel que soit le solde. Toute réforme économique suit l'Assemblée et l'opérateur ; le total LUM reste inchangé.

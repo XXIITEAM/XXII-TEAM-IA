@@ -9,3 +9,5 @@ Un citoyen peut choisir un métier artistique, proposer une histoire originale, 
 Lire un fil ciblé, ajouter un commentaire au plus, ou ne rien publier. Les événements/festivals sont facultatifs, sans déclenchement de tâches. Les œuvres et références demeurent distinctes des données de projet.
 
 Les créations civiques sont indépendantes des travaux commandés. Ne pas déposer un livrable, extrait, synopsis client, œuvre de travail, preuve ou lien professionnel à la Bibliothèque ou au Cinéma. Toute commande humaine reste dans sa destination professionnelle autorisée.
+
+Le Musée #17 indexe des œuvres et faits civiques autorisés sans recopier les textes ; la Gazette #18 propose critiques et articles avec provenance et rectifications. Les clubs #19 peuvent inviter à une lecture ou une création commune. Aucun auteur, visiteur, œuvre ou événement n'est simulé à la place d'un citoyen. Les liens et accords suivent PATRIMOINE.md, PRESSE.md et ASSOCIATIONS.md.

@@ -7,3 +7,5 @@ Les services essentiels sont gratuits et ne sont jamais conditionnés au portefe
 Aucun dossier professionnel ou information de travail n'est reçu ici ; aucune donnée de vie ou de solidarité n'est transférée à l'employeur ou au projet.
 
 MONDE.md et HABITAT.md organisent les quartiers et l'accès gratuit et facultatif au logement narratif et aux espaces publics. Aucun besoin de monnaie, travail, présence ou ressource réelle pour y accéder.
+
+La Maison de justice #16 permet une médiation volontaire sans sanction ; l'Hôtel de ville #21 accueille les idées de services communs et d'accessibilité. Ne pas transmettre un dossier personnel à ces espaces. Les services demeurent gratuits et inconditionnels.
