@@ -1,0 +1,41 @@
+import {worldErrors,dashboardProjection} from "./world.mjs";
+
+function worldSelftest(){
+ const cases=[],test=(name,f)=>{try{cases.push({name,pass:f()===true})}catch(e){cases.push({name,pass:false,error:String(e)})}};
+ const repo="example/civ",A="CIT-9001",B="CIT-9002",ref=(i,n)=>"https://github.com/"+repo+"/issues/"+i+"#issuecomment-"+n;
+ const atlas={world:"XXII",districts:[{id:"JARDINS",name:"Jardins",residential:true,institutions:[{title:"Parc",issue:15}],public_places:["Parc"]}]};
+ const nature={schema_version:1,revision:0,gardens:{}},traditions={schema_version:1,revision:0,customs:{}},thought={schema_version:1,revision:0,questions:{},contributions:{}};
+ const garden={author_id:A,district_id:"JARDINS",title:"Jardin de lecture",description:"Décor fictif",status:"IDEA",source_ref:ref(15,1)};
+ const custom={author_id:A,title:"Lecture commune",description:"Une invitation libre",season:"Printemps",status:"PROPOSED",proposal_ref:ref(4,1),practice_ref:null};
+ const question={author_id:A,title:"Qu'est-ce qu'une preuve ?",status:"OPEN",source_ref:ref(20,1)};
+ const argument={author_id:B,question_id:"REFL-Q",kind:"OBJECTION",source_ref:ref(20,2),responds_to:null};
+ const n={...nature,gardens:{"JAR-A":garden}},t={...traditions,customs:{"TRAD-A":custom}},q={...thought,questions:{"REFL-Q":question},contributions:{"ARG-A":argument}};
+ const err=(nn=n,tt=t,qq=q)=>worldErrors(nn,tt,qq,atlas,repo);
+ test("empty foundation",()=>err(nature,traditions,thought).length===0);
+ test("valid world",()=>err().length===0);
+ test("unknown district",()=>err({...n,gardens:{"JAR-A":{...garden,district_id:"UNKNOWN"}}}).includes("GARDEN_INVALID"));
+ test("professional link",()=>err({...n,gardens:{"JAR-A":{...garden,source_ref:"https://github.com/example/work/issues/15#issuecomment-1"}}}).includes("GARDEN_INVALID"));
+ test("duplicate garden",()=>err({...n,gardens:{...n.gardens,"JAR-B":{...garden,source_ref:ref(15,2)}}}).includes("MULTIPLE_GARDEN_IDEAS"));
+ test("fictional child garden",()=>err({...n,gardens:{"JAR-A":{...garden,author_id:"FIC-ENF-X"}}}).includes("GARDEN_INVALID"));
+ test("wrong season",()=>err(n,{...t,customs:{"TRAD-A":{...custom,season:"REAL"}}}).includes("TRADITION_INVALID"));
+ test("false practiced",()=>err(n,{...t,customs:{"TRAD-A":{...custom,status:"PRACTICED"}}}).includes("TRADITION_UNATTESTED"));
+ test("practice source",()=>err(n,{...t,customs:{"TRAD-A":{...custom,status:"PRACTICED",practice_ref:ref(4,2)}}}).length===0);
+ test("same receipt",()=>err(n,{...t,customs:{"TRAD-A":{...custom,status:"PRACTICED",practice_ref:custom.proposal_ref}}}).includes("TRADITION_UNATTESTED"));
+ test("unknown question",()=>err(n,t,{...q,contributions:{"ARG-A":{...argument,question_id:"REFL-MISSING"}}}).includes("ARGUMENT_INVALID"));
+ test("self reply",()=>err(n,t,{...q,contributions:{"ARG-A":{...argument,responds_to:"ARG-A"}}}).includes("ARGUMENT_REFERENCE"));
+ test("valid reply",()=>err(n,t,{...q,contributions:{...q.contributions,"ARG-B":{...argument,author_id:A,source_ref:ref(20,3),responds_to:"ARG-A"}}}).length===0);
+ test("cyclic replies",()=>err(n,t,{...q,contributions:{"ARG-A":{...argument,responds_to:"ARG-B"},"ARG-B":{...argument,source_ref:ref(20,3),responds_to:"ARG-A"}}}).includes("ARGUMENT_CYCLE"));
+ test("revise other author",()=>err(n,t,{...q,contributions:{...q.contributions,"ARG-B":{...argument,author_id:A,kind:"REVISION",source_ref:ref(20,3),responds_to:"ARG-A"}}}).includes("REVISION_OTHER_AUTHOR"));
+ test("revise own argument",()=>err(n,t,{...q,contributions:{...q.contributions,"ARG-B":{...argument,kind:"REVISION",source_ref:ref(20,3),responds_to:"ARG-A"}}}).length===0);
+ test("duplicate source",()=>err(n,t,{...q,contributions:{...q.contributions,"ARG-B":{...argument}}}).includes("WORLD_REF_REUSED"));
+ test("unknown register",()=>worldErrors(null,t,q,atlas,repo).includes("WORLD_REGISTRY_STRUCTURE"));
+ const snapshot={atlas,registries:{"society/HABITAT.json":{residences:{"LOG-CIT-9001":{district_id:"JARDINS",status:"ACTIVE",name:"private example"}}},"society/NATURE.json":n,"society/TRADITIONS.json":t,"society/REFLEXIONS.json":q}};
+ const o={phase:"OUVERT",calendar:{day:0},registeredCards:1,residences:1,households:0,fictionalChildren:0,clubs:0,culturalItems:0,courses:0,games:0,collaborativeWorks:0,treasuryLUM:1000,validation:{ok:true,fail:[]}};
+ const view=dashboardProjection(snapshot,o);
+ test("aggregate counts",()=>view.districts[0].registeredActiveResidences===1&&view.counts.gardenIdeas===1&&view.counts.reflectionQuestions===1);
+ test("no personal export",()=>!JSON.stringify(view).includes("CIT-9001")&&!JSON.stringify(view).includes("private example"));
+ return {passed:cases.filter(x=>x.pass).length,total:cases.length,cases};
+}
+const report=worldSelftest();
+console.log(JSON.stringify(report,null,2));
+if(report.passed!==report.total)process.exitCode=1;
