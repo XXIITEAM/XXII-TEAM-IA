@@ -1,0 +1,38 @@
+import {tally,governanceErrors} from "./governance.mjs";
+function govSelftest(){
+ const cases=[],test=(name,f)=>{try{cases.push({name,pass:f()===true})}catch(e){cases.push({name,pass:false,error:String(e)})}};
+ const repo="example/civ",A="CIT-9001",B="CIT-9002",C="CIT-9003",D="CIT-9004",E="CIT-9005",ref=n=>"https://github.com/"+repo+"/issues/3#issuecomment-"+n,open="2026-01-03T00:00:00Z",close="2026-01-04T00:00:00Z";
+ const d={kind:"CONSULTATION",roster:[A,B,C,D,E],chair_id:A,auditor_id:B,opening_ref:ref(1),voting_opens_at:open,voting_closes_at:close,nominations_open_at:null,round:null,candidate_refs:null,parent_id:null,options:["OUI","NON"],ballots:{},status:"OPEN",closed_at:null,audit_ref:null,result:null};
+ const vote=(id,n,choice,replaces=null)=>({citizen_id:id,sequence:n,choice,source_ref:ref(10+n),cast_at:"2026-01-03T12:00:00Z",replaces});
+ const ballots={"VOTE-A":vote(A,1,"OUI"),"VOTE-C":vote(C,2,"OUI"),"VOTE-D":vote(D,3,"BLANC")};
+ const valid={...d,ballots};
+ const result=tally(valid,repo,close);
+ test("quorum scales",()=>[1,2,5,20,50].every(n=>Math.floor(n/2)+1===[1,2,3,11,26][[1,2,5,20,50].indexOf(n)]));
+ test("no votes",()=>tally(d,repo,close).outcome==="NO_QUORUM");
+ test("blank counts for quorum",()=>result.ok&&result.turnout===3&&result.blank===1&&result.expressed===2&&result.selection==="OUI"&&result.authorization===false);
+ test("before close",()=>tally(valid,repo,"2026-01-03T13:00:00Z").outcome==="IN_PROGRESS");
+ test("vote correction",()=>tally({...valid,ballots:{...ballots,"VOTE-C2":vote(C,4,"NON","VOTE-C")}},repo,close).outcome==="NO_MAJORITY");
+ test("duplicate ballot without correction",()=>!tally({...valid,ballots:{...ballots,"VOTE-C2":vote(C,4,"NON")}},repo,close).ok);
+ test("outsider ballot",()=>!tally({...valid,ballots:{...ballots,"VOTE-X":vote("CIT-9999",4,"NON")}},repo,close).ok);
+ test("invalid vote sequence",()=>!tally({...valid,ballots:{"VOTE-A":vote(A,2,"OUI")}},repo,close).ok);
+ test("chair not auditor",()=>!tally({...valid,auditor_id:A},repo,close).ok);
+ test("minimum consultation window",()=>!tally({...valid,voting_closes_at:"2026-01-03T23:59:00Z"},repo,close).ok);
+ test("invalid date",()=>!tally({...valid,voting_closes_at:"2026-02-30T00:00:00Z"},repo,close).ok);
+ test("late ballot",()=>!tally({...valid,ballots:{...ballots,"VOTE-B":{...vote(B,4,"OUI"),cast_at:"2026-01-04T00:01:00Z"}}},repo,"2026-01-04T01:00:00Z").ok);
+ test("false receipt",()=>!tally({...valid,ballots:{"VOTE-A":{...vote(A,1,"OUI"),source_ref:"https://github.com/example/work/issues/3#issuecomment-11"}}},repo,close).ok);
+ const closed={...valid,status:"CLOSED",closed_at:close,audit_ref:ref(99),result:{outcome:result.outcome,selection:result.selection,runoff:result.runoff}};
+ test("closed result",()=>tally(closed,repo,close).ok);
+ test("fabricated result",()=>!tally({...closed,result:{...closed.result,selection:"NON"}},repo,close).ok);
+ const el={...d,kind:"DELEGATE",round:1,nominations_open_at:"2026-01-01T00:00:00Z",voting_closes_at:"2026-01-05T00:00:00Z",options:[C,D,E],candidate_refs:{[C]:ref(2),[D]:ref(3),[E]:ref(4)},ballots:{"VOTE-A":vote(A,1,C),"VOTE-B":vote(B,2,D),"VOTE-D":vote(D,3,D),"VOTE-E":vote(E,4,C),"VOTE-C":vote(C,5,E)}};
+ test("delegate runoff",()=>{const t=tally(el,repo,el.voting_closes_at);return t.ok&&t.outcome==="RUNOFF_REQUIRED"&&t.runoff.join("|")===[C,D].join("|")});
+ test("chair candidate prohibited",()=>!tally({...el,options:[A,D,E],candidate_refs:{[A]:ref(2),[D]:ref(3),[E]:ref(4)}},repo,el.voting_closes_at).ok);
+ test("nomination duration",()=>!tally({...el,nominations_open_at:"2026-01-02T00:00:00Z"},repo,el.voting_closes_at).ok);
+ test("three way tie no arbitrary selection",()=>tally({...el,ballots:{"VOTE-A":vote(A,1,C),"VOTE-B":vote(B,2,D),"VOTE-D":vote(D,3,E)}},repo,el.voting_closes_at).outcome==="NO_MAJORITY");
+ test("single candidate no expressed vote",()=>tally({...el,options:[C],candidate_refs:{[C]:ref(2)},ballots:{"VOTE-A":vote(A,1,"BLANC"),"VOTE-B":vote(B,2,"BLANC"),"VOTE-D":vote(D,3,"ABSTENTION")}},repo,el.voting_closes_at).outcome==="NO_EXPRESSED");
+ const registry={schema_version:1,revision:0,deliberations:{}};
+ test("empty governance",()=>governanceErrors(registry,repo).length===0);
+ test("closed registry",()=>governanceErrors({...registry,deliberations:{"DEL-A":closed}},repo).length===0);
+ test("duplicate open consultation",()=>governanceErrors({...registry,deliberations:{"DEL-A":d,"DEL-B":{...d,opening_ref:ref(100)}}},repo).includes("MULTIPLE_OPEN_DELIBERATIONS"));
+ return {passed:cases.filter(x=>x.pass).length,total:cases.length,cases};
+}
+const report=govSelftest();console.log(JSON.stringify(report,null,2));if(report.passed!==report.total)process.exitCode=1;
