@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "fictional": true,
+  "currency": "LUM",
+  "revision": 0,
+  "total_supply": 1000,
+  "treasury": 1000,
+  "wallets": {},
+  "shops": {},
+  "offers": {},
+  "transactions": {},
+  "note": "Monnaie non convertible ; aucune valeur réelle ; aucune dotation avant choix individuel."
+}

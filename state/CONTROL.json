@@ -5,12 +5,13 @@
   "admission_enabled": true,
   "mission_intake_enabled": true,
   "policy_ref": "main",
-  "policy_commit_at_initialization": "a66fc795e65147d49b0a0bcc5ed3922ee706cd70",
-  "charter_version": "2.1",
-  "initial_charter_blob": "6456e5bfca55c56c2c9361787ac8d60cbc119517",
+  "policy_commit_at_initialization": "4ecd007d2c92e7e4e42a1cc410752c5b1e182084",
+  "charter_version": "2.2",
+  "initial_charter_blob": "1bceeba88bf534ebb83eabfb9a721376391cc4d2",
   "office_authority": "config/ADMISSIONS.json on main",
   "activation": "Human must enable the individual scheduled tasks. No citizen may modify CONTROL.",
   "initialized_state": "READY_NO_CITIZENS_NO_MISSIONS",
   "prefecture_issue": 7,
-  "identity_schema_version": 2
+  "identity_schema_version": 2,
+  "society_enabled": true
 }
