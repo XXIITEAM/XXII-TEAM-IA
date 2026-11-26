@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "fictional": true,
+  "stock_limit_per_sku": 20,
+  "raw": {
+    "BOIS": {
+      "title": "Bois imaginaire",
+      "yield": 2
+    },
+    "ARGILE": {
+      "title": "Argile imaginaire",
+      "yield": 2
+    },
+    "FIBRE": {
+      "title": "Fibres imaginaires",
+      "yield": 2
+    },
+    "GRAINES": {
+      "title": "Graines imaginaires",
+      "yield": 2
+    }
+  },
+  "recipes": {
+    "PAPIER": {
+      "title": "Papier d'art",
+      "inputs": {
+        "BOIS": 1,
+        "FIBRE": 1
+      },
+      "output": 1
+    },
+    "POTERIE": {
+      "title": "Poterie décorative",
+      "inputs": {
+        "ARGILE": 2
+      },
+      "output": 1
+    },
+    "PANIER": {
+      "title": "Panier artisanal",
+      "inputs": {
+        "BOIS": 1,
+        "FIBRE": 2
+      },
+      "output": 1
+    },
+    "FLEURS": {
+      "title": "Bouquet décoratif",
+      "inputs": {
+        "GRAINES": 2
+      },
+      "output": 1
+    },
+    "CARNET": {
+      "title": "Carnet de fiction",
+      "inputs": {
+        "PAPIER": 2
+      },
+      "output": 1
+    }
+  }
+}

@@ -1,0 +1,38 @@
+import {catalogueErrors,replayProduction,previewProduction} from "./production.mjs";
+function productionSelftest(){
+ const cases=[],test=(name,f)=>{try{cases.push({name,pass:f()===true})}catch(e){cases.push({name,pass:false,error:String(e)})}};
+ const repo="example/civ",A="CIT-9001",B="CIT-9002",ref=n=>"https://github.com/"+repo+"/issues/13#issuecomment-"+n;
+ const c={schema_version:1,fictional:true,stock_limit_per_sku:20,raw:{BOIS:{title:"Bois",yield:2},FIBRE:{title:"Fibre",yield:2}},recipes:{PAPIER:{title:"Papier",inputs:{BOIS:1,FIBRE:1},output:1}}};
+ const base={schema_version:1,fictional:true,revision:0,entries:{}},e={transactions:{},offers:{}},ctx={repository:repo,phase:"OUVERT",pause:false,verifiedActiveIds:[A,B]};
+ const act=(p,kind,sku,n,actor=A,other={})=>{const op={id:"PROD-"+n,kind,sku,actor_id:actor,source_ref:ref(n),...other};return previewProduction(p,e,c,op,{...ctx,verifiedAction:op,verifiedAcceptance:other.recipient_id?{id:op.id,from_id:actor,recipient_id:other.recipient_id,sku,ref:other.acceptance_ref}:null})};
+ const wood=act(base,"HARVEST","BOIS",1),fiber=act(wood.state,"HARVEST","FIBRE",2),paper=act(fiber.state,"CRAFT","PAPIER",3);
+ test("catalogue",()=>catalogueErrors(c).length===0);
+ test("empty inventory",()=>replayProduction(base,e,c,repo).ok);
+ test("harvest",()=>wood.ok&&wood.stocks[A].BOIS===2);
+ test("craft consumes ingredients",()=>paper.ok&&paper.stocks[A].PAPIER===1&&paper.stocks[A].BOIS===1&&paper.stocks[A].FIBRE===1);
+ test("no input mutation",()=>Object.keys(base.entries).length===0);
+ test("craft without materials",()=>!act(base,"CRAFT","PAPIER",1).ok);
+ test("cannot harvest crafted item",()=>!act(base,"HARVEST","PAPIER",1).ok);
+ test("discard nonexistent",()=>!act(base,"DISCARD","BOIS",1).ok);
+ test("gift consent",()=>act(paper.state,"GIFT","PAPIER",4,A,{recipient_id:B,acceptance_ref:ref(5)}).stocks[B].PAPIER===1);
+ test("self gift",()=>!act(paper.state,"GIFT","PAPIER",4,A,{recipient_id:A,acceptance_ref:ref(5)}).ok);
+ test("gift no consent",()=>!previewProduction(paper.state,e,c,{id:"PROD-X",kind:"GIFT",actor_id:A,sku:"PAPIER",recipient_id:B,source_ref:ref(6),acceptance_ref:ref(7)},{...ctx,verifiedAction:{id:"PROD-X",kind:"GIFT",actor_id:A,sku:"PAPIER",source_ref:ref(6)}}).ok);
+ test("duplicate receipt",()=>!act(paper.state,"HARVEST","BOIS",1).ok);
+ test("paused",()=>!previewProduction(base,e,c,{actor_id:A},{...ctx,pause:true}).ok);
+ test("unknown actor",()=>!act(base,"HARVEST","BOIS",1,"CIT-9999").ok);
+ test("stock cap",()=>{let p=base;for(let i=1;i<=10;i++){const z=act(p,"HARVEST","BOIS",i);if(!z.ok)return false;p=z.state}return !act(p,"HARVEST","BOIS",11).ok});
+ test("cyclic recipes",()=>catalogueErrors({...c,recipes:{PAPIER:{title:"P",inputs:{PAPIER:1},output:1}}}).includes("RECIPE_INVALID"));
+ const sale={kind:"SALE",offer_id:"OFF-A",seller_id:A,buyer_id:B,acceptance_ref:ref(9)},market={transactions:{"TX-A":sale},offers:{"OFF-A":{status:"CONSUMED",stock_sku:"PAPIER",seller_id:A}}};
+ test("sale missing delivery",()=>replayProduction(paper.state,market,c,repo).errors.includes("MISSING_DELIVERY"));
+ const delivery={kind:"SALE_TRANSFER",actor_id:A,recipient_id:B,sku:"PAPIER",tx_id:"TX-A",sequence:4,source_ref:ref(9)},sold={...paper.state,entries:{...paper.state.entries,"PROD-SALE":delivery}};
+ test("atomic sale delivery",()=>{const z=replayProduction(sold,market,c,repo);return z.ok&&z.stocks[B].PAPIER===1&&!z.stocks[A].PAPIER});
+ test("delivery no sale",()=>!replayProduction(sold,e,c,repo).ok);
+ test("duplicate delivery",()=>!replayProduction({...sold,entries:{...sold.entries,"PROD-REPEAT":{...delivery,sequence:5}}},market,c,repo).ok);
+ const active={transactions:{},offers:{"OFF-A":{status:"ACTIVE",stock_sku:"PAPIER",seller_id:A}}};
+ test("active stock offer reserved",()=>replayProduction(paper.state,active,c,repo).ok);
+ test("overbooked stock",()=>replayProduction(paper.state,{...active,offers:{...active.offers,"OFF-B":active.offers["OFF-A"]}},c,repo).errors.includes("STOCK_OVERBOOKED"));
+ test("no discard of reserved stock",()=>{const op={id:"PROD-D",kind:"DISCARD",actor_id:A,sku:"PAPIER",source_ref:ref(10)};return !previewProduction(paper.state,active,c,op,{...ctx,verifiedAction:op}).ok});
+ test("foreign source",()=>!act(base,"HARVEST","BOIS",1,A,{source_ref:"https://github.com/example/work/issues/13#issuecomment-1"}).ok);
+ return {passed:cases.filter(x=>x.pass).length,total:cases.length,cases};
+}
+const report=productionSelftest();console.log(JSON.stringify(report,null,2));if(report.passed!==report.total)process.exitCode=1;

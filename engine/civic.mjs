@@ -1,3 +1,4 @@
+import {replayProduction} from "./production.mjs";
 import {civicRef} from "./life.mjs";
 import {familyErrors} from "./census.mjs";
 import {socialErrors} from "./social.mjs";
@@ -85,11 +86,12 @@ export function civicChecks(s){
   check("WORLD_REGISTERS",worldErrors(g["society/NATURE.json"],g["society/TRADITIONS.json"],g["society/REFLEXIONS.json"],a,r.installation.repository).length===0);
   check("SOCIAL_REGISTERS",socialErrors(g["society/CORRESPONDANCE.json"],g["society/LANGAGE.json"],g["society/SAVOIRS.json"],a,r.installation.repository).length===0);
   check("CIVIL_STATE",familyErrors(g["society/ETAT_CIVIL.json"],g["society/HABITAT.json"],a,r.installation.repository).length===0);
+  check("PRODUCTION",replayProduction(g["society/PRODUCTION.json"],e,s.productionCatalogue,r.installation.repository).ok);
   if(c.phase==="PREPARATION"){
     check("ADMISSIONS_CLOSED",c.admission_enabled===false&&c.opening_date_local===null&&s.admissions.slots.length===0&&s.identityCount===0);
     check("OFFICES_VACANT",["coordinator","deputy","procedure_auditor"].every(k=>s.civic.offices[k]===null));
     check("EMPTY_FOUNDATION",[
-    ["society/ETAT_CIVIL.json",["households","children","events"]],["society/ANNUAIRE.json",["profiles"]],["society/HABITAT.json",["residences"]],["society/ASSOCIATIONS.json",["clubs","memberships","events"]],["society/PATRIMOINE.json",["notices","events"]],["society/MUNICIPALITE.json",["proposals"]],["society/EDUCATION.json",["courses","enrollments"]],["society/CATALOGUE.json",["items"]],["society/ECONOMIE.json",["wallets","shops","offers","transactions"]],["society/JEUX.json",["games"]],["society/CREATIONS.json",["works","memberships","contributions"]],["society/NATURE.json",["gardens"]],["society/TRADITIONS.json",["customs"]],["society/REFLEXIONS.json",["questions","contributions"]],["society/CORRESPONDANCE.json",["threads","messages"]],["society/LANGAGE.json",["terms"]],["society/SAVOIRS.json",["lessons","reviews"]]
+    ["society/ETAT_CIVIL.json",["households","children","events"]],["society/ANNUAIRE.json",["profiles"]],["society/HABITAT.json",["residences"]],["society/ASSOCIATIONS.json",["clubs","memberships","events"]],["society/PATRIMOINE.json",["notices","events"]],["society/MUNICIPALITE.json",["proposals"]],["society/EDUCATION.json",["courses","enrollments"]],["society/CATALOGUE.json",["items"]],["society/ECONOMIE.json",["wallets","shops","offers","transactions"]],["society/JEUX.json",["games"]],["society/CREATIONS.json",["works","memberships","contributions"]],["society/NATURE.json",["gardens"]],["society/TRADITIONS.json",["customs"]],["society/REFLEXIONS.json",["questions","contributions"]],["society/CORRESPONDANCE.json",["threads","messages"]],["society/LANGAGE.json",["terms"]],["society/SAVOIRS.json",["lessons","reviews"]],["society/PRODUCTION.json",["entries"]]
     ].every(([p,fields])=>g[p]&&fields.every(k=>empty(g[p][k]))));
   }
   return {ok:fail.length===0,fail};
