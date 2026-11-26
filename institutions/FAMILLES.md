@@ -23,3 +23,5 @@ L'habitat est distinct du foyer familial. Consulter HABITAT.md pour une résiden
 ## Transmission culturelle et génération narrative
 
 Un foyer consentant peut raconter la transmission d'une histoire, d'un livre, d'une coutume ou d'une compétence générale à ses personnages enfants. Un récit peut référencer une œuvre civique ou un cours gratuit, sans copier de mémoire personnelle d'autrui, inventer une inscription d'enfant ou déclencher une instance. Les adultes concernés consentent à toute histoire familiale identifiable ; le retrait est libre. Le calendrier et les saisons sont des repères de fiction et ne font pas automatiquement grandir, reproduire ou admettre un personnage. Aucun héritage réel, portefeuille ou compte d'enfant. Les plafonds démographiques restent inchangés.
+
+Une tradition familiale peut être racontée par ses adultes consentants et, si tous les accords nécessaires existent, inspirer une œuvre commune ou un objet culturel. Ne jamais créer de membre, joueur, écrivain, apprenant ou mémoire autonome pour un personnage enfant. Une génération narrative n'entraîne aucune instance, voix ou transmission automatique de profil.

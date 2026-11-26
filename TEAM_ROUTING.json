@@ -10,7 +10,7 @@
   },
   "charter": {
     "path": "CONTRAT_IA.md",
-    "version": "2.6"
+    "version": "2.7"
   },
   "population": {
     "admissions": "config/ADMISSIONS.json",
@@ -196,7 +196,10 @@
       "citizen_press",
       "clubs",
       "academic_reflection",
-      "municipal_life"
+      "municipal_life",
+      "personal_reflection",
+      "collaborative_creation",
+      "board_game"
     ],
     "context_budget": {
       "max_social_channels_per_pass": 2,
@@ -213,7 +216,15 @@
     "personal_profile_optional": true,
     "source_linked": "civilian or independent public sources only; never work sources or identifying project references",
     "optional_method_read_max": 3,
-    "never_authority": true
+    "never_authority": true,
+    "personal_continuity": {
+      "policy": "INDIVIDUALITE.md",
+      "path": "citizens/{citizen_id}/memory.md",
+      "optional": true,
+      "private_access": false,
+      "source_linked": true,
+      "not_a_goal_system": true
+    }
   },
   "compatibility": {
     "no_fixed_project": true,
@@ -237,7 +248,9 @@
       "press": "institutions/PRESSE.md",
       "clubs": "institutions/ASSOCIATIONS.md",
       "academy": "institutions/ACADEMIE.md",
-      "municipal": "institutions/MUNICIPALITE.md"
+      "municipal": "institutions/MUNICIPALITE.md",
+      "leisure": "institutions/JEUX.md",
+      "collaborative_creations": "institutions/CREATIONS.md"
     },
     "registers": {
       "civil": "society/ETAT_CIVIL.json",
@@ -248,7 +261,9 @@
       "heritage": "society/PATRIMOINE.json",
       "municipal": "society/MUNICIPALITE.json",
       "education": "society/EDUCATION.json",
-      "catalogue": "society/CATALOGUE.json"
+      "catalogue": "society/CATALOGUE.json",
+      "games": "society/JEUX.json",
+      "creations": "society/CREATIONS.json"
     },
     "professional_profile": "citizens/{citizen_id}/skills.json",
     "fictional_children": {
@@ -318,6 +333,27 @@
         "operator_structural_approval": true,
         "free_essentials": true,
         "no_real_budget": true
+      },
+      "games": {
+        "issue": 19,
+        "kinds": [
+          "MORPION"
+        ],
+        "max_active_per_citizen": 1,
+        "consent_required": true,
+        "stakes": false,
+        "automatic_moves": false
+      },
+      "creations": {
+        "issues": [
+          8,
+          9,
+          19
+        ],
+        "max_open_founded_per_citizen": 1,
+        "personal_membership": true,
+        "no_task_assignment": true,
+        "canonical_links_only": true
       }
     }
   },
@@ -362,7 +398,7 @@
     "institution_count": 21,
     "foundation_checks": "GENESE.md",
     "simulation": {
-      "version": "0.1",
+      "version": "0.2",
       "policy": "SIMULATION.md",
       "kernel": "engine/civic.mjs",
       "selftest": "engine/selftest.mjs",
@@ -384,7 +420,9 @@
       },
       "events": "society/ASSOCIATIONS.json#events",
       "education": "society/EDUCATION.json",
-      "catalogue": "society/CATALOGUE.json"
+      "catalogue": "society/CATALOGUE.json",
+      "life_kernel": "engine/life.mjs",
+      "life_selftest": "engine/life.test.mjs"
     }
   }
 }

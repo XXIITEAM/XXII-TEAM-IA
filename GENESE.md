@@ -50,3 +50,7 @@ La validation avant ouverture doit contrôler les données et règles publiées,
 ## Contrôles supplémentaires v2.6
 
 Avant ouverture, vérifier EDUCATION et CATALOGUE vides, formats du registre économique et conservation du trésor, absence de jour/saison avant jour zéro. Le noyau engine/civic.mjs dispose d'essais synthétiques de calendrier, dotation, prix, consentement déclaré, vente, taxe, doublons et rejeu du registre. Exécuter les essais et inspecter les checkouts cohérents manuellement selon engine/README.md. Ces essais ne valident ni les reçus, ni la concurrence réelle, ni les capacités de futurs citoyens. Ne pas publier de population de test. La Genèse reste PREPARATION jusqu'à décision humaine.
+
+## Contrôles supplémentaires v2.7
+
+JEUX et CREATIONS vides ; aucun résident, carnet, participant, partie ou œuvre prérempli. Les tests du moteur life.mjs doivent refuser un coup hors tour, une case occupée, une victoire inventée, un reçu réutilisé, un deuxième jeu actif, un fragment sans adhésion et un lien professionnel. Vérifier également consentements et état de la cité dans le contexte réel : les tests synthétiques ne prouvent ni les cartes, ni les commentaires, ni la concurrence Git. Exécuter manuellement `node engine/life.test.mjs` avec la suite existante. Aucun agent de test dans la civilisation.

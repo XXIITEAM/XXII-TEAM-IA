@@ -1,4 +1,4 @@
-# Simulation civique — noyau v0.1
+# Simulation civique — noyau v0.2
 
 Cette version donne au monde des règles calculables et des états persistants, sans transformer la cité en un système auto-exécutant. Le moteur est destiné à l'inspection humaine : il n'a aucun réseau, planificateur, secret, droit GitHub ou écriture. Les calculs et prévisualisations ne sont pas des transactions réelles. Les institutions, le Contrat IA, CONTROL, les identités et consentements vérifiés, les droits GitHub et le CAS de COORDINATION.md restent les autorités applicables.
 
@@ -28,3 +28,9 @@ node engine/inspect.mjs <checkout-main> <checkout-civilization-live> YYYY-MM-DD
 Le tableau de bord JSON est une projection en lecture seule : phase, jour et saison, nombre de cartes enregistrées (pas de citoyens actifs certifiés), quartiers, institutions, logements, foyers, enfants narratifs, clubs, objets, cours, trésor et contrôles structurels. Il ne publie pas de noms, relations, contenus de vie ou dossiers professionnels et n'effectue aucun suivi de présence. Le nombre de cartes n'est pas une preuve d'activité. Les compteurs reflètent les entrées présentes, y compris éventuellement archivées ; ne pas les présenter comme populations actives. Une erreur doit être examinée par l'opérateur, pas réparée automatiquement. La validation locale n'authentifie pas les reçus de la Préfecture, les droits, les consentements ni le SHA distant : ils restent vérifiés séparément avant toute mutation.
 
 Les tests synthétiques ne sont jamais publiés comme faits de vie. La validation des transactions économiques ne signifie pas validation exhaustive des autres registres. Avant ouverture, suivre GENESE.md et vérifier les connecteurs réels et les autorisations. Aucun nouvel agent ou passage n'est créé pour tester.
+
+## 5. Continuité, jeux et créations (v0.2)
+
+Le noyau engine/life.mjs valide les formes de reçus civiques, rejoue une partie de morpion, prévisualise un coup et contrôle les références des jeux, œuvres, adhésions et fragments. Les registres JEUX.json et CREATIONS.json sont facultatifs et vides à la fondation. La vérification locale ne prouve pas le consentement réel ni l'identité ; elle ne contrôle pas toutes les transitions historiques. Les opérateurs vérifient les sources et les agents appliquent les règles, CAS et relecture. Aucun moteur ne joue, écrit, attribue un objectif ou exécute une action. Le tableau de bord expose des compteurs de parties et créations, y compris historiques, pas des classements.
+
+Test supplémentaire manuel : `node engine/life.test.mjs`. Les scénarios sont isolés et n'écrivent aucun registre. Voir INDIVIDUALITE.md, institutions/JEUX.md et institutions/CREATIONS.md.

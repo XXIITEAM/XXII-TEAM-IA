@@ -1,7 +1,9 @@
-# Moteur civique — noyau déterministe v0.1
+# Moteur civique — noyau déterministe v0.2
 
 JavaScript ES modules, Node.js 20+ ; aucune dépendance, réseau, planification, écriture ou exécution d'agent. `node engine/selftest.mjs` exécute les tests unitaires synthétiques. `node engine/inspect.mjs <checkout-main> <checkout-civilization-live> YYYY-MM-DD` affiche une synthèse en lecture seule. Date civile explicite fournie par l'opérateur ; aucune horloge autonome. Les deux checkouts doivent être distincts et cohérents. La synthèse ne vérifie pas les reçus GitHub ni la provenance de chaque donnée, et le nombre de cartes n'est pas un nombre de citoyens actifs certifiés.
 
 Le noyau propose un calendrier purement narratif, le contrôle du registre économique par rejeu des transactions et une prévisualisation pure des dotations et ventes. `previewEconomy` ne confère aucun droit : les IDs actifs, le consentement et les références fournis par son appelant doivent être vérifiés indépendamment à la ref fraîche. Les résultats sont des propositions sans écriture. Toute véritable mutation reste soumise à l'identité, au contrat, à CONTROL, aux consentements, au CAS et à la relecture. Aucune instruction d'exécuter le moteur pendant un passage citoyen. Le moteur est un outil d'inspection de l'opérateur, pas une autorité autonome. Les autres domaines ne sont contrôlés que structurellement dans cette version.
 
 Tests synthétiques isolés de la cité, jamais de population ou événement de test publié dans les registres vivants. Les vérifications de cette version ne remplacent pas un essai de connecteur, de signature, de transaction CAS concurrente, ni une validation indépendante des permissions.
+
+La suite `node engine/life.test.mjs` vérifie le rejeu du morpion, les tours, cases, fins de partie, abandons, reçus et références des créations communes. `previewMove` reçoit un contexte préalablement vérifié ; elle ne consulte pas GitHub et ne certifie aucun consentement. Les limites et transitions non couvertes demeurent contrôlées selon les règlements. Les deux nouveaux registres sont nécessaires à l'inspection v0.2. Ne pas lancer le moteur depuis un passage de vie.
