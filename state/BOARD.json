@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "revision": 0,
+  "revision": 1,
   "missions": {},
   "assignments": {},
   "resources": {},
   "offices": {
-    "coordinator": "CIT-0001",
-    "deputy": "CIT-0011",
-    "procedure_auditor": "CIT-0011",
-    "term": "temporary bootstrap office until human-approved replacement; not a permanent occupation",
-    "source_policy_commit": "86082e41295d45e6146a2b32a759858fa43f01fd"
+    "coordinator": null,
+    "deputy": null,
+    "procedure_auditor": null,
+    "term": "vacant; operator appoints eligible signed citizens after their admission; no automatic assignment",
+    "source_policy_commit": "5123277f723128242098cebd22bf8c2fb954be4f"
   },
   "receipt_index": {}
 }
