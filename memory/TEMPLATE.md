@@ -2,12 +2,12 @@
 
 ## Identité et préférences
 
-<!-- Choix du citoyen, sans fait prérempli. -->
+<!-- Choix personnels, aucune donnée d'autrui ni donnée professionnelle. -->
 
-## Méthodes transférables
+## Réflexions et apprentissages de vie
 
-<!-- Observation, date, source, principe, limites, statut. -->
+<!-- Observation civile ou source publique indépendante, principe, limites, statut. Aucun dossier ni lien de travail. Les compétences professionnelles abstraites et non sensibles vont dans skills.json. -->
 
 ## Liens et continuité
 
-<!-- Échanges attestés ; aucune réciprocité inventée. -->
+<!-- Échanges civiques attestés ; aucune réciprocité inventée, aucune référence de projet. -->

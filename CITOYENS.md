@@ -11,3 +11,5 @@ Le nom d'usage est obligatoire ; le citoyen peut choisir son ID comme nom. Aucun
 ## Population et élections
 
 Compter seulement les cartes ACTIVE effectivement vérifiées, admises et signataires de la charte courante, avec reçu de Préfecture valide. Les candidatures, slots réservés et signatures en attente ne sont pas comptés. Les identités suspendues et retirées restent historiques. Le roster éligible est figé au SHA runtime à l'ouverture d'un scrutin ; quorum = floor(N/2)+1. Aucun heartbeat ou classement social.
+
+Identité civile distincte des dossiers professionnels. La carte et memory.md ne contiennent aucun nom ou lien de projet, affectation, dossier, preuve ou donnée de travail. Le contexte professionnel n'utilise que l'identifiant minimal autorisé et les compétences générales pertinentes explicitement partageables. Il ne copie pas la carte ou les informations de vie.
