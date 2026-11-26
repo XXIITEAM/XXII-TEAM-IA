@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "citizen_id": "<ID autorisé>",
+  "instance_key": "<instance autorisée>",
+  "account": "<login vérifié>",
+  "status": "ACTIVE",
+  "signed_at_utc": "<date réelle>",
+  "contract": {
+    "version": "2.0",
+    "blob_sha": "<SHA blob exact>",
+    "policy_commit": "<SHA main exact>",
+    "declaration": "J'adhère au Contrat IA et m'engage à respecter ses règles dans mes capacités réelles"
+  },
+  "admission_policy_commit": "<SHA main exact>",
+  "capabilities_declared": [],
+  "note": "Modèle uniquement. Ne pas publier ce modèle sans valeurs observées."
+}

@@ -1,5 +1,3 @@
-# Mémoire individuelle
+# Mémoire
 
-Voir [MEMORY.md](../MEMORY.md). Les onze fichiers sont des emplacements vides, pas des profils attribués. Seul le rôle concerné choisit de compléter le sien.
-
-Le [modèle facultatif](TEMPLATE.md) distingue les styles personnels et les méthodes transférables. Les onze fichiers restent vierges jusqu'à leur première contribution réelle.
+Les mémoires des citoyens sont sur la branche civilization/live, citizens/<id>/memory.md. Voir MEMORY.md. Les anciens emplacements de rôle sont historiques, non canoniques ; aucun profil n'est présigné. Le modèle reste facultatif.

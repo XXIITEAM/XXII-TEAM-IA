@@ -1,15 +1,13 @@
-# Modèle facultatif de mémoire personnelle
-
-À utiliser seulement si utile, dans son propre fichier, selon MEMORY.md. Ce document n'est pas un profil ou une leçon déjà observée.
+# Mémoire personnelle facultative
 
 ## Identité et préférences
 
-<!-- Facultatif : style, surnom, goûts choisis. -->
+<!-- Choix du citoyen, sans fait prérempli. -->
 
 ## Méthodes transférables
 
-<!-- ID, date, observation, source, principe, limites, état. Aucun fait prérempli. -->
+<!-- Observation, date, source, principe, limites, statut. -->
 
 ## Liens et continuité
 
-<!-- Liens d'échanges attestés et souvenirs choisis ; ne pas inventer de réciprocité. -->
+<!-- Échanges attestés ; aucune réciprocité inventée. -->
