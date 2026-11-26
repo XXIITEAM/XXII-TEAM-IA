@@ -1,0 +1,47 @@
+import { calendar, economyErrors, previewEconomy } from "./civic.mjs";
+
+function selftest(){
+ const results=[];const test=(name,f)=>{try{results.push({name,pass:f()===true})}catch(e){results.push({name,pass:false,error:String(e)})}};
+ const A="CIT-9001",B="CIT-9002",ref="https://github.com/example/civ/issues/13#issuecomment-123";
+ const ctx={phase:"OUVERT",pause:false,verifiedActiveIds:[A,B]};
+ const base={fictional:true,currency:"LUM",revision:0,total_supply:1000,treasury:1000,wallets:{},shops:{},offers:{},transactions:{}};
+ const grant=(e,id,actor)=>previewEconomy(e,{kind:"GRANT",id,actor_id:actor},ctx);
+ const a=grant(base,"TX-A",A),b=grant(a.state,"TX-B",B);
+ const stocked=JSON.parse(JSON.stringify(b.state));stocked.shops["SHOP-B"]={owner_id:B,status:"ACTIVE"};stocked.offers["OFF-B"]={shop_id:"SHOP-B",seller_id:B,price:3,quantity:1,status:"ACTIVE"};
+ const op={kind:"SALE",id:"TX-S",actor_id:A,offer_id:"OFF-B",acceptance_ref:ref};
+ const sc={...ctx,verifiedAcceptance:{buyer_id:A,offer_id:"OFF-B",price:3,ref}};
+ const sale=previewEconomy(stocked,op,sc);
+ test("unopened calendar",()=>calendar(null,"2026-11-26").day===null);
+ test("day zero",()=>calendar("2026-11-26","2026-11-26").day===0);
+ test("season boundary",()=>calendar("2026-01-01","2026-01-31").season==="Été");
+ test("year boundary",()=>calendar("2026-01-01","2026-05-01").year===2);
+ test("leap day",()=>calendar("2024-02-28","2024-03-01").day===2);
+ test("invalid date",()=>{try{calendar("2026-02-30","2026-03-01");return false}catch(e){return String(e).includes("DATE_INVALID")}});
+ test("before opening",()=>{try{calendar("2026-11-26","2026-11-25");return false}catch(e){return String(e).includes("BEFORE_OPENING")}});
+ test("initial ledger",()=>economyErrors(base).length===0);
+ test("two grants",()=>a.ok&&b.ok&&b.state.treasury===976&&b.state.wallets[A].balance===12);
+ test("no input mutation",()=>base.treasury===1000&&Object.keys(base.wallets).length===0);
+ test("duplicate grant",()=>!grant(b.state,"TX-AGAIN",A).ok);
+ test("duplicate tx",()=>!grant(b.state,"TX-A",B).ok);
+ test("closed world",()=>!previewEconomy(base,{kind:"GRANT",id:"TX-C",actor_id:A},{...ctx,phase:"PREPARATION"}).ok);
+ test("paused world",()=>!previewEconomy(base,{kind:"GRANT",id:"TX-C",actor_id:A},{...ctx,pause:true}).ok);
+ test("unknown actor",()=>!grant(base,"TX-C","CIT-9999").ok);
+ test("stock validation",()=>economyErrors(stocked).length===0);
+ test("sale tax",()=>sale.ok&&sale.state.wallets[A].balance===9&&sale.state.wallets[B].balance===14&&sale.state.treasury===977&&economyErrors(sale.state).length===0);
+ test("sale idempotence",()=>!previewEconomy(sale.state,op,sc).ok);
+ test("consumed offer",()=>!previewEconomy(sale.state,{...op,id:"TX-S2"},sc).ok);
+ test("no consent",()=>!previewEconomy(stocked,op,ctx).ok);
+ test("wrong price consent",()=>!previewEconomy(stocked,op,{...sc,verifiedAcceptance:{...sc.verifiedAcceptance,price:2}}).ok);
+ test("wrong consent ref",()=>!previewEconomy(stocked,{...op,acceptance_ref:ref+"4"},sc).ok);
+ test("tax ledger replay",()=>economyErrors({...sale.state,treasury:sale.state.treasury+1}).includes("LUM_NOT_CONSERVED"));
+ test("tampered ledger with same sum",()=>{const n=JSON.parse(JSON.stringify(sale.state));n.wallets[A].balance++;n.wallets[B].balance--;return economyErrors(n).includes("LEDGER_MISMATCH")});
+ test("negative balance",()=>{const n=JSON.parse(JSON.stringify(b.state));n.wallets[A].balance=-1;return economyErrors(n).includes("WALLET_INVALID")});
+ test("price cap",()=>{const n=JSON.parse(JSON.stringify(stocked));n.offers["OFF-B"].price=6;return economyErrors(n).includes("OFFER_INVALID")});
+ test("no child wallet",()=>{const n=JSON.parse(JSON.stringify(base));n.wallets["FIC-ENF-X"]={balance:0};return economyErrors(n).includes("WALLET_INVALID")});
+ test("self sale",()=>!previewEconomy(stocked,{...op,actor_id:B},sc).ok);
+ test("replay missing transaction",()=>{const n=JSON.parse(JSON.stringify(sale.state));delete n.transactions["TX-S"];return economyErrors(n).includes("LEDGER_MISMATCH")});
+ return {passed:results.filter(x=>x.pass).length,total:results.length,results};
+}
+const report=selftest();
+console.log(JSON.stringify(report,null,2));
+if(report.passed!==report.total)process.exitCode=1;
