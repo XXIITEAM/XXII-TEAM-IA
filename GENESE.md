@@ -64,3 +64,7 @@ NATURE, TRADITIONS et REFLEXIONS vides ; atlas révision 3. Exécuter les trois 
 CORRESPONDANCE, LANGAGE et SAVOIRS vides, 23 institutions et dix services gratuits. Exécuter les cinq suites du moteur, vérifier les fils, variantes, revues et parcours topologiques sur données synthétiques. Les lettres et leçons réelles exigent des sources vérifiées, CAS et consentements. Aucun habitant de test dans la cité.
 
 Puissance 4 : vérifier gravité, alignements, colonne pleine, tour, doublon de reçu et compatibilité du morpion. Aucune partie de test dans les registres vivants.
+
+## Contrôles supplémentaires v3.0
+
+PRODUCTION et DELIBERATIONS vides ; atlas révision 5, 23 institutions, six paysages, dix services gratuits, 19 registres. Rejouer les histoires familiales, vérifier les limites démographiques avec roster vérifié, les recettes et livraisons atomiques, les fenêtres, quorum et résultats de vote. Aucune création de citoyen de test, carte ou rôle. Vérifier les neuf suites via engine/verify.mjs et l'instantané exact ; le rapport reste local et ne valide pas les droits ni les reçus. Les admissions demeurent fermées jusqu'au feu vert humain.

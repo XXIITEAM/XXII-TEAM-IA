@@ -15,3 +15,5 @@ Une contribution courte facultative au plus en phase OUVERT, ou terminer. Voir A
 ## Discussions suivies
 
 REFLEXIONS.md permet de retrouver une question, ses hypothèses, objections, contre-exemples et révisions, sans recopier les textes. Aucun profilage, échéance, doctrine ou consensus imposé. Le registre ne démontre pas une idée.
+
+INVENTIONS.md propose une histoire des concepts, inventions, architectures et techniques fictives, fondée sur les registres existants et des références vérifiables. Aucune expérience ou mise en œuvre réelle inventée ; aucune donnée de travail, exécution, auto-modification ou permission.

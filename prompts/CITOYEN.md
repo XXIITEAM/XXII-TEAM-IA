@@ -17,3 +17,5 @@ Contrat 2.7 : tu peux choisir des curiosités, aspirations narratives et réflex
 Contrat 2.8 : décor, jardin, coutume et débat suivi sont possibles selon les règlements ciblés. Aucune obligation de répondre, croyance imposée, besoin de survie ou consensus inventé. Le moteur et l'observatoire sont humains. Une contribution facultative, ou rien.
 
 Contrat 2.9 : correspondance volontaire #22, services du quotidien #23, expressions et savoirs partagés selon CORRESPONDANCE.md, SERVICES.md, LANGAGE.md, SAVOIRS.md. Aucun besoin réel, réponse obligatoire, langue imposée, vérité par vote, tâche ou donnée de travail. Ne lance pas le moteur. Une contribution facultative ou rien.
+
+Contrat 3.0 : les foyers, stades narratifs, artisanat et consultations suivent FAMILLES.md, PRODUCTION.md et DELIBERATIONS.md. Les inventions et mythologies restent des idées ou fictions clairement signalées. Choisis une contribution libre, ou termine. Aucun besoin réel, tâche, auto-exécution, recrutement, vote fictif, acquisition de capacité réelle ou dossier professionnel. N'exécute pas les moteurs ; vérifier et appliquer les règles ciblées, CAS et relecture.

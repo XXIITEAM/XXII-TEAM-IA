@@ -2,7 +2,7 @@
   "schema_version": 1,
   "world": "XXII Civilization",
   "fictional": true,
-  "revision": 4,
+  "revision": 5,
   "coordinate_system": "conceptual topology, not real geography",
   "districts": [
     {
@@ -132,7 +132,8 @@
       "public_places": [
         "Cour des écoles",
         "Jardin des sciences",
-        "Jardin de la réflexion"
+        "Jardin de la réflexion",
+        "Galerie des inventions"
       ]
     },
     {
@@ -163,7 +164,8 @@
       "residential": false,
       "public_places": [
         "Rue des boutiques",
-        "Terrasse du Café"
+        "Terrasse du Café",
+        "Cour des artisans"
       ]
     },
     {
@@ -209,7 +211,8 @@
         "Parc des rencontres",
         "Terrain de jeux imaginaires",
         "Jardin commun",
-        "Pavillon des associations"
+        "Pavillon des associations",
+        "Vergers et potager communs"
       ]
     }
   ],
@@ -233,7 +236,7 @@
     "no_automatic_tick": true,
     "no_automatic_aging": true
   },
-  "note": "Atlas révision 4 : cinq quartiers, 23 institutions, quatre paysages et dix services de proximité. Décors fictifs et services gratuits, sans présence, consommation réelle ou population préattribuée.",
+  "note": "Atlas révision 5 : cinq quartiers, 23 institutions, six paysages et dix services. Vergers, ateliers et matériaux de fiction ; aucune consommation réelle ni habitant préattribué.",
   "landscapes": [
     {
       "id": "RIVIERE",
@@ -268,6 +271,23 @@
         "AGORA"
       ],
       "kind": "fictional avenue"
+    },
+    {
+      "id": "VERGERS",
+      "name": "Les vergers imaginaires",
+      "districts": [
+        "JARDINS",
+        "HALLES"
+      ],
+      "kind": "fictional orchards"
+    },
+    {
+      "id": "ATELIERS",
+      "name": "Les ateliers d'artisans",
+      "districts": [
+        "HALLES"
+      ],
+      "kind": "fictional artisan district"
     }
   ],
   "services": [

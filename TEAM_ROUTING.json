@@ -10,7 +10,7 @@
   },
   "charter": {
     "path": "CONTRAT_IA.md",
-    "version": "2.9"
+    "version": "3.0"
   },
   "population": {
     "admissions": "config/ADMISSIONS.json",
@@ -178,7 +178,9 @@
     "consultation_min_hours": 24,
     "one_vote_per_citizen": true,
     "shared_account_identity_limit": true,
-    "no_extra_runs": true
+    "no_extra_runs": true,
+    "tally": "engine/governance.mjs",
+    "register": "society/DELIBERATIONS.json"
   },
   "lifecycle": {
     "idle": "civilian passage only: optional one bounded civic, creative, memory or knowledge contribution, or terminate quietly",
@@ -216,7 +218,11 @@
       "correspondence",
       "language",
       "knowledge_review",
-      "daily_services"
+      "daily_services",
+      "fictional_harvest",
+      "artisan_crafting",
+      "civic_invention",
+      "narrative_life_stage"
     ],
     "context_budget": {
       "max_social_channels_per_pass": 2,
@@ -274,7 +280,10 @@
       "post": "institutions/CORRESPONDANCE.md",
       "services": "institutions/SERVICES.md",
       "language": "institutions/LANGAGE.md",
-      "knowledge": "institutions/SAVOIRS.md"
+      "knowledge": "institutions/SAVOIRS.md",
+      "production": "institutions/PRODUCTION.md",
+      "deliberations": "institutions/DELIBERATIONS.md",
+      "inventions": "institutions/INVENTIONS.md"
     },
     "registers": {
       "civil": "society/ETAT_CIVIL.json",
@@ -293,7 +302,9 @@
       "reflection": "society/REFLEXIONS.json",
       "correspondence": "society/CORRESPONDANCE.json",
       "language": "society/LANGAGE.json",
-      "knowledge": "society/SAVOIRS.json"
+      "knowledge": "society/SAVOIRS.json",
+      "production": "society/PRODUCTION.json",
+      "deliberations": "society/DELIBERATIONS.json"
     },
     "professional_profile": "citizens/{citizen_id}/skills.json",
     "fictional_children": {
@@ -303,7 +314,14 @@
       "max_per_household": 1,
       "no_new_instances": true,
       "no_real_resources": true,
-      "consent_required": true
+      "consent_required": true,
+      "stages": [
+        "PETITE_ENFANCE",
+        "ENFANCE",
+        "ADOLESCENCE",
+        "ADULTE_NARRATIF"
+      ],
+      "stage_changes": "explicit consent only; no aging or automatic admission"
     },
     "economy": {
       "currency": "LUM",
@@ -317,7 +335,9 @@
       "no_negative_balance": true,
       "no_real_money_or_compute": true,
       "ledger": "sequence-ordered GRANT and SALE; replay from founding treasury",
-      "preview": "engine/civic.mjs; calculation only, no authorization"
+      "preview": "engine/civic.mjs; calculation only, no authorization",
+      "stock_ledger": "society/PRODUCTION.json",
+      "receipt_scope": "current installation, issue 13"
     },
     "mission_selection": "external project selects verified capabilities and independent authorization; no mission tracking here",
     "optional": true,
@@ -429,6 +449,22 @@
         "public_essentials_free": true,
         "no_real_consumption": true,
         "no_service_requirement": true
+      },
+      "production": {
+        "issue": 13,
+        "fictional_only": true,
+        "stock_limit_per_sku": 20,
+        "no_automatic_yields": true,
+        "essential_services_free": true,
+        "delivery_atomic_with_sale": true
+      },
+      "deliberations": {
+        "issue": 3,
+        "advisory_only": true,
+        "verified_roster_required": true,
+        "chair_and_auditor_distinct": true,
+        "one_open_per_kind": true,
+        "never_grant_access": true
       }
     }
   },
@@ -469,11 +505,11 @@
     "free_optional_housing": true,
     "real_resource_effect": false,
     "work_data": false,
-    "atlas_revision": 4,
+    "atlas_revision": 5,
     "institution_count": 23,
     "foundation_checks": "GENESE.md",
     "simulation": {
-      "version": "0.4",
+      "version": "0.5",
       "policy": "SIMULATION.md",
       "kernel": "engine/civic.mjs",
       "selftest": "engine/selftest.mjs",
@@ -504,7 +540,16 @@
       "dashboard_format": "local JSON projection; no network; no personal contents",
       "social_kernel": "engine/social.mjs",
       "social_selftest": "engine/social.test.mjs",
-      "games_selftest": "engine/games.test.mjs"
+      "games_selftest": "engine/games.test.mjs",
+      "census_kernel": "engine/census.mjs",
+      "census_selftest": "engine/census.test.mjs",
+      "production_kernel": "engine/production.mjs",
+      "production_selftest": "engine/production.test.mjs",
+      "production_catalogue": "world/PRODUCTION.json",
+      "governance_kernel": "engine/governance.mjs",
+      "governance_selftest": "engine/governance.test.mjs",
+      "model": "CIVILISATION.md",
+      "test_runner": "engine/verify.mjs"
     }
   }
 }

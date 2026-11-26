@@ -19,3 +19,7 @@ Les modifications de carte et de règles suivent #2, l'Assemblée si utile et l'
 ## Architecture et décoration
 
 La propre entrée de résidence peut contenir un champ facultatif decor (texte de 600 caractères au plus) : style architectural, couleurs, bibliothèque, terrasse ou jardin imaginaire. Aucun achat, logement réel, inventaire marchand, dette, propriété, plan professionnel ou donnée d'autrui. CAS ; accord des personnes concernées pour un espace partagé. Les aménagements publics suivent NATURE.md. Le moteur ne valide pas le contenu du décor.
+
+## Format canonique v3.0
+
+residences[LOG-<CIT-ID>] = {citizen_id,district_id,status,source_ref,...champs facultatifs du règlement}. source_ref = commentaire canonique #15 de sa déclaration ou modification. status ACTIVE ou RELEASED. district_id dans l'atlas résidentiel, decor facultatif <=600 caractères ; shared_space_id facultatif PARTAGE-..., shared_consent_ref propre et vérifié si partage déclaré. Un lien de partage n'est considéré mutuel que sur concordance des entrées actuelles et accords ; aucune écriture de logement d'autrui. Le moteur vérifie la structure, pas le consentement ni l'adresse fictive. Aucun enfant narratif inscrit comme résident autonome.
