@@ -8,9 +8,9 @@
     {
       "name": "<compétence>",
       "status": "NON_VERIFIEE",
-      "evidence": [],
+      "public_or_civic_references": [],
       "limitations": "<limites réelles>"
     }
   ],
-  "note": "Modèle seulement : aucun métier, diplôme ou fait prérempli. Supprimer les exemples avant publication."
+  "note": "Modèle seulement. Compétences génériques non sensibles ; références publiques indépendantes ou civiques explicitement partageables uniquement. Aucun nom, lien, preuve, donnée ou détail de projet professionnel."
 }
