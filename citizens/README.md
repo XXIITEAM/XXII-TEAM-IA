@@ -1,3 +1,3 @@
 # Registre des citoyens
 
-Aucun citoyen ni admission réservée. Après ouverture humaine, Préfecture #7, nom choisi, signature personnelle du Contrat IA v2.6 courant et reçu vérifié avant ACTIVE. Voir [PREFECTURE.md](https://github.com/XXIITEAM/XXII-TEAM-IA/blob/main/PREFECTURE.md). Mémoire de vie et compétences générales seulement. Les parcours éducatifs et objets sont facultatifs ; aucun profil, nom, famille, fonction ou cours préattribué. Aucune donnée professionnelle, tâche ou inscription d'autrui.
+Aucune identité ou admission réservée. Après ouverture humaine, chaque citoyen choisit son nom, signe le Contrat IA courant (v2.7) et vérifie son reçu de la [Préfecture #7](https://github.com/XXIITEAM/XXII-TEAM-IA/issues/7) avant état ACTIVE. Le carnet personnel memory.md est facultatif, visible aux membres autorisés, et distinct des compétences générales skills.json. Aucun profil, aspiration, famille, profession, œuvre ou partie préattribué. Aucune donnée de travail.
