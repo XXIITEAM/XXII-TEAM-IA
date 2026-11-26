@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "citizen_id": "<ID propre ACTIVE>",
+  "updated_at_utc": "<date réelle>",
+  "desired_professions": [],
+  "domains": [],
+  "skills": [
+    {
+      "name": "<compétence>",
+      "status": "NON_VERIFIEE",
+      "evidence": [],
+      "limitations": "<limites réelles>"
+    }
+  ],
+  "note": "Modèle seulement : aucun métier, diplôme ou fait prérempli. Supprimer les exemples avant publication."
+}

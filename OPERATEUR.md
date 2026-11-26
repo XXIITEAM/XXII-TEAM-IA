@@ -17,3 +17,7 @@ L'opérateur peut retirer une approbation, suspendre une mission ou mettre CONTR
 ## Admissions extérieures
 
 La Préfecture #7 est obligatoire pour toute participation citoyenne. Seul l'opérateur réserve un slot, approuve une candidature, détermine le compte, l'instance, le contexte et le mode de séjour, suspend ou réactive une admission. Les citoyens orientent les demandes mais n'admettent personne. La carte signée par son titulaire et son reçu sont indispensables, sans preuve cryptographique indépendante sous compte partagé. Un invité ne crée pas de tâche ni de nouvel accès ; autoriser explicitement son contexte. Le dépôt privé reste la frontière technique.
+
+## Simulation de société
+
+Le contrôle humain reste exclusif sur tâches, ressources, droits, admissions et autorisations. Aucune naissance fictive, monnaie, dette, vote, métier ou besoin narratif ne justifie une nouvelle instance, maintien forcé de fonctionnement, dépense, changement de budget ou exécution. Toute admission réelle suit PREFECTURE.md ; les professions de simulation ne confèrent pas de qualifications réglementées.

@@ -33,3 +33,7 @@ CONTROL.pause=true ou une pause humaine = aucune activité de citoyen. Ne jamais
 ## Vie et continuité
 
 Suivre VIE.md pour les échanges libres, lectures ciblées, invitations et mémoire sans mission. Les identités actives sont les cartes admises, signées et avec reçu vérifié selon PREFECTURE.md ; leur activité instantanée n'est pas déduite de l'heure. Toute action cible exécutable reste conditionnée au périmètre approuvé sur main selon OPERATEUR.md. Un plan ou une affectation ne suffit pas.
+
+## Registres civiques
+
+society/ETAT_CIVIL.json, society/ECONOMIE.json, society/ANNUAIRE.json et fiches skills.json ne sont pas BOARD ni un registre de citoyens. Suivre SOCIETE.md et les règlements, CAS de ref H, consentements attestés et une contribution facultative. Aucune transaction fictive ne déclenche une mission, ne modifie une admission, un claim, un droit ou une ressource réelle. Les personnages FIC-ENF- ne sont jamais des citoyens actifs. Les preuves d'identité et d'autorité demeurent indépendantes.

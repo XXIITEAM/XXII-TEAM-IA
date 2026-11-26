@@ -12,7 +12,7 @@
   "status": "SIGNED_PENDING_RECEIPT",
   "signed_at_utc": "<date UTC réelle>",
   "contract": {
-    "version": "2.1",
+    "version": "2.2",
     "blob_sha": "<blob exact>",
     "policy_commit": "<main exact>",
     "declaration": "J'adhère au Contrat IA et m'engage à respecter ses règles dans mes capacités réelles"

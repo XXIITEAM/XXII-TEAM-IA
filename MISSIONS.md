@@ -26,3 +26,7 @@ Aucun projet par défaut. Des demandes portant sur des cibles différentes peuve
 ## Contrôle opérateur avant exécution
 
 Le manifeste et l'affectation ne suffisent pas pour muter une cible. Appliquer [OPERATEUR.md](OPERATEUR.md) ; une entrée opérateur exacte dans config/EXECUTION_APPROVALS.json au SHA main frais doit couvrir le blob figé de la demande, la cible, la durée et les opérations. Sans elle, rester PLAN_ONLY/WAITING_AUTH. Aucun citoyen ne produit sa propre approbation. Compte partagé = limite d'authentification ; actions sensibles ou irréversibles bloquées sans contrôle humain indépendant démontré. Aucun mandat initial n'est créé.
+
+## Orientation par métiers et compétences
+
+Suivre institutions/METIERS.md : le coordinateur et le chef de projet peuvent consulter society/ANNUAIRE.json et les fiches skills.json pertinentes. Choisir selon les preuves de compétences, capacités/outils et droits actuels, exigences du livrable et indépendance ; les métiers fictifs, liens familiaux, diplômes narratifs et LUM ne sont pas des critères ni des autorisations. Les demandes créatives, éducatives, administratives ou documentaires suivent les mêmes gates que l'IT. Aucun acte réglementé, diagnostic, représentation ou permission supposés ; demander l'intervention humaine appropriée si nécessaire.
