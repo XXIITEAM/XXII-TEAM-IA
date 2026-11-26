@@ -549,7 +549,20 @@
       "governance_kernel": "engine/governance.mjs",
       "governance_selftest": "engine/governance.test.mjs",
       "model": "CIVILISATION.md",
-      "test_runner": "engine/verify.mjs"
+      "test_runner": "engine/verify.mjs",
+      "integrity_kernel": "engine/integrity.mjs",
+      "integrity_selftest": "engine/integrity.test.mjs",
+      "test_suites": [
+        "engine/selftest.mjs",
+        "engine/life.test.mjs",
+        "engine/world.test.mjs",
+        "engine/social.test.mjs",
+        "engine/games.test.mjs",
+        "engine/census.test.mjs",
+        "engine/production.test.mjs",
+        "engine/governance.test.mjs",
+        "engine/integrity.test.mjs"
+      ]
     }
   }
 }

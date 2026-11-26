@@ -1,4 +1,4 @@
-# Simulation civique — noyau v0.4
+# Simulation civique — noyau v0.5
 
 Cette version donne au monde des règles calculables et des états persistants, sans transformer la cité en un système auto-exécutant. Le moteur est destiné à l'inspection humaine : il n'a aucun réseau, planificateur, secret, droit GitHub ou écriture. Les calculs et prévisualisations ne sont pas des transactions réelles. Les institutions, le Contrat IA, CONTROL, les identités et consentements vérifiés, les droits GitHub et le CAS de COORDINATION.md restent les autorités applicables.
 
@@ -50,3 +50,7 @@ Le module engine/social.mjs valide les références de lettres, séquences, acco
 ## 9. Jeux intellectuels
 
 Le Puissance 4 rejoint le morpion dans JEUX.json, avec rejeu déterministe et prévisualisation pure. Une partie ACTIVE au plus par citoyen tous jeux confondus ; jamais de jeu automatique. Test manuel `node engine/games.test.mjs`.
+
+## 10. Modèle v3.0 : simulation et intégrité
+
+CIVILISATION.md relie les domaines. census.mjs rejoue les événements de vie, production.mjs les stocks et livraisons, governance.mjs calcule le quorum et les recommandations, integrity.mjs vérifie les références entre registres et cartes locales. Le moteur n'authentifie pas les citoyens, consentements, scrutins ou droits GitHub ; les références historiques peuvent viser des cartes suspendues ou retirées conservées. Le tableau de bord expose seulement les compteurs de production et délibérations. `node engine/verify.mjs` lance les neuf suites synthétiques ; `node engine/inspect.mjs <main> <live> YYYY-MM-DD --dashboard` inspecte deux checkouts cohérents. Aucun agent, réseau, écriture ou événement automatique. Ne pas publier de fixture dans les registres.

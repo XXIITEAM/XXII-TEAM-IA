@@ -42,6 +42,7 @@ export function familyErrors(civil,habitat,atlas,repo){
  for(const [id,c] of Object.entries(civil.children)){
   const history=(childEvents.get(id)??[]).sort((a,b)=>a.sequence-b.sequence);let stage=0,archived=false;
   if(history[0]?.kind!=="CHILD_CREATED"){bad("CHILD_HISTORY");continue}
+  const hHistory=(houseEvents.get(c?.household_id)??[]).sort((a,b)=>a.sequence-b.sequence);if(!hHistory.length||history[0].sequence<=hHistory[0].sequence||history.some(ev=>ev.kind!=="CHILD_ARCHIVED"&&hHistory[1]&&ev.sequence>=hHistory[1].sequence))bad("CHILD_HOUSEHOLD_ORDER");
   for(const ev of history.slice(1)){if(archived){bad("CHILD_HISTORY");break}if(ev.kind==="CHILD_STAGE"&&stages[stage+1]===ev.stage)stage++;else if(ev.kind==="CHILD_ARCHIVED")archived=true;else bad("CHILD_HISTORY")}
   if(c?.stage!==stages[stage]||c?.status!==(archived?"ARCHIVE":"ACTIF"))bad("CHILD_HISTORY");
  }

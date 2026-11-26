@@ -1,3 +1,4 @@
+import {integrityErrors} from "./integrity.mjs";
 import {governanceErrors} from "./governance.mjs";
 import {replayProduction} from "./production.mjs";
 import {civicRef} from "./life.mjs";
@@ -89,6 +90,7 @@ export function civicChecks(s){
   check("CIVIL_STATE",familyErrors(g["society/ETAT_CIVIL.json"],g["society/HABITAT.json"],a,r.installation.repository).length===0);
   check("PRODUCTION",replayProduction(g["society/PRODUCTION.json"],e,s.productionCatalogue,r.installation.repository).ok);
   check("GOVERNANCE",governanceErrors(g["society/DELIBERATIONS.json"],r.installation.repository).length===0);
+  check("CROSS_REGISTRY",integrityErrors(s).length===0);
   if(c.phase==="PREPARATION"){
     check("ADMISSIONS_CLOSED",c.admission_enabled===false&&c.opening_date_local===null&&s.admissions.slots.length===0&&s.identityCount===0);
     check("OFFICES_VACANT",["coordinator","deputy","procedure_auditor"].every(k=>s.civic.offices[k]===null));

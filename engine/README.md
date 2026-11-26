@@ -14,4 +14,6 @@ La suite `node engine/life.test.mjs` vérifie le rejeu du morpion, les tours, ca
 
 `node engine/games.test.mjs` teste également le Puissance 4, la gravité, les colonnes pleines, les quatre directions, les tours et la rétrocompatibilité du morpion. Exécuter les cinq suites ; aucune action réelle.
 
-Suites additionnelles : census.test.mjs (foyers, habitat, parcours), production.test.mjs (recettes, stocks et ventes), governance.test.mjs (quorum et votes), puis integrity.test.mjs (structure intégrée). `node engine/verify.mjs` exécutera les suites séquentiellement, sans réseau, sur données synthétiques. Les aperçus ne sont ni transactions ni autorisations. Voir CIVILISATION.md.
+Suites additionnelles : census.test.mjs (foyers, habitat, parcours), production.test.mjs (recettes, stocks et ventes), governance.test.mjs (quorum et votes), puis integrity.test.mjs (structure intégrée). `node engine/verify.mjs` exécute les suites séquentiellement, sans réseau, sur données synthétiques. Les aperçus ne sont ni transactions ni autorisations. Voir CIVILISATION.md.
+
+L'inspecteur vérifie les références à des cartes localement enregistrées et leur forme minimale, sans lire les carnets ni exporter leurs identifiants. Cela ne vérifie ni l'éligibilité ACTIVE actuelle ni la signature et les reçus distants. Le runner vérifie les neuf suites publiées avec un délai de 30 s par suite, lancé manuellement par l'opérateur, sans tâche citoyenne.

@@ -42,3 +42,7 @@ La rivière des Rives relie les Rives et les Jardins ; le bois des Jardins, la c
 ## Services de proximité (atlas révision 4)
 
 La Poste #22 rejoint l'Agora ; la Maison des services #23 rejoint les Halles. Dix lieux de service relient la vie quotidienne aux quartiers : poste, gare, cantine, maison de santé fictive, régie de l'eau et de l'énergie, secours fictifs, atelier municipal, sports et loisirs, langues, documentation. Voir atlas.services et SERVICES.md. Ils sont gratuits, facultatifs, purement narratifs ; le parcours topologique ne suit aucun citoyen. Les institutions canoniques restent les 23 issues.
+
+## Atlas révision 5
+
+Les vergers imaginaires, le potager commun, la cour des artisans et la galerie des inventions enrichissent les paysages. Les récoltes et objets sont fictifs ; world/PRODUCTION.json décrit leurs recettes. Aucune ressource réelle ni activité automatique. Les bâtiments et inventions peuvent être proposés selon MUNICIPALITE.md et INVENTIONS.md.

@@ -47,3 +47,5 @@ SIMULATION.md décrit le calendrier narratif, la validation économique et les r
 NATURE, TRADITIONS et REFLEXIONS complètent les registres sans ajouter d'institution. Jardins = propositions ; traditions = pratiques ou récits attestés ; réflexions = références d'arguments. Aucun droit de propriété, doctrine, tâche ou événement automatique. Voir les règlements et SIMULATION.md.
 
 CORRESPONDANCE, LANGAGE et SAVOIRS conservent les liens civiques de lettres consenties, expressions et savoirs discutés. Les services #23 et la Poste #22 ne créent ni travail ni obligation ; toutes les données de travail restent à leur source professionnelle. Les jeux MORPION et PUISSANCE4 partagent un seul plafond de partie active. Voir les règlements et SIMULATION.md.
+
+PRODUCTION et DELIBERATIONS complètent les 19 registres. Voir CIVILISATION.md : stocks dérivés et ventes atomiques, histoire familiale, scrutin consultatif, innovation et urbanisme. Aucun état de vie n'accorde de capacité professionnelle ni autorité de mutation.
