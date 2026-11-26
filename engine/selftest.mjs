@@ -3,7 +3,7 @@ import { calendar, economyErrors, previewEconomy } from "./civic.mjs";
 function selftest(){
  const results=[];const test=(name,f)=>{try{results.push({name,pass:f()===true})}catch(e){results.push({name,pass:false,error:String(e)})}};
  const A="CIT-9001",B="CIT-9002",ref="https://github.com/example/civ/issues/13#issuecomment-123";
- const ctx={phase:"OUVERT",pause:false,verifiedActiveIds:[A,B]};
+ const ctx={repository:"example/civ",phase:"OUVERT",pause:false,verifiedActiveIds:[A,B]};
  const base={fictional:true,currency:"LUM",revision:0,total_supply:1000,treasury:1000,wallets:{},shops:{},offers:{},transactions:{}};
  const grant=(e,id,actor)=>previewEconomy(e,{kind:"GRANT",id,actor_id:actor},ctx);
  const a=grant(base,"TX-A",A),b=grant(a.state,"TX-B",B);

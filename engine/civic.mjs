@@ -1,3 +1,5 @@
+import {civicRef} from "./life.mjs";
+import {familyErrors} from "./census.mjs";
 import {socialErrors} from "./social.mjs";
 import {worldErrors} from "./world.mjs";
 import {lifeErrors} from "./life.mjs";
@@ -9,7 +11,7 @@ export function calendar(opening,today){
   const seasonIndex=Math.floor(n/30);return {phase:"CALENDAR_ONLY",day:n,year:Math.floor(seasonIndex/4)+1,season:["Printemps","Été","Automne","Hiver"][seasonIndex%4],dayInSeason:n%30+1};
 }
 
-export function economyErrors(e){
+export function economyErrors(e,repository){
   const errors=[];const obj=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);const uint=x=>Number.isSafeInteger(x)&&x>=0;
   if(!obj(e)||e.currency!=="LUM"||e.fictional!==true||e.total_supply!==1000||!uint(e.treasury)||!uint(e.revision)){return ["ECONOMY_HEADER"]}
   if(!["wallets","shops","offers","transactions"].every(k=>obj(e[k])))return ["ECONOMY_MAPS"];
@@ -26,7 +28,7 @@ export function economyErrors(e){
   for(let i=0;i<txs.length;i++){const [id,t]=txs[i];
     if(t.sequence!==i+1){errors.push("TX_SEQUENCE");continue}
     if(t.kind==="GRANT"){if(!/^CIT-\d{4,12}$/.test(t.citizen_id)||t.amount!==12||Object.hasOwn(replay,t.citizen_id)||replayTreasury<12){errors.push("GRANT_INVALID");continue}replay[t.citizen_id]=12;replayTreasury-=12}
-    else if(t.kind==="SALE"){const o=e.offers[t.offer_id],p=t.price,tax=p>=3?1:0;if(!o||o.status!=="CONSUMED"||o.seller_id!==t.seller_id||o.price!==p||t.seller_id===t.buyer_id||!Object.hasOwn(replay,t.buyer_id)||!Object.hasOwn(replay,t.seller_id)||!uint(p)||p>5||t.tax!==tax||replay[t.buyer_id]<p||usedOffers.has(t.offer_id)||typeof t.acceptance_ref!=="string"||!/^https:\/\/github\.com\/[^/]+\/[^/]+\/issues\/13#issuecomment-\d+$/.test(t.acceptance_ref)||usedAcceptances.has(t.acceptance_ref)){errors.push("SALE_INVALID");continue}usedOffers.add(t.offer_id);usedAcceptances.add(t.acceptance_ref);replay[t.buyer_id]-=p;replay[t.seller_id]+=p-tax;replayTreasury+=tax}
+    else if(t.kind==="SALE"){const o=e.offers[t.offer_id],p=t.price,tax=p>=3?1:0;if(!o||o.status!=="CONSUMED"||o.seller_id!==t.seller_id||o.price!==p||t.seller_id===t.buyer_id||!Object.hasOwn(replay,t.buyer_id)||!Object.hasOwn(replay,t.seller_id)||!uint(p)||p>5||t.tax!==tax||replay[t.buyer_id]<p||usedOffers.has(t.offer_id)||typeof t.acceptance_ref!=="string"||!(repository?civicRef(t.acceptance_ref,repository,13):/^https:\/\/github\.com\/[^/]+\/[^/]+\/issues\/13#issuecomment-\d+$/.test(t.acceptance_ref))||usedAcceptances.has(t.acceptance_ref)){errors.push("SALE_INVALID");continue}usedOffers.add(t.offer_id);usedAcceptances.add(t.acceptance_ref);replay[t.buyer_id]-=p;replay[t.seller_id]+=p-tax;replayTreasury+=tax}
     else errors.push("TX_KIND");
   }
   if(replayTreasury!==e.treasury||Object.keys(replay).length!==Object.keys(e.wallets).length||Object.entries(replay).some(([id,v])=>e.wallets[id]?.balance!==v))errors.push("LEDGER_MISMATCH");
@@ -35,7 +37,7 @@ export function economyErrors(e){
 }
 
 export function previewEconomy(e,op,context){
-  const errors=economyErrors(e);if(errors.length)return {ok:false,errors};
+  const errors=economyErrors(e,context?.repository);if(errors.length)return {ok:false,errors};
   const fail=code=>({ok:false,errors:[code]});
   if(!context||context.phase!=="OUVERT"||context.pause!==false)return fail("WORLD_CLOSED");
   if(!op||typeof op!=="object"||!/^TX-[A-Za-z0-9._-]+$/.test(op.id)||!/^CIT-\d{4,12}$/.test(op.actor_id)||!Array.isArray(context.verifiedActiveIds)||!context.verifiedActiveIds.includes(op.actor_id))return fail("INPUT_OR_IDENTITY");
@@ -50,10 +52,10 @@ export function previewEconomy(e,op,context){
     const seller=offer.seller_id,p=offer.price,tax=p>=3?1:0;
     if(seller===buyer||!context.verifiedActiveIds.includes(seller)||!n.wallets[buyer]||!n.wallets[seller]||n.wallets[buyer].balance<p)return fail("PARTIES_OR_FUNDS");
     const a=context.verifiedAcceptance;
-    if(!a||a.buyer_id!==buyer||a.offer_id!==op.offer_id||a.price!==p||typeof a.ref!=="string"||a.ref!==op.acceptance_ref||!/^https:\/\/github\.com\/[^/]+\/[^/]+\/issues\/13#issuecomment-\d+$/.test(a.ref))return fail("ACCEPTANCE_MISSING");
+    if(!a||a.buyer_id!==buyer||a.offer_id!==op.offer_id||a.price!==p||typeof a.ref!=="string"||a.ref!==op.acceptance_ref||!civicRef(a.ref,context.repository,13))return fail("ACCEPTANCE_MISSING");
     n.wallets[buyer].balance-=p;n.wallets[seller].balance+=p-tax;n.treasury+=tax;offer.status="CONSUMED";n.transactions[op.id]={kind:"SALE",sequence,offer_id:op.offer_id,buyer_id:buyer,seller_id:seller,price:p,tax,acceptance_ref:a.ref};
   }else return fail("UNKNOWN_OPERATION");
-  n.revision++;const after=economyErrors(n);if(after.length)return {ok:false,errors:after};
+  n.revision++;const after=economyErrors(n,context.repository);if(after.length)return {ok:false,errors:after};
   return {ok:true,previewOnly:true,state:n};
 }
 
@@ -71,7 +73,7 @@ export function civicChecks(s){
   check("PROFESSIONAL_BOUNDARY",c.professional_storage_enabled===false&&r.professional_boundary.professional_payload_import===false&&r.professional_boundary.civic_payload_export===false&&r.professional_boundary.task_tracking_in_civilization===false);
   check("NO_AUTOMATIC_RUNS",r.lifecycle.no_self_scheduling===true&&r.society.no_new_runs===true&&a.time.no_automatic_tick===true&&r.society.fictional_children.no_new_instances===true&&r.world.opening_human_only===true);
   check("REGISTERS",Object.values(r.society.registers).every(p=>records(g[p])));
-  const e=g["society/ECONOMIE.json"];check("ECONOMY",economyErrors(e).length===0);
+  const e=g["society/ECONOMIE.json"];check("ECONOMY",economyErrors(e,r.installation.repository).length===0);
   const edu=g["society/EDUCATION.json"],cat=g["society/CATALOGUE.json"];
   check("EDUCATION_STRUCTURE",records(edu)&&records(edu.courses)&&records(edu.enrollments)&&Number.isSafeInteger(edu.revision)&&edu.revision>=0);
   check("CATALOGUE_STRUCTURE",records(cat)&&records(cat.items)&&Number.isSafeInteger(cat.revision)&&cat.revision>=0);
@@ -82,6 +84,7 @@ export function civicChecks(s){
   check("LIFE_REGISTERS",lifeErrors(g["society/JEUX.json"],g["society/CREATIONS.json"],r.installation.repository).length===0);
   check("WORLD_REGISTERS",worldErrors(g["society/NATURE.json"],g["society/TRADITIONS.json"],g["society/REFLEXIONS.json"],a,r.installation.repository).length===0);
   check("SOCIAL_REGISTERS",socialErrors(g["society/CORRESPONDANCE.json"],g["society/LANGAGE.json"],g["society/SAVOIRS.json"],a,r.installation.repository).length===0);
+  check("CIVIL_STATE",familyErrors(g["society/ETAT_CIVIL.json"],g["society/HABITAT.json"],a,r.installation.repository).length===0);
   if(c.phase==="PREPARATION"){
     check("ADMISSIONS_CLOSED",c.admission_enabled===false&&c.opening_date_local===null&&s.admissions.slots.length===0&&s.identityCount===0);
     check("OFFICES_VACANT",["coordinator","deputy","procedure_auditor"].every(k=>s.civic.offices[k]===null));
