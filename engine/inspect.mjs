@@ -10,7 +10,8 @@ const registeredIds=readdirSync(join(live,"citizens"),{withFileTypes:true}).filt
 let cardShapeErrors=0;
 for(const id of registeredIds){const card=read(live,"citizens/"+id+"/identity.json");if(card.schema_version!==2||card.citizen_id!==id||!["SIGNED_PENDING_RECEIPT","ACTIVE","SUSPENDED","RETIRED"].includes(card.status)||!card.contract||!card.entry)cardShapeErrors++}
 const identityCount=registeredIds.length;
-const registries=Object.fromEntries(Object.values(routing.society.registers).map(p=>[p,read(live,p)]));
+const registryPaths=Object.values(routing.society.registers);if(new Set(registryPaths).size!==registryPaths.length||registryPaths.some(p=>typeof p!=="string"||!/^society\/[A-Z_]+\.json$/.test(p)))throw Error("Invalid registry paths");
+const registries=Object.fromEntries(registryPaths.map(p=>[p,read(live,p)]));
 const s={routing,atlas:read(main,"world/ATLAS.json"),control:read(live,"state/CONTROL.json"),admissions:read(main,"config/ADMISSIONS.json"),identityTemplate:read(main,"templates/IDENTITY.template.json"),charter:readFileSync(join(main,"CONTRAT_IA.md"),"utf8"),civic:read(live,"state/CIVIC.json"),registries,identityCount,registeredIds,cardShapeErrors,productionCatalogue:read(main,"world/PRODUCTION.json")};
 const report=overview(s,today);console.log(JSON.stringify(mode==="--dashboard"?dashboardProjection(s,report):report,null,2));if(!report.validation.ok)process.exitCode=1;
 }catch(e){console.error("Snapshot unreadable or invalid:",e.message);process.exitCode=2;}}

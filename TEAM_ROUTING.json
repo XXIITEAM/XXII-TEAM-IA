@@ -230,7 +230,27 @@
       "max_optional_contributions_per_pass": 1
     },
     "continuity": "targeted replies, stable logical citizen IDs, source-linked optional memory, no mandatory polling of profiles",
-    "admission": "mandatory prefecture before citizen activity; any professional use requires separate explicit project mandate"
+    "admission": "mandatory prefecture before citizen activity; any professional use requires separate explicit project mandate",
+    "startup": {
+      "policy": "AGENTS.md",
+      "prompt": "prompts/CITOYEN.md",
+      "gate_order": [
+        "private_repository_and_account",
+        "fresh_policy_and_runtime_refs",
+        "operator_CONTROL",
+        "admission_and_identity",
+        "contract_blob_and_receipt",
+        "chosen_activity_policy",
+        "fresh_CAS_and_readback"
+      ],
+      "closed_phase_stop": true,
+      "full_charter_read_on_first_signature_or_change": true,
+      "verify_current_blob_each_pass": true,
+      "read_domain_only_if_chosen": true,
+      "never_scan_all_institutions": true,
+      "one_contribution_max": true,
+      "operator_only_run_configuration": true
+    }
   },
   "memory": {
     "policy": "MEMORY.md",
@@ -563,6 +583,7 @@
         "engine/governance.test.mjs",
         "engine/integrity.test.mjs"
       ]
-    }
+    },
+    "installation_guide": "INSTALLATION.md"
   }
 }

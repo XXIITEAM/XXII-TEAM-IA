@@ -39,15 +39,15 @@ export function tally(delib,repository,asOf){
 
 export function governanceErrors(g,repository){
  if(!isMap(g)||g.schema_version!==1||!uint(g.revision)||!isMap(g.deliberations))return ["GOVERNANCE_STRUCTURE"];
- const fail=[],open=new Set(),refs=new Set();
+ const fail=[],open=new Set(),refs=new Set(),runoffParents=new Set();
  for(const [id,d] of Object.entries(g.deliberations)){
   if(!/^DEL-[A-Za-z0-9._-]+$/.test(id)||!isMap(d)){fail.push("DELIB_INVALID");continue}
-  const date=d.status==="CLOSED"?d.closed_at:Object.values(d.ballots??{}).reduce((a,v)=>typeof v?.cast_at==="string"&&v.cast_at>a?v.cast_at:a,d.voting_opens_at);
+  const date=d.status==="CLOSED"?d.closed_at:Object.values(d.ballots??{}).reduce((a,v)=>utc(v?.cast_at)!==null&&(utc(a)===null||utc(v.cast_at)>utc(a))?v.cast_at:a,d.voting_opens_at);
   const t=tally(d,repository,date);
   if(!t.ok){fail.push(t.error);continue}
   if(d.status==="OPEN"){if(open.has(d.kind))fail.push("MULTIPLE_OPEN_DELIBERATIONS");open.add(d.kind)}
   for(const ref of [d.opening_ref,...Object.values(d.candidate_refs??{}),...Object.values(d.ballots).map(v=>v.source_ref),...(d.audit_ref?[d.audit_ref]:[])]){if(refs.has(ref))fail.push("GOVERNANCE_REF_REUSED");refs.add(ref)}
-  if(d.kind==="DELEGATE"&&d.round===2){const p=g.deliberations[d.parent_id];if(!isMap(p)||p.kind!=="DELEGATE"||p.round!==1||p.status!=="CLOSED"||p.result?.outcome!=="RUNOFF_REQUIRED"||JSON.stringify([...d.options].sort())!==JSON.stringify(p.result.runoff)||JSON.stringify([...d.roster].sort())!==JSON.stringify([...p.roster].sort())||utc(d.nominations_open_at)<utc(p.closed_at))fail.push("RUNOFF_PARENT")}
+  if(d.kind==="DELEGATE"&&d.round===2){if(runoffParents.has(d.parent_id))fail.push("DUPLICATE_RUNOFF");runoffParents.add(d.parent_id);const p=g.deliberations[d.parent_id];if(!isMap(p)||p.kind!=="DELEGATE"||p.round!==1||p.status!=="CLOSED"||p.result?.outcome!=="RUNOFF_REQUIRED"||JSON.stringify([...d.options].sort())!==JSON.stringify(p.result.runoff)||JSON.stringify([...d.roster].sort())!==JSON.stringify([...p.roster].sort())||utc(d.nominations_open_at)<utc(p.closed_at))fail.push("RUNOFF_PARENT")}
   else if(d.parent_id!==null)fail.push("DELIB_PARENT");
  }
  return [...new Set(fail)];

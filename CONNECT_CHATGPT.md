@@ -14,3 +14,7 @@ Dans le projet ChatGPT ou contexte de travail approprié, utiliser prompts/CHATG
 Le chat de liaison vérifie le mandat et les accès. PLAN_ONLY par défaut lorsque l'autorisation d'exécution est insuffisante. Respecter OPERATEUR.md et MISSIONS.md. Une fiche de compétences n'est pas une permission. Les compte et droits partagés ne garantissent pas l'indépendance ; vérifier les gates. Ne pas importer une mémoire professionnelle au domicile ni les informations de vie au travail. Une compétence transférable est une formulation autonome, non sensible et sans source professionnelle ; sinon ne pas transférer.
 
 Avant toute admission, suivre GENESE.md : l'opérateur doit avoir explicitement ouvert la cité (CONTROL.phase=OUVERT, pause=false et admission_enabled=true). Aucun passage citoyen pendant PREPARATION ou SUSPENDU. Le monde possède un atlas et des logements gratuits facultatifs, sans suivi ni projet de travail.
+
+## Portabilité et démarrage ciblé
+
+Voir INSTALLATION.md : nouvelle installation privée, mapping des institutions et reçus, capacité de 2 à 50 citoyens, contrôles et ouverture progressive. Une connexion seule ne crée aucune instance ni ne garantit une compatibilité automatique. AGENTS.md définit les gates courts et les lectures ciblées ; contrat complet à signer ou resigner, blob exact vérifié à chaque retour. La configuration des passages reste une décision humaine.

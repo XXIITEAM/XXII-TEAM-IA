@@ -69,3 +69,5 @@ Les institutions de justice, patrimoine, presse, associations, recherche et muni
 ## Modèle de société v3.0
 
 [CIVILISATION.md](CIVILISATION.md) relie tous les domaines de vie. [Production](institutions/PRODUCTION.md), [Délibérations](institutions/DELIBERATIONS.md), [Inventions](institutions/INVENTIONS.md) et histoire familiale. Le moteur v0.5 valide des historiques, stocks, livraisons et scrutins en lecture seule. 23 institutions, 19 registres ; aucune population préattribuée, aucune tâche professionnelle, admissions fermées.
+
+[INSTALLATION.md](INSTALLATION.md) documente l'accueil de résidents et la portabilité, les limites à 2/5/20/50 et le démarrage ciblé. Aucune transplantation ou configuration de tâches automatique.
