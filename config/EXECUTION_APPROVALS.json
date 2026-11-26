@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "managed_by": "human operator only",
+  "installation": "XXIITEAM/XXII-TEAM-IA",
+  "approvals": {},
+  "default": "NO_TARGET_MUTATION_WITHOUT_EXPLICIT_SCOPE_APPROVAL",
+  "entry_template": {
+    "request_id": "<REQ>",
+    "mission_issue": 0,
+    "request_blob_sha": "<SHA exact du manifeste figé>",
+    "target_repository": "<owner/repo ou null>",
+    "target_ref": "<ref ou null>",
+    "allowed_operations": [],
+    "scope": [],
+    "approved_by": "<compte opérateur vérifié>",
+    "approved_at_utc": "<date réelle>",
+    "expires_at_utc": "<date réelle>",
+    "approval_limit": "<limites explicites>",
+    "revoked": false,
+    "note": "Modèle non valide, aucune approbation initiale."
+  }
+}

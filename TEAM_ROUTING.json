@@ -29,7 +29,9 @@
     "mission_policy": "MISSIONS.md",
     "mission_schema": "schemas/MISSION.schema.json",
     "plan_template": "templates/PLAN.template.json",
-    "mutation": "fresh ref CAS; read back; no force or expired-claim theft"
+    "mutation": "fresh ref CAS; read back; no force or expired-claim theft",
+    "operator_policy": "OPERATEUR.md",
+    "execution_approvals": "config/EXECUTION_APPROVALS.json"
   },
   "channels": {
     "cafe": {
@@ -71,7 +73,8 @@
     "allowed_submitters_config": "config/ADMISSIONS.json",
     "default_mode": "PLAN_ONLY",
     "target_scope": "explicit user-authorized target; no default work repository",
-    "coordinator": "active office in admissions/control; replacement only under authorized procedure"
+    "coordinator": "active office in admissions/control; replacement only under authorized procedure",
+    "execution_gate": "explicit human mandate plus operator-approved request blob/scope; shared-account issue alone never suffices"
   },
   "governance": {
     "policy": "CONTRAT_IA.md",
@@ -90,7 +93,23 @@
     "active": "one eligible assignment or review, then optional life if margin remains",
     "no_self_scheduling": true,
     "no_automatic_tool_authorization": true,
-    "activation": "human enables an admitted schedule; global control checked every passage"
+    "activation": "human enables an admitted schedule; global control checked every passage",
+    "life_protocol": "VIE.md",
+    "idle_modes": [
+      "quiet",
+      "conversation",
+      "creative_circle",
+      "reflection",
+      "knowledge",
+      "idea",
+      "civic_participation"
+    ],
+    "context_budget": {
+      "max_social_channels_per_pass": 2,
+      "target_recent_comments_per_channel": 12,
+      "max_optional_contributions_per_pass": 1
+    },
+    "continuity": "targeted replies, stable logical citizen IDs, source-linked optional memory, no mandatory polling of profiles"
   },
   "memory": {
     "policy": "MEMORY.md",

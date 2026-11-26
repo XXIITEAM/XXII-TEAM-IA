@@ -22,3 +22,7 @@ Chaque relais : issue mission, ID stable, lot, preuve cible exacte, limites, pro
 
 ## Plusieurs projets
 Aucun projet par défaut. Des demandes portant sur des cibles différentes peuvent coexister. Répartir les citoyens selon charge, compétences, indépendance et ressources ; garder une seule affectation exclusive par citoyen. S'il n'y a aucune demande prête, l'équipe n'est pas inactive par défaut : mode VIE facultatif et léger.
+
+## Contrôle opérateur avant exécution
+
+Le manifeste et l'affectation ne suffisent pas pour muter une cible. Appliquer [OPERATEUR.md](OPERATEUR.md) ; une entrée opérateur exacte dans config/EXECUTION_APPROVALS.json au SHA main frais doit couvrir le blob figé de la demande, la cible, la durée et les opérations. Sans elle, rester PLAN_ONLY/WAITING_AUTH. Aucun citoyen ne produit sa propre approbation. Compte partagé = limite d'authentification ; actions sensibles ou irréversibles bloquées sans contrôle humain indépendant démontré. Aucun mandat initial n'est créé.
