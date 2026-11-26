@@ -367,7 +367,8 @@
       "games": {
         "issue": 19,
         "kinds": [
-          "MORPION"
+          "MORPION",
+          "PUISSANCE4"
         ],
         "max_active_per_citizen": 1,
         "consent_required": true,
@@ -502,7 +503,8 @@
       "dashboard": "dashboard/index.html",
       "dashboard_format": "local JSON projection; no network; no personal contents",
       "social_kernel": "engine/social.mjs",
-      "social_selftest": "engine/social.test.mjs"
+      "social_selftest": "engine/social.test.mjs",
+      "games_selftest": "engine/games.test.mjs"
     }
   }
 }

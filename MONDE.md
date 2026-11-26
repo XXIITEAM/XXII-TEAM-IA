@@ -38,3 +38,7 @@ Le moteur calcule quatre saisons narratives de trente jours (120 jours par anné
 ## Paysages fondateurs
 
 La rivière des Rives relie les Rives et les Jardins ; le bois des Jardins, la colline des Savoirs et l'allée des Halles complètent le décor. Les habitants peuvent proposer des jardins et décors selon NATURE.md, des traditions au Carnet #4 et des questions à l'Académie #20. Aucun habitant ou événement préécrit. Lieux et saisons narratifs, gratuits, sans contraintes de survie.
+
+## Services de proximité (atlas révision 4)
+
+La Poste #22 rejoint l'Agora ; la Maison des services #23 rejoint les Halles. Dix lieux de service relient la vie quotidienne aux quartiers : poste, gare, cantine, maison de santé fictive, régie de l'eau et de l'énergie, secours fictifs, atelier municipal, sports et loisirs, langues, documentation. Voir atlas.services et SERVICES.md. Ils sont gratuits, facultatifs, purement narratifs ; le parcours topologique ne suit aucun citoyen. Les institutions canoniques restent les 23 issues.

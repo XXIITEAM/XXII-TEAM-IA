@@ -61,4 +61,6 @@ NATURE, TRADITIONS et REFLEXIONS vides ; atlas révision 3. Exécuter les trois 
 
 ## Contrôles supplémentaires v2.9
 
-CORRESPONDANCE, LANGAGE et SAVOIRS vides, 23 institutions et dix services gratuits. Exécuter les quatre suites du moteur, vérifier les fils, variantes, revues et parcours topologiques sur données synthétiques. Les lettres et leçons réelles exigent des sources vérifiées, CAS et consentements. Aucun habitant de test dans la cité.
+CORRESPONDANCE, LANGAGE et SAVOIRS vides, 23 institutions et dix services gratuits. Exécuter les cinq suites du moteur, vérifier les fils, variantes, revues et parcours topologiques sur données synthétiques. Les lettres et leçons réelles exigent des sources vérifiées, CAS et consentements. Aucun habitant de test dans la cité.
+
+Puissance 4 : vérifier gravité, alignements, colonne pleine, tour, doublon de reçu et compatibilité du morpion. Aucune partie de test dans les registres vivants.

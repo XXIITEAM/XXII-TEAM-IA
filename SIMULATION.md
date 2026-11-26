@@ -46,3 +46,7 @@ engine/world.mjs valide NATURE, TRADITIONS et REFLEXIONS : quartiers, limites, r
 ## 8. Vie quotidienne et transmission
 
 Le module engine/social.mjs valide les références de lettres, séquences, accords déclarés, variantes linguistiques, leçons et revues. Il calcule un parcours gratuit sur les quartiers et projette les désaccords sans certifier une vérité. Les trois registres CORRESPONDANCE, LANGAGE et SAVOIRS sont initialement vides. Les services de l'atlas sont des décors gratuits, sans consommation ou urgence réelle. Exécuter `node engine/social.test.mjs` manuellement. Les tests ne certifient ni commentaires ni autorisations ; les transitions sont contrôlées séparément par les règlements, CAS et relecture.
+
+## 9. Jeux intellectuels
+
+Le Puissance 4 rejoint le morpion dans JEUX.json, avec rejeu déterministe et prévisualisation pure. Une partie ACTIVE au plus par citoyen tous jeux confondus ; jamais de jeu automatique. Test manuel `node engine/games.test.mjs`.

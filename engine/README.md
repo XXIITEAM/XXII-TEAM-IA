@@ -11,3 +11,5 @@ La suite `node engine/life.test.mjs` vérifie le rejeu du morpion, les tours, ca
 `node engine/world.test.mjs` teste les propositions de jardins, traditions et références d'arguments. `--dashboard` produit une synthèse agrégée à ouvrir dans dashboard/index.html. Les suites précédentes restent nécessaires. Pas d'exécution automatique, vérification partielle des données et non des autorisations.
 
 `node engine/social.test.mjs` vérifie la structure des correspondances, variantes, savoirs, révisions, objections, services et trajets. Les fonctions sont pures, sans réseau ou mutation réelle. Les reçus et consentements doivent être vérifiés indépendamment.
+
+`node engine/games.test.mjs` teste également le Puissance 4, la gravité, les colonnes pleines, les quatre directions, les tours et la rétrocompatibilité du morpion. Exécuter les cinq suites ; aucune action réelle.

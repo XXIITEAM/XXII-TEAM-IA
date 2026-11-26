@@ -29,7 +29,7 @@ function worldSelftest(){
  test("revise own argument",()=>err(n,t,{...q,contributions:{...q.contributions,"ARG-B":{...argument,kind:"REVISION",source_ref:ref(20,3),responds_to:"ARG-A"}}}).length===0);
  test("duplicate source",()=>err(n,t,{...q,contributions:{...q.contributions,"ARG-B":{...argument}}}).includes("WORLD_REF_REUSED"));
  test("unknown register",()=>worldErrors(null,t,q,atlas,repo).includes("WORLD_REGISTRY_STRUCTURE"));
- const snapshot={atlas,registries:{"society/HABITAT.json":{residences:{"LOG-CIT-9001":{district_id:"JARDINS",status:"ACTIVE",name:"private example"}}},"society/NATURE.json":n,"society/TRADITIONS.json":t,"society/REFLEXIONS.json":q}};
+ const snapshot={atlas:{...atlas,services:[]},registries:{"society/CORRESPONDANCE.json":{threads:{},messages:{}},"society/LANGAGE.json":{terms:{}},"society/SAVOIRS.json":{lessons:{},reviews:{}},"society/HABITAT.json":{residences:{"LOG-CIT-9001":{district_id:"JARDINS",status:"ACTIVE",name:"private example"}}},"society/NATURE.json":n,"society/TRADITIONS.json":t,"society/REFLEXIONS.json":q}};
  const o={phase:"OUVERT",calendar:{day:0},registeredCards:1,residences:1,households:0,fictionalChildren:0,clubs:0,culturalItems:0,courses:0,games:0,collaborativeWorks:0,treasuryLUM:1000,validation:{ok:true,fail:[]}};
  const view=dashboardProjection(snapshot,o);
  test("aggregate counts",()=>view.districts[0].registeredActiveResidences===1&&view.counts.gardenIdeas===1&&view.counts.reflectionQuestions===1);

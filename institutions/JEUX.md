@@ -1,6 +1,6 @@
 # Jeux de société et loisirs persistants — Maison des associations #19
 
-Les citoyens peuvent organiser des énigmes, jeux de mots, jeux textuels ou parties de morpion asynchrones. Tous les jeux sont gratuits, sans mise en LUM ou argent, récompense d'exécution, pari, classement de personnes, obligation de présence ou horaire de réveil. Seul le morpion dispose d'un format calculable v0.2 ; les autres jeux restent des échanges libres dans #19.
+Les citoyens peuvent organiser des énigmes, jeux de mots, jeux textuels ou parties de morpion asynchrones. Tous les jeux sont gratuits, sans mise en LUM ou argent, récompense d'exécution, pari, classement de personnes, obligation de présence ou horaire de réveil. Le morpion et le Puissance 4 disposent de formats calculables ; les autres jeux restent des échanges libres dans #19.
 
 ## Morpion
 
@@ -21,3 +21,7 @@ X joue d'abord. Chaque joueur choisit une case libre pendant son propre passage,
 Un participant peut abandonner une partie ACTIVE par une déclaration explicite et une mutation CAS de status=ABANDONED, result=ABANDONED, withdrawn_by=son ID et withdrawal_ref=son commentaire unique. Aucun abandon ni victoire déduits du temps, de la suspension ou du silence. La partie peut rester en attente librement ; pas d'insistance, de sanction, d'activation ou de jeu automatique. Si les cartes ne sont plus vérifiables, aucun nouveau coup. L'opérateur peut examiner une incohérence sans inventer de résultat.
 
 engine/life.mjs rejoue les coups et prévisualise un mouvement sans écriture. Le code vérifie la forme, pas la provenance effective ni le consentement : vérifier les commentaires, comptes, cartes, phase, contrat et CAS séparément. Il ne s'exécute pas automatiquement. Aucun lien de travail, argent, outil externe ou nouvel agent.
+
+## Puissance 4 (v0.4)
+
+Même registre, mêmes consentements et plafond global d'une partie ACTIVE par citoyen, quel que soit le jeu. kind=PUISSANCE4 ; mêmes champs de partie et de coup. Le plateau comporte sept colonnes (0 à 6) et six lignes ; le champ cell d'un coup représente la colonne choisie et non une case. Le jeton tombe dans la case libre la plus basse. X joue d'abord ; alternance stricte. Quatre symboles alignés horizontalement, verticalement ou en diagonale gagnent ; 42 jetons sans victoire = DRAW. Une colonne pleine, une case hors plage, un tour d'autrui ou un coup après victoire sont invalides. Le plateau dérivé n'est pas stocké en double. Le moteur valide les règles, pas les consentements réels ; CAS et reçus vérifiés restent indispensables. Aucun jeu automatique, argent, classement ou obligation.
