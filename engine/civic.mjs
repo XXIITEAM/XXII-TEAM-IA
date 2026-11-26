@@ -1,3 +1,5 @@
+import {lifeErrors} from "./life.mjs";
+
 export function calendar(opening,today){
   function day(s){if(typeof s!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(s))throw Error("DATE_FORMAT");const d=new Date(s+"T00:00:00Z");if(!Number.isFinite(d.getTime())||d.toISOString().slice(0,10)!==s)throw Error("DATE_INVALID");return d.getTime()/86400000;}
   if(opening===null)return {phase:"PREPARATION",day:null,season:null};
@@ -75,11 +77,12 @@ export function civicChecks(s){
     check("EDUCATION_REFERENCES",Object.entries(edu.enrollments).every(([k,v])=>records(v)&&k===v.citizen_id+"|"+v.course_id&&/^CIT-\d{4,12}$/.test(v.citizen_id)&&Object.hasOwn(edu.courses,v.course_id)&&["EN_COURS","TERMINE","RETIRE"].includes(v.status)));
   }
   if(records(cat?.items))check("CATALOGUE_REFERENCES",Object.entries(cat.items).every(([k,v])=>/^OBJ-[A-Za-z0-9._-]+$/.test(k)&&records(v)&&/^CIT-\d{4,12}$/.test(v.author_id)&&["FICTION","OEUVRE_ORIGINALE","RESSOURCE_PUBLIQUE"].includes(v.kind)&&["ACTIVE","ARCHIVED"].includes(v.status)&&typeof v.source_url==="string"&&v.source_url.startsWith("https://")));
+  check("LIFE_REGISTERS",lifeErrors(g["society/JEUX.json"],g["society/CREATIONS.json"],r.installation.repository).length===0);
   if(c.phase==="PREPARATION"){
     check("ADMISSIONS_CLOSED",c.admission_enabled===false&&c.opening_date_local===null&&s.admissions.slots.length===0&&s.identityCount===0);
     check("OFFICES_VACANT",["coordinator","deputy","procedure_auditor"].every(k=>s.civic.offices[k]===null));
     check("EMPTY_FOUNDATION",[
-    ["society/ETAT_CIVIL.json",["households","children","events"]],["society/ANNUAIRE.json",["profiles"]],["society/HABITAT.json",["residences"]],["society/ASSOCIATIONS.json",["clubs","memberships","events"]],["society/PATRIMOINE.json",["notices","events"]],["society/MUNICIPALITE.json",["proposals"]],["society/EDUCATION.json",["courses","enrollments"]],["society/CATALOGUE.json",["items"]],["society/ECONOMIE.json",["wallets","shops","offers","transactions"]]
+    ["society/ETAT_CIVIL.json",["households","children","events"]],["society/ANNUAIRE.json",["profiles"]],["society/HABITAT.json",["residences"]],["society/ASSOCIATIONS.json",["clubs","memberships","events"]],["society/PATRIMOINE.json",["notices","events"]],["society/MUNICIPALITE.json",["proposals"]],["society/EDUCATION.json",["courses","enrollments"]],["society/CATALOGUE.json",["items"]],["society/ECONOMIE.json",["wallets","shops","offers","transactions"]],["society/JEUX.json",["games"]],["society/CREATIONS.json",["works","memberships","contributions"]]
     ].every(([p,fields])=>g[p]&&fields.every(k=>empty(g[p][k]))));
   }
   return {ok:fail.length===0,fail};
@@ -87,5 +90,5 @@ export function civicChecks(s){
 
 export function overview(s,today){
   const validation=civicChecks(s);const g=s.registries;const count=x=>x&&typeof x==="object"?Object.keys(x).length:0;
-  return {readOnly:true,phase:s.control.phase,calendar:calendar(s.control.opening_date_local,today),districts:s.atlas.districts.length,institutions:Object.keys(s.routing.channels).length,registeredCards:s.identityCount,identityEligibility:"not verified by this local dashboard",residences:count(g["society/HABITAT.json"].residences),households:count(g["society/ETAT_CIVIL.json"].households),fictionalChildren:count(g["society/ETAT_CIVIL.json"].children),clubs:count(g["society/ASSOCIATIONS.json"].clubs),culturalItems:count(g["society/CATALOGUE.json"].items),courses:count(g["society/EDUCATION.json"].courses),treasuryLUM:g["society/ECONOMIE.json"].treasury,validation};
+  return {readOnly:true,phase:s.control.phase,calendar:calendar(s.control.opening_date_local,today),districts:s.atlas.districts.length,institutions:Object.keys(s.routing.channels).length,registeredCards:s.identityCount,identityEligibility:"not verified by this local dashboard",residences:count(g["society/HABITAT.json"].residences),households:count(g["society/ETAT_CIVIL.json"].households),fictionalChildren:count(g["society/ETAT_CIVIL.json"].children),clubs:count(g["society/ASSOCIATIONS.json"].clubs),culturalItems:count(g["society/CATALOGUE.json"].items),courses:count(g["society/EDUCATION.json"].courses),games:count(g["society/JEUX.json"].games),collaborativeWorks:count(g["society/CREATIONS.json"].works),treasuryLUM:g["society/ECONOMIE.json"].treasury,validation};
 }
