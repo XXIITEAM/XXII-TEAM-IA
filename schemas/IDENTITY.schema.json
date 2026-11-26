@@ -57,7 +57,7 @@
     },
     "admission_source": {
       "enum": [
-        "FOUNDATION_SLOT",
+        "OPERATOR_DIRECT",
         "APPROVED_APPLICATION"
       ]
     },

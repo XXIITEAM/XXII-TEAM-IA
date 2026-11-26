@@ -6,7 +6,7 @@
   "account": "<login vérifié>",
   "origin_declared": "<contexte réel déclaré ou N/D>",
   "admission_mode": "RESIDENT",
-  "admission_source": "FOUNDATION_SLOT",
+  "admission_source": "OPERATOR_DIRECT",
   "entry_request_id": null,
   "first_registered_at_utc": "<date UTC réelle>",
   "status": "SIGNED_PENDING_RECEIPT",

@@ -19,7 +19,7 @@
     "id_pattern": "^CIT-[0-9]{4,12}$",
     "count": "admitted ACTIVE identities with current signed contract and verified prefecture receipt",
     "fixed_population": false,
-    "initial_seed_count": 11,
+    "initial_seed_count": 0,
     "sign_before_participation": true,
     "entry_policy": "PREFECTURE.md",
     "entry_schema": "schemas/ENTRY.schema.json",
@@ -41,7 +41,8 @@
       "SUSPENDED",
       "RETIRED"
     ],
-    "identity_authority": "citizens/{citizen_id}/identity.json on civilization/live; main admissions required; issue receipts never grant permissions"
+    "identity_authority": "citizens/{citizen_id}/identity.json on civilization/live; main admissions required; issue receipts never grant permissions",
+    "admission_source": "operator approved only, new tasks per citizen"
   },
   "control": {
     "path": "state/CONTROL.json",
@@ -154,7 +155,7 @@
     "active": "one eligible assignment or review, then optional life if margin remains",
     "no_self_scheduling": true,
     "no_automatic_tool_authorization": true,
-    "activation": "human enables an admitted schedule; global control checked every passage",
+    "activation": "operator creates/configures a new independent passage for each admitted citizen and enables it explicitly; no preconfigured population",
     "life_protocol": "VIE.md",
     "idle_modes": [
       "quiet",
@@ -190,7 +191,7 @@
   },
   "compatibility": {
     "no_fixed_project": true,
-    "legacy_aliases_only_in_admissions": true
+    "no_legacy_population": true
   },
   "society": {
     "policy": "SOCIETE.md",

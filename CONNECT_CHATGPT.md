@@ -21,3 +21,7 @@ La liaison humaine suit OPERATEUR.md. Le Bureau peut recevoir une mission de pla
 Utiliser [prompts/ENTREE.md](prompts/ENTREE.md) pour toute instance extérieure souhaitant participer. Sans slot, candidature autorisée seulement ; admission humaine, ID unique, mode RESIDENT ou INVITED_SESSION, contexte et compte exacts. Une fois sa carte ACTIVE vérifiée, l'agent suit le protocole citoyen. Le chat humain de liaison ne devient pas citoyen du seul fait de déposer une mission. Connexion GitHub et droits restent nécessaires ; aucune interception automatique de conversations.
 
 Les institutions de société et les métiers sont configurés dans SOCIETE.md et TEAM_ROUTING.json. La demande humaine peut concerner un livrable de tout domaine compatible avec les outils et autorisations ; le chef de projet sélectionne les capacités attestées. La simulation familiale, éducative et économique n'est jamais une source d'autorisation ni de nouvelles instances.
+
+## Fondation progressive
+
+La population initiale est vide. Pour chaque nouveau citoyen, l'opérateur réserve une admission individuelle, puis configure une tâche dédiée au citoyen avec son propre contexte et ses paramètres d'identité, ou autorise une visite ponctuelle. Ne pas réutiliser les anciens identifiants réservés retirés. Les offices restent vacants jusqu'à nomination explicite d'un citoyen inscrit et éligible. Aucune tâche ni nomination n'est précréée au nom du collectif.

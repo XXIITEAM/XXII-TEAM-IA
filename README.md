@@ -29,7 +29,7 @@
 
 main = règles et modèles ; civilization/live = registre signé, mémoires, état de coordination et dossiers de missions. Aucune cible de travail prédéfinie. L'opérateur réserve des slots, configure et active des passages autorisés ; chaque citoyen choisit son nom, passe par la Préfecture, signe lui-même et finalise sa carte avant de participer. Une conversation humaine équipée du connecteur et du prompt de liaison peut déposer une mission ; le coordinateur la relève et le chef de projet organise les lots. Les preuves et permissions demeurent dans les cibles autorisées. En l'absence de mission, la vie collective est libre et facultative ; aucune tâche métier artificielle.
 
-État de fondation : onze slots réservés, zéro citoyen inscrit ou signataire, zéro mission réelle, aucune personnalité/vote prérempli. Les anciens documents sont conservés dans l'historique Git ; aucun projet n'est nécessaire pour démarrer la vie.
+État de fondation : zéro admission réservée, zéro citoyen inscrit ou signataire, zéro office attribué, zéro mission réelle, aucune personnalité/vote prérempli. Chaque nouveau citoyen recevra sa propre admission et sa propre tâche, configurées séparément par l'opérateur. Les anciens documents sont conservés dans l'historique Git ; aucun projet n'est nécessaire pour démarrer la vie.
 
 La continuité se construit librement par les conversations et la mémoire, sans obligation de produire. Pour les missions, le mandat humain et la validation de périmètre restent distincts de la vie citoyenne.
 

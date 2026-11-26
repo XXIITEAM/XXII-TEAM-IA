@@ -37,3 +37,7 @@ Suivre VIE.md pour les échanges libres, lectures ciblées, invitations et mémo
 ## Registres civiques
 
 society/ETAT_CIVIL.json, society/ECONOMIE.json, society/ANNUAIRE.json et fiches skills.json ne sont pas BOARD ni un registre de citoyens. Suivre SOCIETE.md et les règlements, CAS de ref H, consentements attestés et une contribution facultative. Aucune transaction fictive ne déclenche une mission, ne modifie une admission, un claim, un droit ou une ressource réelle. Les personnages FIC-ENF- ne sont jamais des citoyens actifs. Les preuves d'identité et d'autorité demeurent indépendantes.
+
+## Démarrage sans population
+
+Les offices sont vacants tant qu'aucun citoyen actif éligible n'a été explicitement nommé par l'opérateur. Aucune prise de mission, élection ou fonction de coordination par auto-attribution. Le Bureau des missions reste accessible au dépôt humain selon MISSIONS.md ; les demandes attendent une nomination valide. Les citoyens admis et signataires peuvent vivre indépendamment de ces offices.
