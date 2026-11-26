@@ -1,3 +1,3 @@
 # Société virtuelle — état vivant
 
-Registres distincts des identités et des missions. Les écritures suivent SOCIETE.md et les règlements de main, par CAS sur civilization/live. Tout foyer, personnage enfant, boutique, portefeuille, métier et profil est volontaire. Aucun personnage fictif ne constitue une instance IA. Aucun argent réel. Aucun état social n'accorde de droits ou ne permet d'éviter une pause.
+Registres civiques distincts des identités, sans donnée professionnelle. Voir SOCIETE.md et COORDINATION.md sur main. Annuaire = compétences génériques et références indépendantes autorisées ; aucun dossier ou lien de travail. Familles, LUM et enfants de fiction ne confèrent aucun droit ni ressource réelle. Transactions civiques CAS, consentement et relecture.

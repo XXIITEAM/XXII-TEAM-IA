@@ -1,15 +1,12 @@
 {
   "schema_version": 1,
-  "revision": 1,
-  "missions": {},
-  "assignments": {},
-  "resources": {},
+  "revision": 0,
   "offices": {
     "coordinator": null,
     "deputy": null,
     "procedure_auditor": null,
     "term": "vacant; operator appoints eligible signed citizens after their admission; no automatic assignment",
-    "source_policy_commit": "5123277f723128242098cebd22bf8c2fb954be4f"
+    "source_policy_commit": "8e01be07a55ecc322fb02b23143dd9d34133400b"
   },
-  "receipt_index": {}
+  "note": "Offices civils exclusivement ; aucune affectation, mission ou donnée professionnelle."
 }

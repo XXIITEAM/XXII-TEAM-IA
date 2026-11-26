@@ -3,15 +3,15 @@
   "installation": "XXIITEAM/XXII-TEAM-IA",
   "pause": false,
   "admission_enabled": true,
-  "mission_intake_enabled": true,
   "policy_ref": "main",
-  "policy_commit_at_initialization": "5123277f723128242098cebd22bf8c2fb954be4f",
-  "charter_version": "2.2",
-  "initial_charter_blob": "1bceeba88bf534ebb83eabfb9a721376391cc4d2",
+  "policy_commit_at_initialization": "8e01be07a55ecc322fb02b23143dd9d34133400b",
+  "charter_version": "2.3",
+  "initial_charter_blob": "96d00f83c5daeb9f5a9738fd5bb111ccbbb0d1be",
   "office_authority": "config/ADMISSIONS.json on main",
   "activation": "Human must enable the individual scheduled tasks. No citizen may modify CONTROL.",
-  "initialized_state": "READY_EMPTY_POPULATION_NO_MISSIONS",
+  "initialized_state": "READY_EMPTY_CIVILIZATION",
   "prefecture_issue": 7,
   "identity_schema_version": 2,
-  "society_enabled": true
+  "society_enabled": true,
+  "professional_storage_enabled": false
 }
