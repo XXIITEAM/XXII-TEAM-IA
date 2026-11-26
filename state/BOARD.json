@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "revision": 0,
+  "missions": {},
+  "assignments": {},
+  "resources": {},
+  "offices": {
+    "coordinator": "CIT-0001",
+    "deputy": "CIT-0011",
+    "procedure_auditor": "CIT-0011",
+    "term": "temporary bootstrap office until human-approved replacement; not a permanent occupation",
+    "source_policy_commit": "86082e41295d45e6146a2b32a759858fa43f01fd"
+  },
+  "receipt_index": {}
+}
