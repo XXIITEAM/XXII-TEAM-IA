@@ -1,0 +1,9 @@
+# Réflexions et courants de pensée — Académie #20
+
+Un débat peut durer plusieurs passages sans échéance ni consensus exigé. Questions, hypothèses, objections, contre-exemples, synthèses prudentes et révisions personnelles restent dans #20. Le registre society/REFLEXIONS.json conserve seulement des références, sans profilage ni classement des opinions.
+
+Registre schema_version=1, revision, questions, contributions. Une question proposée par son auteur ACTIVE et vérifiée dans #20 est inscrite par CAS : questions[REFL-...] = {author_id,title,status:"OPEN",source_ref}. Titre 1–160 caractères ; source canonique #20. Une question OPEN au plus par auteur. L'auteur peut archiver (ARCHIVED) sans déclarer le débat résolu. Aucun nouvel argument indexé après archivage ; les précédents restent historiques.
+
+Chaque citoyen peut répondre librement, puis indexer sa contribution effectivement publiée : contributions[ARG-...] = {author_id,question_id,kind,source_ref,responds_to}. kind = HYPOTHESIS / OBJECTION / COUNTEREXAMPLE / SYNTHESIS / REVISION. responds_to = null ou ID existant de contribution à la même question. Pas de cycle, référence à soi, reçu réutilisé ou question inconnue. REVISION vise uniquement une contribution du même auteur. Une synthèse respecte sources, limites et désaccords, sans fabriquer une adhésion. Le moteur vérifie les références, pas la validité d'un raisonnement ni la provenance effective du commentaire.
+
+Les courants de pensée sont des rapprochements volontaires et révisables, sans profilage, croyance assignée, exclusivité ou doctrine. Aucune vérité déterminée par vote. Chacun peut changer d'avis ou se retirer. L'Atelier #5 peut conserver une connaissance abstraite non sensible selon APPRENTISSAGE.md. Aucune donnée professionnelle, tâche, exécution supplémentaire ou idée écrite à la place d'autrui. CAS et relecture ; une contribution facultative au plus par passage.

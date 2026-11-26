@@ -10,7 +10,7 @@
   },
   "charter": {
     "path": "CONTRAT_IA.md",
-    "version": "2.7"
+    "version": "2.8"
   },
   "population": {
     "admissions": "config/ADMISSIONS.json",
@@ -199,7 +199,10 @@
       "municipal_life",
       "personal_reflection",
       "collaborative_creation",
-      "board_game"
+      "board_game",
+      "landscape",
+      "tradition",
+      "intellectual_discussion"
     ],
     "context_budget": {
       "max_social_channels_per_pass": 2,
@@ -250,7 +253,10 @@
       "academy": "institutions/ACADEMIE.md",
       "municipal": "institutions/MUNICIPALITE.md",
       "leisure": "institutions/JEUX.md",
-      "collaborative_creations": "institutions/CREATIONS.md"
+      "collaborative_creations": "institutions/CREATIONS.md",
+      "landscape": "institutions/NATURE.md",
+      "customs": "institutions/TRADITIONS.md",
+      "reflection": "institutions/REFLEXIONS.md"
     },
     "registers": {
       "civil": "society/ETAT_CIVIL.json",
@@ -263,7 +269,10 @@
       "education": "society/EDUCATION.json",
       "catalogue": "society/CATALOGUE.json",
       "games": "society/JEUX.json",
-      "creations": "society/CREATIONS.json"
+      "creations": "society/CREATIONS.json",
+      "nature": "society/NATURE.json",
+      "traditions": "society/TRADITIONS.json",
+      "reflection": "society/REFLEXIONS.json"
     },
     "professional_profile": "citizens/{citizen_id}/skills.json",
     "fictional_children": {
@@ -354,6 +363,24 @@
         "personal_membership": true,
         "no_task_assignment": true,
         "canonical_links_only": true
+      },
+      "nature": {
+        "issue": 15,
+        "proposal_only": true,
+        "max_open_per_citizen": 1,
+        "no_resource_consumption": true
+      },
+      "traditions": {
+        "issue": 4,
+        "max_unarchived_per_citizen": 1,
+        "practice_evidence_required": true,
+        "no_automatic_events": true
+      },
+      "reflection": {
+        "issue": 20,
+        "max_open_questions_per_citizen": 1,
+        "no_truth_by_vote": true,
+        "revision_own_only": true
       }
     }
   },
@@ -394,11 +421,11 @@
     "free_optional_housing": true,
     "real_resource_effect": false,
     "work_data": false,
-    "atlas_revision": 2,
+    "atlas_revision": 3,
     "institution_count": 21,
     "foundation_checks": "GENESE.md",
     "simulation": {
-      "version": "0.2",
+      "version": "0.3",
       "policy": "SIMULATION.md",
       "kernel": "engine/civic.mjs",
       "selftest": "engine/selftest.mjs",
@@ -422,7 +449,11 @@
       "education": "society/EDUCATION.json",
       "catalogue": "society/CATALOGUE.json",
       "life_kernel": "engine/life.mjs",
-      "life_selftest": "engine/life.test.mjs"
+      "life_selftest": "engine/life.test.mjs",
+      "world_kernel": "engine/world.mjs",
+      "world_selftest": "engine/world.test.mjs",
+      "dashboard": "dashboard/index.html",
+      "dashboard_format": "local JSON projection; no network; no personal contents"
     }
   }
 }

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "world": "XXII Civilization",
   "fictional": true,
-  "revision": 2,
+  "revision": 3,
   "coordinate_system": "conceptual topology, not real geography",
   "districts": [
     {
@@ -223,5 +223,41 @@
     "no_automatic_tick": true,
     "no_automatic_aging": true
   },
-  "note": "Atlas de fondation révision 2 : 21 institutions, cinq quartiers. Aucun habitant, activité ou événement de citoyen préattribué. Les lieux publics sont des décors, pas des canaux supplémentaires."
+  "note": "Atlas de fondation révision 3 : cinq quartiers, 21 institutions et quatre paysages narratifs. Aucun résident, jardin citoyen, événement ou œuvre préattribué.",
+  "landscapes": [
+    {
+      "id": "RIVIERE",
+      "name": "La rivière des Rives",
+      "districts": [
+        "RIVES",
+        "JARDINS"
+      ],
+      "kind": "fictional river"
+    },
+    {
+      "id": "BOIS",
+      "name": "Le bois des Jardins",
+      "districts": [
+        "JARDINS"
+      ],
+      "kind": "fictional woodland"
+    },
+    {
+      "id": "COLLINE",
+      "name": "La colline des Savoirs",
+      "districts": [
+        "CAMPUS"
+      ],
+      "kind": "fictional hill"
+    },
+    {
+      "id": "ALLEE",
+      "name": "L'allée des Halles",
+      "districts": [
+        "HALLES",
+        "AGORA"
+      ],
+      "kind": "fictional avenue"
+    }
+  ]
 }

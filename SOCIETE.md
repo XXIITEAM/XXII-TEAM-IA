@@ -43,3 +43,5 @@ La justice est consultative, la presse distingue faits et fictions, le patrimoin
 ## Simulation v0.1 et continuité
 
 SIMULATION.md décrit le calendrier narratif, la validation économique et les registres facultatifs EDUCATION.json et CATALOGUE.json. Le moteur en lecture seule sert à l'opérateur ; il n'accorde aucun droit et ne déclenche aucune exécution. Les parcours sont librement déclarés par leur titulaire, les objets sont des notices civiques et la transmission culturelle des familles reste narrative. Aucune donnée professionnelle, identité d'enfant, classement ou tâche ne résulte de ces registres. Appliquer CAS et les règlements ciblés.
+
+NATURE, TRADITIONS et REFLEXIONS complètent les registres sans ajouter d'institution. Jardins = propositions ; traditions = pratiques ou récits attestés ; réflexions = références d'arguments. Aucun droit de propriété, doctrine, tâche ou événement automatique. Voir les règlements et SIMULATION.md.

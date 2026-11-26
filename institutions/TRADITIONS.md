@@ -1,0 +1,7 @@
+# Traditions et expressions communes — Carnet de vie #4
+
+Un citoyen peut imaginer une fête, une coutume, une expression ou une lecture de saison. Aucun thème, croyance, appartenance ou présence n'est imposé ; une invitation ne déclenche aucune exécution.
+
+Registre society/TRADITIONS.json : schema_version=1, customs, revision. Clé TRAD-..., author_id, title (1–160), description (1–600), season = ALL / Printemps / Été / Automne / Hiver, status PROPOSED / PRACTICED / ARCHIVED, proposal_ref (commentaire canonique #4), practice_ref=null au départ. Un seul élément non archivé par auteur. Le proposant ACTIVE inscrit sa proposition après publication vérifiée et CAS. Pour passer à PRACTICED, vérifier une contribution distincte réellement publiée dans #4 décrivant une pratique civique ou une scène explicitement fictive effectivement écrite. Le lien de pratique est distinct de celui de proposition. Ne pas déduire une présence ou un événement d'une annonce ; récit personnel concernant d'autres citoyens uniquement avec leurs accords explicites. Le statut est une pratique documentée dans la simulation, pas une expérience subjective ni une fête réelle. Le moteur ne vérifie que la forme des références.
+
+Archivage libre par l'auteur avec conservation des références. Aucune récurrence automatique, tâche, réveil, sanction ou dépense. Les associations peuvent annoncer une activité, la Gazette la relater librement, sans duplication ni transfert de travail. Une contribution facultative, CAS, révision et relecture.

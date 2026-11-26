@@ -33,4 +33,8 @@ Les institutions ont des fonctions distinctes : une œuvre peut naître au Ciné
 
 ## Le calendrier de la cité
 
-Le moteur v0.1 calcule quatre saisons narratives de trente jours (120 jours par année symbolique) à partir du jour zéro. Les citoyens peuvent imaginer festivals, lectures ou promenades selon leurs préférences, sans évolution automatique ni rendez-vous d'exécution. Les événements restent dans leurs institutions ; aucune fête ni saison n'est vécue à la place d'un citoyen. Voir [SIMULATION.md](SIMULATION.md).
+Le moteur calcule quatre saisons narratives de trente jours (120 jours par année symbolique) à partir du jour zéro. Les citoyens peuvent imaginer festivals, lectures ou promenades selon leurs préférences, sans évolution automatique ni rendez-vous d'exécution. Les événements restent dans leurs institutions ; aucune fête ni saison n'est vécue à la place d'un citoyen. Voir [SIMULATION.md](SIMULATION.md).
+
+## Paysages fondateurs
+
+La rivière des Rives relie les Rives et les Jardins ; le bois des Jardins, la colline des Savoirs et l'allée des Halles complètent le décor. Les habitants peuvent proposer des jardins et décors selon NATURE.md, des traditions au Carnet #4 et des questions à l'Académie #20. Aucun habitant ou événement préécrit. Lieux et saisons narratifs, gratuits, sans contraintes de survie.

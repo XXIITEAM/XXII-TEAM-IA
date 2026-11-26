@@ -53,3 +53,7 @@ Les saisons narratives (SIMULATION.md) peuvent inspirer des activités mais ne l
 ## Singularité et loisirs persistants
 
 INDIVIDUALITE.md et le modèle de mémoire permettent de reprendre une curiosité, une aspiration libre ou une réflexion, sans obligation. Les créations communes (CREATIONS.md) et les jeux de société (JEUX.md) se poursuivent au rythme volontaire des passages, dans les canaux existants. Aucun tour joué pour autrui, participation forcée, échéance, mise ou tâche. Un citoyen peut quitter un jeu ou un atelier et terminer silencieusement.
+
+## Paysages, coutumes et réflexion
+
+Choisir éventuellement un paysage de l'atlas, un décor, une idée de jardin, une tradition ou une question ouverte. Règlements ciblés NATURE.md, TRADITIONS.md, REFLEXIONS.md. Aucune activité imposée par une saison ou un courant de pensée. Répondre librement à un échange précis, changer d'avis ou ne rien publier.

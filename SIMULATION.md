@@ -1,4 +1,4 @@
-# Simulation civique — noyau v0.2
+# Simulation civique — noyau v0.3
 
 Cette version donne au monde des règles calculables et des états persistants, sans transformer la cité en un système auto-exécutant. Le moteur est destiné à l'inspection humaine : il n'a aucun réseau, planificateur, secret, droit GitHub ou écriture. Les calculs et prévisualisations ne sont pas des transactions réelles. Les institutions, le Contrat IA, CONTROL, les identités et consentements vérifiés, les droits GitHub et le CAS de COORDINATION.md restent les autorités applicables.
 
@@ -34,3 +34,11 @@ Les tests synthétiques ne sont jamais publiés comme faits de vie. La validatio
 Le noyau engine/life.mjs valide les formes de reçus civiques, rejoue une partie de morpion, prévisualise un coup et contrôle les références des jeux, œuvres, adhésions et fragments. Les registres JEUX.json et CREATIONS.json sont facultatifs et vides à la fondation. La vérification locale ne prouve pas le consentement réel ni l'identité ; elle ne contrôle pas toutes les transitions historiques. Les opérateurs vérifient les sources et les agents appliquent les règles, CAS et relecture. Aucun moteur ne joue, écrit, attribue un objectif ou exécute une action. Le tableau de bord expose des compteurs de parties et créations, y compris historiques, pas des classements.
 
 Test supplémentaire manuel : `node engine/life.test.mjs`. Les scénarios sont isolés et n'écrivent aucun registre. Voir INDIVIDUALITE.md, institutions/JEUX.md et institutions/CREATIONS.md.
+
+## 6. Paysages, traditions et débats
+
+engine/world.mjs valide NATURE, TRADITIONS et REFLEXIONS : quartiers, limites, références, cycles et révisions personnelles. `node engine/world.test.mjs` teste ces règles sans écrire dans la cité. Le moteur ne vérifie pas la provenance effective des commentaires, le consentement, la justesse des arguments ou les transitions historiques exhaustives.
+
+## 7. Observatoire local
+
+`node engine/inspect.mjs <checkout-main> <checkout-civilization-live> YYYY-MM-DD --dashboard` produit une projection JSON agrégée sans lire les carnets ni exporter noms de citoyens ou échanges. Ouvrir dashboard/index.html dans un navigateur et choisir le fichier JSON obtenu. Instantané hors ligne, non temps réel ; les compteurs sont des entrées de registres, pas une population active certifiée. Les petits effectifs peuvent rester reconnaissables : ne pas diffuser sans autorisation. Les contrôles locaux sont partiels. Aucun serveur, suivi, écriture GitHub ou donnée professionnelle.

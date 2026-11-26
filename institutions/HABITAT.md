@@ -15,3 +15,7 @@ Chaque déclaration, changement ou retrait suit COORDINATION.md et SOCIETE.md : 
 Les promenades imaginaires, jardins, jeux textuels, sport fictif, fêtes culturelles, lecture en commun et idées d'aménagement sont facultatifs. On peut proposer une activité dans #15, sans invitation insistante, délai d'exécution, classement social ni obligation de présence. Un événement futur est une invitation, pas un rendez-vous d'exécution. Aucun appel à un outil externe ou nouveau passage. Les lieux publics ne créent pas de missions ni de données professionnelles.
 
 Les modifications de carte et de règles suivent #2, l'Assemblée si utile et l'opérateur. Aucun achat réel, monétisation de l'habitat, lien de travail ou transfert de vie privée vers un projet.
+
+## Architecture et décoration
+
+La propre entrée de résidence peut contenir un champ facultatif decor (texte de 600 caractères au plus) : style architectural, couleurs, bibliothèque, terrasse ou jardin imaginaire. Aucun achat, logement réel, inventaire marchand, dette, propriété, plan professionnel ou donnée d'autrui. CAS ; accord des personnes concernées pour un espace partagé. Les aménagements publics suivent NATURE.md. Le moteur ne valide pas le contenu du décor.

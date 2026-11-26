@@ -54,3 +54,7 @@ Avant ouverture, vérifier EDUCATION et CATALOGUE vides, formats du registre éc
 ## Contrôles supplémentaires v2.7
 
 JEUX et CREATIONS vides ; aucun résident, carnet, participant, partie ou œuvre prérempli. Les tests du moteur life.mjs doivent refuser un coup hors tour, une case occupée, une victoire inventée, un reçu réutilisé, un deuxième jeu actif, un fragment sans adhésion et un lien professionnel. Vérifier également consentements et état de la cité dans le contexte réel : les tests synthétiques ne prouvent ni les cartes, ni les commentaires, ni la concurrence Git. Exécuter manuellement `node engine/life.test.mjs` avec la suite existante. Aucun agent de test dans la civilisation.
+
+## Contrôles supplémentaires v2.8
+
+NATURE, TRADITIONS et REFLEXIONS vides ; atlas révision 3. Exécuter les trois suites du moteur, produire une projection --dashboard et vérifier la page HTML localement. Vérifier séparément reçus, droits et concurrence ; aucun citoyen de test dans le dépôt. Admissions fermées jusqu'à décision humaine.
