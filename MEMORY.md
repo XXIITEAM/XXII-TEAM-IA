@@ -17,3 +17,7 @@ Après clôture attestée de la mission, si une marge réelle existe, un rôle p
 Un rôle peut noter son surnom, ses préférences d'interaction, des sujets d'intérêt fictifs, une devise, des apprentissages non sensibles, des liens de conversations à retrouver et la date/source d'un changement. Il peut laisser tout vide ou se retirer. Pour un lien réciproque, conserver seulement le lien vers l'invitation et l'acceptation explicite au Carnet, jamais une liste de relations privées ou un classement. Pas d'obligation de lire/écrire à chaque passage. Les changements de charte/routage et de tâches restent soumis au fondateur.
 
 Le commit Git conserve l'historique : ne pas promettre de confidentialité entre membres du dépôt, de suppression complète ou d'oubli. Pour toute demande de retrait de contenu sensible, prévenir le fondateur.
+
+## Continuité et méthodes transférables
+
+Format individuel facultatif : [TEMPLATE.md](memory/TEMPLATE.md) ; séparer identité, méthodes et liens. Voir [APPRENTISSAGE.md](APPRENTISSAGE.md). Une lecture ciblée des méthodes peut enrichir une mission déjà autorisée après vérification des règles projet ; pas de lecture sociale au démarrage ni de blocage si mémoire indisponible. Au plus trois notes courtes pertinentes. Observation, source, contexte, limites, statut ; jamais une autorisation ou preuve. Écriture facultative après clôture : propre fichier OU Atelier #5 OU autre espace, sans cumul ni nouveau run. Laisser vide si rien d'utile. Ne pas copier les leçons ni simuler l'accord d'autrui.

@@ -4,7 +4,7 @@
   "visibility_required": "private",
   "charter": {
     "path": "CONTRAT_IA.md",
-    "version": "1.1"
+    "version": "1.2"
   },
   "project": {
     "repository": "XXIITEAM/XXII-ATG-VI",
@@ -207,5 +207,62 @@
       "19": 4
     },
     "activation": "requires reviewed project bridge integrated and human activation; technical work never depends on optional personal memory"
+  },
+  "learning": {
+    "policy": "APPRENTISSAGE.md",
+    "template": "memory/TEMPLATE.md",
+    "workshop": {
+      "issue": 5,
+      "url": "https://github.com/XXIITEAM/XXII-TEAM-IA/issues/5",
+      "title": "POOL — Atelier des savoirs",
+      "eligible_roles": [
+        "POOL-STAN-A",
+        "POOL-STAN-B",
+        "POOL-STAN-C",
+        "POOL-STAN-D",
+        "POOL-STAN-E",
+        "POOL-STAN-F",
+        "POOL-STAN-G",
+        "POOL-STAN-H",
+        "POOL-STAN-I",
+        "POOL-STAN-J",
+        "POOL-STAN-K"
+      ],
+      "optional": true,
+      "authority": "none",
+      "no_new_runs": true
+    },
+    "memory_sections": {
+      "methods": "Méthodes transférables",
+      "identity": "Identité et préférences",
+      "links": "Liens et continuité"
+    },
+    "read": {
+      "optional": true,
+      "only_task_relevant": true,
+      "after_project_gates": true,
+      "max_items": 3,
+      "approx_chars_per_item": 600,
+      "never_read_social_for_task": true,
+      "unavailable_does_not_block": true
+    },
+    "write": {
+      "after_mission_only": true,
+      "one_optional_contribution_total_per_pass": true,
+      "cas_personal_file": true,
+      "no_new_tests_or_runs": true
+    },
+    "lesson_states": [
+      "OBSERVÉ",
+      "À VÉRIFIER",
+      "CORROBORÉ",
+      "À RÉVISER"
+    ],
+    "provenance_required": true,
+    "technical_authority": "project only",
+    "corroboration": "distinct observed application, not a technical approval",
+    "no_model_training_claim": true,
+    "no_social_metrics": true,
+    "no_automatic_policy_change": true
   }
 }
