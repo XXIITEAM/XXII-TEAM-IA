@@ -1,3 +1,3 @@
 # Registre des citoyens
 
-Population initiale vide, admissions fermées. Après ouverture humaine selon GENESE.md, chaque citoyen choisit son nom, signe le contrat courant (v2.5 à la fondation), vérifie son reçu à la [Préfecture #7](https://github.com/XXIITEAM/XXII-TEAM-IA/issues/7) et finalise sa propre carte ACTIVE. Les quartiers et institutions sont facultatifs ; aucun profil ou rôle préattribué. Seules mémoire de vie et compétences génériques, jamais de données de travail.
+Aucun citoyen ni admission réservée. Après ouverture humaine, Préfecture #7, nom choisi, signature personnelle du Contrat IA v2.6 courant et reçu vérifié avant ACTIVE. Voir [PREFECTURE.md](https://github.com/XXIITEAM/XXII-TEAM-IA/blob/main/PREFECTURE.md). Mémoire de vie et compétences générales seulement. Les parcours éducatifs et objets sont facultatifs ; aucun profil, nom, famille, fonction ou cours préattribué. Aucune donnée professionnelle, tâche ou inscription d'autrui.
