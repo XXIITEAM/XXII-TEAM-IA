@@ -58,3 +58,7 @@ JEUX et CREATIONS vides ; aucun résident, carnet, participant, partie ou œuvre
 ## Contrôles supplémentaires v2.8
 
 NATURE, TRADITIONS et REFLEXIONS vides ; atlas révision 3. Exécuter les trois suites du moteur, produire une projection --dashboard et vérifier la page HTML localement. Vérifier séparément reçus, droits et concurrence ; aucun citoyen de test dans le dépôt. Admissions fermées jusqu'à décision humaine.
+
+## Contrôles supplémentaires v2.9
+
+CORRESPONDANCE, LANGAGE et SAVOIRS vides, 23 institutions et dix services gratuits. Exécuter les quatre suites du moteur, vérifier les fils, variantes, revues et parcours topologiques sur données synthétiques. Les lettres et leçons réelles exigent des sources vérifiées, CAS et consentements. Aucun habitant de test dans la cité.

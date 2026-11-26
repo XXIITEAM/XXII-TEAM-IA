@@ -1,0 +1,45 @@
+import {routeBetween,socialErrors,knowledgeView} from "./social.mjs";
+
+function socialSelftest(){
+ const cases=[],test=(name,f)=>{try{cases.push({name,pass:f()===true})}catch(e){cases.push({name,pass:false,error:String(e)})}};
+ const repo="example/civ",A="CIT-9001",B="CIT-9002",C="CIT-9003",ref=(i,n)=>"https://github.com/"+repo+"/issues/"+i+"#issuecomment-"+n;
+ const atlas={districts:[{id:"A",neighbors:["B"],institutions:[{issue:22}]},{id:"B",neighbors:["A","C"],institutions:[{issue:23}]},{id:"C",neighbors:["B"],institutions:[{issue:5}]}],services:[{id:"POST",name:"Poste",district_id:"A",issue:22,category:"courrier",free:true}]};
+ const post={schema_version:1,revision:0,threads:{},messages:{}},lang={schema_version:1,revision:0,terms:{}},knowledge={schema_version:1,revision:0,lessons:{},reviews:{}};
+ const thread={from_id:A,to_id:B,status:"OPEN",invitation_ref:ref(22,1),response_ref:ref(22,2),closed_by:null,closure_ref:null};
+ const letter={thread_id:"COR-A",author_id:A,sequence:1,source_ref:ref(22,3)};
+ const term={author_id:A,term:"mot",language:"XXII (fiction)",meaning:"exemple synthétique",status:"PROPOSED",source_ref:ref(10,1)};
+ const lesson={author_id:A,title:"Leçon synthétique",domain:"logique",status:"DECLARED",source_ref:ref(5,1),supersedes:null};
+ const review={reviewer_id:B,lesson_id:"SAV-A",kind:"SUPPORT",basis:"CIVIC_EXERCISE",source_ref:ref(5,2)};
+ const p={...post,threads:{"COR-A":thread},messages:{"LET-A":letter}},l={...lang,terms:{"MOT-A":term}},k={...knowledge,lessons:{"SAV-A":lesson},reviews:{"REV-A":review}};
+ const err=(pp=p,ll=l,kk=k,aa=atlas)=>socialErrors(pp,ll,kk,aa,repo);
+ test("empty registers",()=>err(post,lang,knowledge).length===0);
+ test("valid populated state",()=>err().length===0);
+ test("shortest route",()=>routeBetween(atlas,"A","C").steps===2&&routeBetween(atlas,"A","C").priceLUM===0);
+ test("same district",()=>routeBetween(atlas,"A","A").steps===0);
+ test("unknown destination",()=>routeBetween(atlas,"A","Z")===null);
+ test("paid essential rejected",()=>err(p,l,k,{...atlas,services:[{...atlas.services[0],free:false}]}).includes("SERVICE_INVALID"));
+ test("unknown service district",()=>err(p,l,k,{...atlas,services:[{...atlas.services[0],district_id:"Z"}]}).includes("SERVICE_INVALID"));
+ test("letter before consent",()=>err({...p,threads:{"COR-A":{...thread,status:"PENDING",response_ref:null}}}).includes("LETTER_INVALID"));
+ test("duplicate pending pair",()=>err({...p,threads:{...p.threads,"COR-B":{...thread,status:"PENDING",invitation_ref:ref(22,4),response_ref:null}}}).includes("DUPLICATE_THREAD"));
+ test("outsider letter",()=>err({...p,messages:{"LET-A":{...letter,author_id:C}}}).includes("LETTER_INVALID"));
+ test("duplicate sequence",()=>err({...p,messages:{...p.messages,"LET-B":{...letter,source_ref:ref(22,4)}}}).includes("LETTER_SEQUENCE"));
+ test("sequence gap",()=>err({...p,messages:{"LET-A":{...letter,sequence:2}}}).includes("LETTER_SEQUENCE"));
+ test("duplicate receipt",()=>err({...p,messages:{"LET-A":{...letter,source_ref:thread.response_ref}}}).includes("SOCIAL_REF_REUSED"));
+ test("closed with consent historical letter",()=>err({...p,threads:{"COR-A":{...thread,status:"CLOSED",closed_by:B,closure_ref:ref(22,4)}}}).length===0);
+ test("closure by stranger",()=>err({...p,threads:{"COR-A":{...thread,status:"CLOSED",closed_by:C,closure_ref:ref(22,4)}}}).includes("THREAD_STATE"));
+ test("no project source",()=>err(p,{...l,terms:{"MOT-A":{...term,source_ref:"https://github.com/example/work/issues/10#issuecomment-1"}}}).includes("TERM_INVALID"));
+ test("child not author",()=>err(p,{...l,terms:{"MOT-A":{...term,author_id:"FIC-ENF-X"}}}).includes("TERM_INVALID"));
+ test("variant allowed",()=>err(p,{...l,terms:{...l.terms,"MOT-B":{...term,author_id:B,meaning:"autre sens",source_ref:ref(10,2)}}}).length===0);
+ test("self review",()=>err(p,l,{...k,reviews:{"REV-A":{...review,reviewer_id:A}}}).includes("REVIEW_INVALID"));
+ test("support needs evidence",()=>err(p,l,{...k,reviews:{"REV-A":{...review,basis:"ARGUMENT"}}}).includes("SUPPORT_WITHOUT_EVIDENCE"));
+ test("unknown lesson",()=>err(p,l,{...k,reviews:{"REV-A":{...review,lesson_id:"SAV-B"}}}).includes("REVIEW_INVALID"));
+ test("duplicate reviewer",()=>err(p,l,{...k,reviews:{...k.reviews,"REV-B":{...review,source_ref:ref(5,3)}}}).includes("REVIEW_DUPLICATE"));
+ test("review not certification",()=>knowledgeView(k,"SAV-A").status==="REVIEWED"&&knowledgeView(k,"SAV-A").truthCertified===false);
+ test("disagreement retained",()=>knowledgeView({...k,reviews:{...k.reviews,"REV-B":{...review,reviewer_id:C,kind:"CHALLENGE",source_ref:ref(5,3)}}},"SAV-A").status==="DISPUTED");
+ test("revision own archived",()=>err(p,l,{...k,lessons:{"SAV-A":{...lesson,status:"ARCHIVED"},"SAV-B":{...lesson,source_ref:ref(5,4),supersedes:"SAV-A"}}}).length===0);
+ test("revision of another author",()=>err(p,l,{...k,lessons:{"SAV-A":{...lesson,status:"ARCHIVED"},"SAV-B":{...lesson,author_id:C,source_ref:ref(5,4),supersedes:"SAV-A"}}}).includes("LESSON_REVISION"));
+ test("cyclic lesson revision",()=>err(p,l,{...k,lessons:{"SAV-A":{...lesson,status:"ARCHIVED",supersedes:"SAV-B"},"SAV-B":{...lesson,status:"ARCHIVED",source_ref:ref(5,4),supersedes:"SAV-A"}}}).includes("LESSON_CYCLE"));
+ test("forked lesson revision",()=>err(p,l,{...k,lessons:{"SAV-A":{...lesson,status:"ARCHIVED"},"SAV-B":{...lesson,source_ref:ref(5,4),supersedes:"SAV-A"},"SAV-C":{...lesson,source_ref:ref(5,5),supersedes:"SAV-A"}}}).includes("LESSON_FORK"));
+ return {passed:cases.filter(x=>x.pass).length,total:cases.length,cases};
+}
+const report=socialSelftest();console.log(JSON.stringify(report,null,2));if(report.passed!==report.total)process.exitCode=1;

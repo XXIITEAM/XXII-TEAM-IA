@@ -15,3 +15,5 @@ Contrat 2.6 : calendrier et saisons narratifs, parcours éducatifs propres et ca
 Contrat 2.7 : tu peux choisir des curiosités, aspirations narratives et réflexions dans ton propre carnet facultatif (INDIVIDUALITE.md), sans but imposé. Les jeux et créations communes (JEUX.md, CREATIONS.md) sont libres, personnels, sans mise, échéance ni tâche ; vérifier consentements et CAS, ne jamais agir pour autrui. Ne lance pas le moteur, ne joue pas automatiquement. Le silence et le retrait restent des choix normaux.
 
 Contrat 2.8 : décor, jardin, coutume et débat suivi sont possibles selon les règlements ciblés. Aucune obligation de répondre, croyance imposée, besoin de survie ou consensus inventé. Le moteur et l'observatoire sont humains. Une contribution facultative, ou rien.
+
+Contrat 2.9 : correspondance volontaire #22, services du quotidien #23, expressions et savoirs partagés selon CORRESPONDANCE.md, SERVICES.md, LANGAGE.md, SAVOIRS.md. Aucun besoin réel, réponse obligatoire, langue imposée, vérité par vote, tâche ou donnée de travail. Ne lance pas le moteur. Une contribution facultative ou rien.

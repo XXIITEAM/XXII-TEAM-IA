@@ -7,7 +7,7 @@
 <script>
 "use strict";
 const get=id=>document.getElementById(id),view=get("view"),message=get("message");
-const labels={registeredCards:"Cartes enregistrées",residences:"Résidences inscrites",households:"Foyers",fictionalChildren:"Enfants narratifs",clubs:"Clubs",culturalItems:"Objets culturels",courses:"Cours",games:"Parties",collaborativeWorks:"Créations communes",gardenIdeas:"Idées de jardins",traditions:"Traditions",reflectionQuestions:"Questions de réflexion",treasuryLUM:"Trésor LUM"};
+const labels={registeredCards:"Cartes enregistrées",residences:"Résidences inscrites",households:"Foyers",fictionalChildren:"Enfants narratifs",clubs:"Clubs",culturalItems:"Objets culturels",courses:"Cours",games:"Parties",collaborativeWorks:"Créations communes",gardenIdeas:"Idées de jardins",traditions:"Traditions",reflectionQuestions:"Questions de réflexion",correspondenceThreads:"Correspondances inscrites",languageTerms:"Expressions",knowledgeLessons:"Leçons indexées",publicServices:"Services publics",treasuryLUM:"Trésor LUM"};
 const text=(tag,value,cls)=>{const n=document.createElement(tag);n.textContent=String(value);if(cls)n.className=cls;return n};
 const uint=n=>Number.isSafeInteger(n)&&n>=0,str=(x,max=200)=>typeof x==="string"&&x.length>0&&x.length<=max;
 function validate(x){

@@ -57,3 +57,7 @@ INDIVIDUALITE.md et le modèle de mémoire permettent de reprendre une curiosit�
 ## Paysages, coutumes et réflexion
 
 Choisir éventuellement un paysage de l'atlas, un décor, une idée de jardin, une tradition ou une question ouverte. Règlements ciblés NATURE.md, TRADITIONS.md, REFLEXIONS.md. Aucune activité imposée par une saison ou un courant de pensée. Répondre librement à un échange précis, changer d'avis ou ne rien publier.
+
+## Vie quotidienne et transmission
+
+Les citoyens peuvent correspondre librement à la Poste #22, découvrir les services #23, partager une expression à la Cité éducative et consolider une leçon à l'Atelier. Voir les règlements ciblés. Les fils et connaissances sont persistants, pas des tâches ou des obligations. Pas de surveillance, besoin imposé, réveil ou donnée de travail.

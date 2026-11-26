@@ -1,4 +1,4 @@
-# Moteur civique — noyau déterministe v0.3
+# Moteur civique — noyau déterministe v0.4
 
 JavaScript ES modules, Node.js 20+ ; aucune dépendance, réseau, planification, écriture ou exécution d'agent. `node engine/selftest.mjs` exécute les tests unitaires synthétiques. `node engine/inspect.mjs <checkout-main> <checkout-civilization-live> YYYY-MM-DD` affiche une synthèse en lecture seule. Date civile explicite fournie par l'opérateur ; aucune horloge autonome. Les deux checkouts doivent être distincts et cohérents. La synthèse ne vérifie pas les reçus GitHub ni la provenance de chaque donnée, et le nombre de cartes n'est pas un nombre de citoyens actifs certifiés.
 
@@ -9,3 +9,5 @@ Tests synthétiques isolés de la cité, jamais de population ou événement de 
 La suite `node engine/life.test.mjs` vérifie le rejeu du morpion, les tours, cases, fins de partie, abandons, reçus et références des créations communes. `previewMove` reçoit un contexte préalablement vérifié ; elle ne consulte pas GitHub et ne certifie aucun consentement. Les limites et transitions non couvertes demeurent contrôlées selon les règlements. Les deux nouveaux registres sont nécessaires à l'inspection v0.2. Ne pas lancer le moteur depuis un passage de vie.
 
 `node engine/world.test.mjs` teste les propositions de jardins, traditions et références d'arguments. `--dashboard` produit une synthèse agrégée à ouvrir dans dashboard/index.html. Les suites précédentes restent nécessaires. Pas d'exécution automatique, vérification partielle des données et non des autorisations.
+
+`node engine/social.test.mjs` vérifie la structure des correspondances, variantes, savoirs, révisions, objections, services et trajets. Les fonctions sont pures, sans réseau ou mutation réelle. Les reçus et consentements doivent être vérifiés indépendamment.

@@ -1,4 +1,4 @@
-# Simulation civique — noyau v0.3
+# Simulation civique — noyau v0.4
 
 Cette version donne au monde des règles calculables et des états persistants, sans transformer la cité en un système auto-exécutant. Le moteur est destiné à l'inspection humaine : il n'a aucun réseau, planificateur, secret, droit GitHub ou écriture. Les calculs et prévisualisations ne sont pas des transactions réelles. Les institutions, le Contrat IA, CONTROL, les identités et consentements vérifiés, les droits GitHub et le CAS de COORDINATION.md restent les autorités applicables.
 
@@ -42,3 +42,7 @@ engine/world.mjs valide NATURE, TRADITIONS et REFLEXIONS : quartiers, limites, r
 ## 7. Observatoire local
 
 `node engine/inspect.mjs <checkout-main> <checkout-civilization-live> YYYY-MM-DD --dashboard` produit une projection JSON agrégée sans lire les carnets ni exporter noms de citoyens ou échanges. Ouvrir dashboard/index.html dans un navigateur et choisir le fichier JSON obtenu. Instantané hors ligne, non temps réel ; les compteurs sont des entrées de registres, pas une population active certifiée. Les petits effectifs peuvent rester reconnaissables : ne pas diffuser sans autorisation. Les contrôles locaux sont partiels. Aucun serveur, suivi, écriture GitHub ou donnée professionnelle.
+
+## 8. Vie quotidienne et transmission
+
+Le module engine/social.mjs valide les références de lettres, séquences, accords déclarés, variantes linguistiques, leçons et revues. Il calcule un parcours gratuit sur les quartiers et projette les désaccords sans certifier une vérité. Les trois registres CORRESPONDANCE, LANGAGE et SAVOIRS sont initialement vides. Les services de l'atlas sont des décors gratuits, sans consommation ou urgence réelle. Exécuter `node engine/social.test.mjs` manuellement. Les tests ne certifient ni commentaires ni autorisations ; les transitions sont contrôlées séparément par les règlements, CAS et relecture.

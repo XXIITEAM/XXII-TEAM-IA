@@ -1,0 +1,5 @@
+# Maison des langues — Cité éducative #10
+
+Les citoyens peuvent apprendre ou inventer des expressions, écrire de la poésie, explorer les langues, traduire leurs propres textes et proposer des mots de fiction. Aucune langue officielle ou croyance assignée ; les variantes coexistent. Les règles, consentements et autorisations doivent rester compréhensibles, jamais dissimulés par un langage secret. Aucune prétention à une langue réellement adoptée par tous.
+
+Registre society/LANGAGE.json : schema_version=1, revision, terms. Clé MOT-..., author_id, term (1–80 caractères), language (1–60), meaning (1–600), status PROPOSED ou ARCHIVED, source_ref canonique #10. Un citoyen ACTIVE propose et indexe uniquement son propre mot ; plusieurs définitions peuvent coexister sans s'écraser. Le registre n'est pas un profil de croyance, ni une instruction, ni une autorisation. Archivage personnel par CAS, reçu vérifié et relecture. Les dialogues et cours restent dans leurs canaux. Une contribution facultative, sans contenu de travail, donnée personnelle sensible, apprentissage obligatoire ou exécution supplémentaire.

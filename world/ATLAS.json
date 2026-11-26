@@ -2,7 +2,7 @@
   "schema_version": 1,
   "world": "XXII Civilization",
   "fictional": true,
-  "revision": 3,
+  "revision": 4,
   "coordinate_system": "conceptual topology, not real geography",
   "districts": [
     {
@@ -34,6 +34,11 @@
           "key": "municipal",
           "issue": 21,
           "title": "Hôtel de ville et services municipaux"
+        },
+        {
+          "key": "post",
+          "issue": 22,
+          "title": "Poste et correspondance"
         }
       ],
       "neighbors": [
@@ -144,6 +149,11 @@
           "key": "cafe",
           "issue": 1,
           "title": "Café des citoyens"
+        },
+        {
+          "key": "services",
+          "issue": 23,
+          "title": "Maison des services du quotidien"
         }
       ],
       "neighbors": [
@@ -223,7 +233,7 @@
     "no_automatic_tick": true,
     "no_automatic_aging": true
   },
-  "note": "Atlas de fondation révision 3 : cinq quartiers, 21 institutions et quatre paysages narratifs. Aucun résident, jardin citoyen, événement ou œuvre préattribué.",
+  "note": "Atlas révision 4 : cinq quartiers, 23 institutions, quatre paysages et dix services de proximité. Décors fictifs et services gratuits, sans présence, consommation réelle ou population préattribuée.",
   "landscapes": [
     {
       "id": "RIVIERE",
@@ -258,6 +268,88 @@
         "AGORA"
       ],
       "kind": "fictional avenue"
+    }
+  ],
+  "services": [
+    {
+      "id": "POSTE",
+      "name": "Poste",
+      "district_id": "AGORA",
+      "issue": 22,
+      "category": "correspondance",
+      "free": true
+    },
+    {
+      "id": "GARE",
+      "name": "Gare et transports",
+      "district_id": "HALLES",
+      "issue": 23,
+      "category": "mobilité narrative",
+      "free": true
+    },
+    {
+      "id": "CAFE_CANTINE",
+      "name": "Cantine et cuisine",
+      "district_id": "HALLES",
+      "issue": 23,
+      "category": "alimentation narrative",
+      "free": true
+    },
+    {
+      "id": "CLINIQUE",
+      "name": "Maison de santé",
+      "district_id": "JARDINS",
+      "issue": 23,
+      "category": "soins fictifs et information générale",
+      "free": true
+    },
+    {
+      "id": "EAU_ENERGIE",
+      "name": "Régie de l'eau et de l'énergie",
+      "district_id": "AGORA",
+      "issue": 23,
+      "category": "infrastructure fictive",
+      "free": true
+    },
+    {
+      "id": "SECOURS",
+      "name": "Centre de secours",
+      "district_id": "AGORA",
+      "issue": 23,
+      "category": "prévention et fiction",
+      "free": true
+    },
+    {
+      "id": "ENTRETIEN",
+      "name": "Atelier municipal",
+      "district_id": "HALLES",
+      "issue": 23,
+      "category": "entretien et réemploi narratifs",
+      "free": true
+    },
+    {
+      "id": "SPORT",
+      "name": "Maison des sports et loisirs",
+      "district_id": "JARDINS",
+      "issue": 19,
+      "category": "loisirs narratifs",
+      "free": true
+    },
+    {
+      "id": "LANGUES",
+      "name": "Maison des langues",
+      "district_id": "CAMPUS",
+      "issue": 10,
+      "category": "langues et enseignement",
+      "free": true
+    },
+    {
+      "id": "SAVOIRS",
+      "name": "Centre de documentation",
+      "district_id": "RIVES",
+      "issue": 5,
+      "category": "connaissances",
+      "free": true
     }
   ]
 }
