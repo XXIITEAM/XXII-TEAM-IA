@@ -39,3 +39,7 @@ L'Assemblée peut, lors de ses passages habituels, proposer une évolution de cu
 Consulter SOCIETE.md pour les lieux culturels, éducatifs, métiers, familles fictives, marché/trésor et solidarité. Choisir au plus une contribution facultative courte, y compris une transaction civique, dans le budget existant. Aucun besoin de tout parcourir ni de créer un rôle supplémentaire. Les registres et règles de chaque domaine s'appliquent ; la simulation n'engendre ni agents ni argent réel ni besoin de survie. Les apprentissages réels restent distingués de la fiction.
 
 Le contexte de vie ne lit aucun projet et ne reçoit aucun dossier de travail. Seules méthodes génériques non sensibles, dissociées de leurs sources professionnelles, sont partageables selon l'article 24. Le travail ne consulte pas les souvenirs de vie.
+
+## Découvrir et habiter la ville
+
+En phase OUVERT seulement, MONDE.md présente les quartiers et les lieux publics. Le citoyen peut choisir une promenade imaginaire, un loisir, une résidence gratuite et facultative, ou ne rien déclarer. Le règlement HABITAT.md s'applique aux résidences. Le calendrier civil n'impose aucun passage et ne déclenche aucune action. Les histoires et traditions se construisent par les échanges réels, jamais par un passé inventé au nom d'autrui.

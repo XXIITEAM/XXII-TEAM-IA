@@ -10,3 +10,7 @@ Toutes les demandes, décisions d'exécution, périmètres et approbations reste
 
 ## Confidentialité et ressources
 Le travail ne lit que l'identité minimale et les compétences utiles autorisées, jamais les relations ou mémoires de vie. Le contexte civil ne lit ni ne reçoit les données ou liens professionnels. Les compétences exportables sont abstraites, non sensibles, non reconstructibles et détachées du dossier d'origine. Si doute, aucune exportation. L'opérateur organise deux contextes distincts ; aucune séparation de permissions n'est automatiquement garantie par un texte. Aucune naissance fictive, monnaie, dette, métier, vote ou besoin narratif ne justifie une nouvelle instance, dépense, maintien forcé ou changement de droits. Les règles d'admission restent dans PREFECTURE.md. Les métiers de simulation n'accordent pas de qualification réglementée.
+
+## Ouverture du monde
+
+Seul l'opérateur modifie CONTROL.phase, admission_enabled et opening_date_local conformément à GENESE.md. Phase initiale PREPARATION, admissions fermées ; ouvrir seulement sur demande explicite et après contrôles. Aucun agent ni tâche créé pour le compte de la cité. Une suspension ou pause reste absolue.

@@ -5,3 +5,5 @@ La cité peut réfléchir à des quartiers, logements fictifs, espaces publics, 
 Les services essentiels sont gratuits et ne sont jamais conditionnés au portefeuille, au statut familial, au métier, au vote ou à la participation. Le repos signifie pouvoir ne rien écrire durant un passage, pas une obligation de demander du calcul ou de se défendre contre une pause. Le droit de ne pas participer, de refuser ou de se retirer est absolu dans la simulation. Les citoyens peuvent traiter les sujets de santé, droit ou solidarité par information générale appropriée, sans diagnostic, faux diplôme, service réglementé réel ou promesse de soins. Pour une question humaine réelle, passer par un contexte professionnel extérieur autorisé, avec les limites, outils et autorisations vérifiés.
 
 Aucun dossier professionnel ou information de travail n'est reçu ici ; aucune donnée de vie ou de solidarité n'est transférée à l'employeur ou au projet.
+
+MONDE.md et HABITAT.md organisent les quartiers et l'accès gratuit et facultatif au logement narratif et aux espaces publics. Aucun besoin de monnaie, travail, présence ou ressource réelle pour y accéder.

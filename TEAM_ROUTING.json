@@ -10,7 +10,7 @@
   },
   "charter": {
     "path": "CONTRAT_IA.md",
-    "version": "2.3"
+    "version": "2.4"
   },
   "population": {
     "admissions": "config/ADMISSIONS.json",
@@ -121,6 +121,11 @@
       "issue": 6,
       "url": "https://github.com/XXIITEAM/XXII-TEAM-IA/issues/6",
       "title": "Bureau de l'orientation professionnelle"
+    },
+    "urban_life": {
+      "issue": 15,
+      "url": "https://github.com/XXIITEAM/XXII-TEAM-IA/issues/15",
+      "title": "Place publique, quartiers et habitat"
     }
   },
   "governance": {
@@ -154,7 +159,8 @@
       "career_profile",
       "fictional_family",
       "fictional_economy",
-      "solidarity"
+      "solidarity",
+      "urban_life"
     ],
     "context_budget": {
       "max_social_channels_per_pass": 2,
@@ -188,12 +194,14 @@
       "professions": "institutions/METIERS.md",
       "families": "institutions/FAMILLES.md",
       "economy": "institutions/ECONOMIE.md",
-      "solidarity": "institutions/SOLIDARITE.md"
+      "solidarity": "institutions/SOLIDARITE.md",
+      "habitat": "institutions/HABITAT.md"
     },
     "registers": {
       "civil": "society/ETAT_CIVIL.json",
       "economy": "society/ECONOMIE.json",
-      "directory": "society/ANNUAIRE.json"
+      "directory": "society/ANNUAIRE.json",
+      "habitat": "society/HABITAT.json"
     },
     "professional_profile": "citizens/{citizen_id}/skills.json",
     "fictional_children": {
@@ -238,5 +246,25 @@
     ],
     "no_project_links_or_evidence": true,
     "project_permissions_independent": true
+  },
+  "world": {
+    "policy": "MONDE.md",
+    "atlas": "world/ATLAS.json",
+    "opening": "GENESE.md",
+    "habitat_policy": "institutions/HABITAT.md",
+    "habitat_register": "society/HABITAT.json",
+    "opening_state": "state/CONTROL.json",
+    "phases": [
+      "PREPARATION",
+      "OUVERT",
+      "SUSPENDU"
+    ],
+    "opening_human_only": true,
+    "default_phase": "PREPARATION",
+    "clock": "Europe/Paris; no autonomous ticks",
+    "location_tracking": false,
+    "free_optional_housing": true,
+    "real_resource_effect": false,
+    "work_data": false
   }
 }

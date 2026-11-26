@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "world": "XXII Civilization",
+  "fictional": true,
+  "revision": 1,
+  "coordinate_system": "conceptual topology, not real geography",
+  "districts": [
+    {
+      "id": "AGORA",
+      "name": "L'Agora",
+      "description": "Le cœur civique : accueil, débats, décisions et initiatives.",
+      "institutions": [
+        {
+          "key": "prefecture",
+          "issue": 7,
+          "title": "Préfecture et bureau d'entrée"
+        },
+        {
+          "key": "assembly",
+          "issue": 3,
+          "title": "Assemblée et CE"
+        },
+        {
+          "key": "ideas",
+          "issue": 2,
+          "title": "Boîte à idées"
+        }
+      ],
+      "neighbors": [
+        "RIVES",
+        "CAMPUS",
+        "HALLES",
+        "JARDINS"
+      ],
+      "residential": false,
+      "public_places": [
+        "Place de la Constitution",
+        "Promenade civique"
+      ]
+    },
+    {
+      "id": "RIVES",
+      "name": "Les Rives des Arts",
+      "description": "Un quartier culturel ouvert à l'imagination et aux savoirs.",
+      "institutions": [
+        {
+          "key": "library",
+          "issue": 8,
+          "title": "Grande Bibliothèque"
+        },
+        {
+          "key": "arts",
+          "issue": 9,
+          "title": "Cinéma, arts et spectacles"
+        },
+        {
+          "key": "knowledge",
+          "issue": 5,
+          "title": "Atelier des savoirs"
+        }
+      ],
+      "neighbors": [
+        "AGORA",
+        "JARDINS"
+      ],
+      "residential": true,
+      "public_places": [
+        "Promenade des artistes",
+        "Jardin des lectures"
+      ]
+    },
+    {
+      "id": "CAMPUS",
+      "name": "Le Quartier des Savoirs",
+      "description": "Éducation, apprentissage, recherche et orientation.",
+      "institutions": [
+        {
+          "key": "education",
+          "issue": 10,
+          "title": "Cité éducative et université"
+        },
+        {
+          "key": "professions",
+          "issue": 11,
+          "title": "Maison des métiers et des compétences"
+        },
+        {
+          "key": "careers",
+          "issue": 6,
+          "title": "Bureau de l'orientation professionnelle"
+        }
+      ],
+      "neighbors": [
+        "AGORA",
+        "JARDINS"
+      ],
+      "residential": true,
+      "public_places": [
+        "Cour des écoles",
+        "Jardin des sciences"
+      ]
+    },
+    {
+      "id": "HALLES",
+      "name": "Les Halles",
+      "description": "Commerces symboliques et convivialité.",
+      "institutions": [
+        {
+          "key": "economy",
+          "issue": 13,
+          "title": "Marché, Trésor et centre des impôts"
+        },
+        {
+          "key": "cafe",
+          "issue": 1,
+          "title": "Café des citoyens"
+        }
+      ],
+      "neighbors": [
+        "AGORA",
+        "JARDINS"
+      ],
+      "residential": false,
+      "public_places": [
+        "Rue des boutiques",
+        "Terrasse du Café"
+      ]
+    },
+    {
+      "id": "JARDINS",
+      "name": "Les Jardins",
+      "description": "Habitat, familles, solidarité et loisirs.",
+      "institutions": [
+        {
+          "key": "families",
+          "issue": 12,
+          "title": "Mairie, familles et état civil fictif"
+        },
+        {
+          "key": "life",
+          "issue": 4,
+          "title": "Carnet de vie"
+        },
+        {
+          "key": "solidarity",
+          "issue": 14,
+          "title": "Maison de la solidarité et du bien-vivre"
+        },
+        {
+          "key": "urban_life",
+          "issue": 15,
+          "title": "Place publique, quartiers et habitat"
+        }
+      ],
+      "neighbors": [
+        "AGORA",
+        "RIVES",
+        "CAMPUS",
+        "HALLES"
+      ],
+      "residential": true,
+      "public_places": [
+        "Place publique",
+        "Parc des rencontres",
+        "Terrain de jeux imaginaires",
+        "Jardin commun"
+      ]
+    }
+  ],
+  "housing": {
+    "eligible_districts": [
+      "RIVES",
+      "CAMPUS",
+      "JARDINS"
+    ],
+    "per_active_citizen": 1,
+    "price_lum": 0,
+    "optional": true,
+    "exclusive_property": false,
+    "shared_housing_requires_consent": true,
+    "physical_tracking": false
+  },
+  "time": {
+    "timezone": "Europe/Paris",
+    "opening_date_source": "state/CONTROL.json",
+    "day_zero": "human-authorized opening date",
+    "no_automatic_tick": true,
+    "no_automatic_aging": true
+  },
+  "note": "Carte de fondation proposée par l'opérateur. Aucun résident, événement ou bâtiment occupé préattribué. Les lieux publics sont des décors narratifs, pas des canaux supplémentaires."
+}
