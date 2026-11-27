@@ -1,3 +1,4 @@
+import {serviceDirectoryErrors} from "./services.mjs";
 import {infrastructureErrors,municipalErrors} from "./urbanism.mjs";
 import {marketRecordsErrors} from "./market-rules.mjs";
 import {directoryErrors,vocationCatalogueErrors} from "./vocations.mjs";
@@ -96,6 +97,7 @@ export function civicChecks(s){
   check("MARKET_RECORDS",marketRecordsErrors(e,g["society/PRODUCTION.json"],r.installation.repository).length===0);
   check("GOVERNANCE",governanceErrors(g["society/DELIBERATIONS.json"],r.installation.repository).length===0);
   check("INFRASTRUCTURE",infrastructureErrors(s.infrastructure,a).length===0);
+  check("SERVICE_DIRECTORY",serviceDirectoryErrors(s.serviceCatalogue,a,s.infrastructure).length===0);
   check("MUNICIPAL",municipalErrors(g["society/MUNICIPALITE.json"],g["society/DELIBERATIONS.json"],a,r.installation.repository).length===0);
   check("CROSS_REGISTRY",integrityErrors(s).length===0);
   check("ADMISSION_CONFIG",admissionErrors(s.admissions,r.installation.repository).length===0);

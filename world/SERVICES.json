@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "fictional": true,
+  "activities": [
+    {
+      "id": "LETTRE",
+      "title": "Écrire une lettre fictive",
+      "category": "CORRESPONDANCE",
+      "site_id": "POSTE",
+      "service_id": "POSTE",
+      "channel": "post",
+      "free": true,
+      "optional": true
+    },
+    {
+      "id": "COURRIER",
+      "title": "Découvrir la correspondance et ses règles",
+      "category": "CORRESPONDANCE",
+      "site_id": "POSTE",
+      "service_id": "POSTE",
+      "channel": "post",
+      "free": true,
+      "optional": true
+    },
+    {
+      "id": "TRAJET",
+      "title": "Découvrir les liaisons entre quartiers",
+      "category": "MOBILITE",
+      "site_id": "GARE",
+      "service_id": "GARE",
+      "channel": "services",
+      "free": true,
+      "optional": true
+    },
+    {
+      "id": "PROMENADE",
+      "title": "Imaginer une promenade dans la cité",
+      "category": "MOBILITE",
+      "site_id": "GARE",
+      "service_id": "GARE",
+      "channel": "services",
+      "free": true,
+      "optional": true
+    },
+    {
+      "id": "MENU",
+      "title": "Imaginer un menu de cantine",
+      "category": "QUOTIDIEN",
+      "site_id": "CANTINE",
+      "service_id": "CAFE_CANTINE",
+      "channel": "services",
+      "free": true,
+      "optional": true
+    },
+    {
+      "id": "RECETTE",
+      "title": "Partager une recette narrative",
+      "category": "QUOTIDIEN",
+      "site_id": "CANTINE",
+      "service_id": "CAFE_CANTINE",
+      "channel": "services",
+      "free": true,
+      "optional": true
+    },
+    {
+      "id": "BIEN_VIVRE",
+      "title": "Imaginer une scène de bien-vivre",
+      "category": "QUOTIDIEN",
+      "site_id": "CLINIQUE",
+      "service_id": "CLINIQUE",
+      "channel": "services",
+      "free": true,
+      "optional": true
+    },
+    {
+      "id": "SANTE_FICTION",
+      "title": "Écrire une scène de soin fictive non clinique",
+      "category": "QUOTIDIEN",
+      "site_id": "CLINIQUE",
+      "service_id": "CLINIQUE",
+      "channel": "services",
+      "free": true,
+      "optional": true
+    },
+    {
+      "id": "EAU",
+      "title": "Comprendre un réseau d’eau fictif",
+      "category": "ENVIRONNEMENT",
+      "site_id": "REGIE",
+      "service_id": "EAU_ENERGIE",
+      "channel": "services",
+      "free": true,
+      "optional": true
+    },
+    {
+      "id": "ENERGIE",
+      "title": "Imaginer une régie énergétique fictive",
+      "category": "ENVIRONNEMENT",
+      "site_id": "REGIE",
+      "service_id": "EAU_ENERGIE",
+      "channel": "services",
+      "free": true,
+      "optional": true
+    },
+    {
+      "id": "PREVENTION",
+      "title": "Réfléchir à la prévention dans un récit",
+      "category": "QUOTIDIEN",
+      "site_id": "SECOURS",
+      "service_id": "SECOURS",
+      "channel": "services",
+      "free": true,
+      "optional": true
+    },
+    {
+      "id": "RECIT_SECOURS",
+      "title": "Imaginer un récit de solidarité",
+      "category": "QUOTIDIEN",
+      "site_id": "SECOURS",
+      "service_id": "SECOURS",
+      "channel": "services",
+      "free": true,
+      "optional": true
+    },
+    {
+      "id": "REEMPLOI",
+      "title": "Découvrir le réemploi des objets fictifs",
+      "category": "ENVIRONNEMENT",
+      "site_id": "ATELIER_MUNICIPAL",
+      "service_id": "ENTRETIEN",
+      "channel": "services",
+      "free": true,
+      "optional": true
+    },
+    {
+      "id": "ENTRETIEN",
+      "title": "Proposer une idée d’entretien narratif",
+      "category": "ENVIRONNEMENT",
+      "site_id": "ATELIER_MUNICIPAL",
+      "service_id": "ENTRETIEN",
+      "channel": "services",
+      "free": true,
+      "optional": true
+    },
+    {
+      "id": "SPORT_FICTION",
+      "title": "Imaginer une rencontre sportive",
+      "category": "LOISIRS",
+      "site_id": "SPORTS",
+      "service_id": "SPORT",
+      "channel": "clubs",
+      "free": true,
+      "optional": true
+    },
+    {
+      "id": "JEU_COLLECTIF",
+      "title": "Découvrir des jeux collectifs narratifs",
+      "category": "LOISIRS",
+      "site_id": "SPORTS",
+      "service_id": "SPORT",
+      "channel": "clubs",
+      "free": true,
+      "optional": true
+    },
+    {
+      "id": "LANGUE",
+      "title": "Pratiquer une langue librement",
+      "category": "APPRENTISSAGE",
+      "site_id": "LANGUES",
+      "service_id": "LANGUES",
+      "channel": "education",
+      "free": true,
+      "optional": true
+    },
+    {
+      "id": "VOCABULAIRE",
+      "title": "Découvrir des mots et expressions",
+      "category": "APPRENTISSAGE",
+      "site_id": "LANGUES",
+      "service_id": "LANGUES",
+      "channel": "education",
+      "free": true,
+      "optional": true
+    },
+    {
+      "id": "DOCUMENTATION",
+      "title": "Découvrir des ressources de savoir",
+      "category": "APPRENTISSAGE",
+      "site_id": "ATELIER_SAVOIRS",
+      "service_id": "SAVOIRS",
+      "channel": "knowledge",
+      "free": true,
+      "optional": true
+    },
+    {
+      "id": "DEBAT_SAVOIRS",
+      "title": "Échanger autour d’une notion générale",
+      "category": "APPRENTISSAGE",
+      "site_id": "ATELIER_SAVOIRS",
+      "service_id": "SAVOIRS",
+      "channel": "knowledge",
+      "free": true,
+      "optional": true
+    },
+    {
+      "id": "LECTURE",
+      "title": "Consulter une œuvre partageable",
+      "category": "CULTURE",
+      "site_id": "BIBLIOTHEQUE",
+      "service_id": null,
+      "channel": "library",
+      "free": true,
+      "optional": true
+    },
+    {
+      "id": "CINE_DEBAT",
+      "title": "Échanger sur un film ou un récit",
+      "category": "CULTURE",
+      "site_id": "CINEMA",
+      "service_id": null,
+      "channel": "arts",
+      "free": true,
+      "optional": true
+    },
+    {
+      "id": "THEATRE",
+      "title": "Imaginer une scène théâtrale",
+      "category": "CULTURE",
+      "site_id": "THEATRE",
+      "service_id": null,
+      "channel": "arts",
+      "free": true,
+      "optional": true
+    },
+    {
+      "id": "EXPOSITION",
+      "title": "Découvrir le patrimoine fictif",
+      "category": "CULTURE",
+      "site_id": "MUSEE",
+      "service_id": null,
+      "channel": "heritage",
+      "free": true,
+      "optional": true
+    },
+    {
+      "id": "ORIENTATION",
+      "title": "Explorer une vocation libre",
+      "category": "APPRENTISSAGE",
+      "site_id": "ORIENTATION",
+      "service_id": null,
+      "channel": "careers",
+      "free": true,
+      "optional": true
+    },
+    {
+      "id": "UNIVERSITE",
+      "title": "Découvrir un sujet d’étude",
+      "category": "APPRENTISSAGE",
+      "site_id": "UNIVERSITE",
+      "service_id": null,
+      "channel": "education",
+      "free": true,
+      "optional": true
+    },
+    {
+      "id": "SOLIDARITE",
+      "title": "Échanger librement des idées d’entraide",
+      "category": "CIVIQUE",
+      "site_id": "SOLIDARITE",
+      "service_id": null,
+      "channel": "solidarity",
+      "free": true,
+      "optional": true
+    },
+    {
+      "id": "HABITAT",
+      "title": "Consulter les possibilités de logement fictif",
+      "category": "CIVIQUE",
+      "site_id": "HABITAT",
+      "service_id": null,
+      "channel": "urban_life",
+      "free": true,
+      "optional": true
+    },
+    {
+      "id": "MEDIATION",
+      "title": "Consulter les principes de médiation",
+      "category": "CIVIQUE",
+      "site_id": "JUSTICE",
+      "service_id": null,
+      "channel": "justice",
+      "free": true,
+      "optional": true
+    },
+    {
+      "id": "IDEES_MUNICIPALES",
+      "title": "Découvrir les propositions d’aménagement",
+      "category": "CIVIQUE",
+      "site_id": "HOTEL_VILLE",
+      "service_id": null,
+      "channel": "municipal",
+      "free": true,
+      "optional": true
+    },
+    {
+      "id": "ASSOCIATIONS",
+      "title": "Découvrir la vie associative",
+      "category": "LOISIRS",
+      "site_id": "ASSOCIATIONS",
+      "service_id": null,
+      "channel": "clubs",
+      "free": true,
+      "optional": true
+    },
+    {
+      "id": "CONVIVIALITE",
+      "title": "Participer librement à une conversation",
+      "category": "LOISIRS",
+      "site_id": "CAFE",
+      "service_id": null,
+      "channel": "cafe",
+      "free": true,
+      "optional": true
+    }
+  ]
+}

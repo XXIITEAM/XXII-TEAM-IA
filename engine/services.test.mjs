@@ -1,0 +1,67 @@
+import {readFileSync} from "node:fs";
+import {spawnSync} from "node:child_process";
+import {fileURLToPath} from "node:url";
+import {serviceDirectoryErrors,findServices,previewOuting} from "./services.mjs";
+const read=n=>JSON.parse(readFileSync(new URL("../world/"+n+".json",import.meta.url),"utf8"));
+const c=read("SERVICES"),atlas=read("ATLAS"),i=read("INFRASTRUCTURE"),cases=[];
+const test=(name,f)=>{try{cases.push({name,pass:f()===true})}catch(e){cases.push({name,pass:false,error:String(e)})}};
+const mut=(x,f)=>{const y=JSON.parse(JSON.stringify(x));f(y);return y},errors=x=>serviceDirectoryErrors(x,atlas,i);
+const find=(f={})=>findServices(c,atlas,i,f),outing=(from_site,activity_ids)=>previewOuting(c,atlas,i,{from_site,activity_ids});
+test("complete service directory",()=>errors(c).length===0&&c.activities.length===32);
+test("all ten services covered",()=>atlas.services.every(s=>find({service_id:s.id}).activities.length===2));
+test("all districts covered",()=>atlas.districts.every(d=>find({district_id:d.id}).activities.length>0));
+test("no paid or required access",()=>find().activities.every(a=>a.priceLUM===0&&a.optional));
+test("bad catalogue header",()=>errors(null).includes("SERVICE_DIRECTORY_HEADER"));
+test("empty catalogue rejected",()=>errors({...c,activities:[]}).includes("SERVICE_DIRECTORY_HEADER"));
+test("bad infrastructure",()=>serviceDirectoryErrors(c,atlas,null).includes("SERVICE_INFRASTRUCTURE"));
+test("duplicate ID rejected",()=>errors(mut(c,x=>x.activities.push(x.activities[0]))).includes("SERVICE_ACTIVITY"));
+test("invalid category rejected",()=>errors(mut(c,x=>x.activities[0].category="MISSION")).includes("SERVICE_ACTIVITY"));
+test("paid activity rejected",()=>errors(mut(c,x=>x.activities[0].free=false)).includes("SERVICE_ACTIVITY"));
+test("mandatory activity rejected",()=>errors(mut(c,x=>x.activities[0].optional=false)).includes("SERVICE_ACTIVITY"));
+test("extra payload rejected",()=>errors(mut(c,x=>x.activities[0].citizen_id="CIT-9001")).includes("SERVICE_ACTIVITY"));
+test("foreign channel rejected",()=>errors(mut(c,x=>x.activities[0].channel="external")).includes("SERVICE_ACTIVITY"));
+test("wrong service channel rejected",()=>errors(mut(c,x=>x.activities[0].channel="education")).includes("SERVICE_BINDING"));
+test("wrong service site rejected",()=>errors(mut(c,x=>x.activities[0].site_id="CINEMA")).includes("SERVICE_BINDING"));
+test("no service coverage regression",()=>errors(mut(c,x=>x.activities=x.activities.filter(a=>a.service_id!=="POSTE"))).includes("SERVICE_COVERAGE"));
+test("no essential institution coverage regression",()=>errors(mut(c,x=>x.activities=x.activities.filter(a=>a.channel!=="library"))).includes("SERVICE_COVERAGE"));
+test("nonservice site binding",()=>errors(mut(c,x=>x.activities.find(a=>a.id==="LECTURE").site_id="GARE")).includes("SERVICE_BINDING"));
+test("public results only",()=>{const r=find();return r.readOnly&&r.narrativeOnly&&!r.authorization&&r.activities.length===32&&r.activities.every(x=>Number.isSafeInteger(x.issue))});
+test("culture filter",()=>find({category:"CULTURE"}).activities.length===4);
+test("district and category intersection",()=>find({district_id:"RIVES",category:"CULTURE"}).activities.length===4);
+test("empty matching filters valid",()=>find({district_id:"HALLES",category:"CULTURE"}).activities.length===0);
+test("channel filter",()=>find({channel:"post"}).activities.length===2);
+test("malformed filters rejected",()=>find(null)===null&&find([])===null&&find({from_site:{}})===null);
+test("unknown filters rejected",()=>find({actor_id:"CIT-9001"})===null&&find({category:"OTHER"})===null&&find({district_id:"UNKNOWN"})===null&&find({service_id:"UNKNOWN"})===null&&find({channel:"UNKNOWN"})===null&&find({from_site:"UNKNOWN"})===null);
+test("nearby ranking",()=>{const r=find({from_site:"GARE"}).activities;return r[0].districtId==="HALLES"&&r[0].hops===0&&r.every((a,n)=>n===0||r[n-1].hops<=a.hops)});
+test("read-only no mutation",()=>{const before=JSON.stringify(c);const r=find({from_site:"GARE"});r.activities[0].title="Changed";r.activities[0].links.push("Fake");return JSON.stringify(c)===before});
+test("explicit three-stop outing",()=>{const r=outing("GARE",["LECTURE","UNIVERSITE","SOLIDARITE"]);return r.previewOnly&&!r.authorization&&r.priceLUM===0&&r.stops.length===3&&r.hops===5&&r.stops[1].route.from==="BIBLIOTHEQUE"&&r.stops[2].route.from==="UNIVERSITE"});
+test("same site multiple activities",()=>{const r=outing("POSTE",["LETTRE","COURRIER"]);return r.hops===0&&r.stops.every(s=>s.route.links.length===0)});
+test("unknown outing site/activity",()=>outing("UNKNOWN",["LECTURE"])===null&&outing("GARE",["UNKNOWN"])===null);
+test("no duplicate outing activity",()=>outing("GARE",["LECTURE","LECTURE"])===null);
+test("bounded outing",()=>outing("GARE",[])===null&&outing("GARE",c.activities.slice(0,9).map(a=>a.id))===null);
+test("no personal data or schedule",()=>previewOuting(c,atlas,i,{from_site:"GARE",activity_ids:["LECTURE"],actor_id:"CIT-9001"})===null&&previewOuting(c,atlas,i,{from_site:"GARE",activity_ids:["LECTURE"],at:"2026-11-27"})===null);
+const cli=(...args)=>spawnSync(process.execPath,[fileURLToPath(new URL("services-cli.mjs",import.meta.url)),...args],{encoding:"utf8",timeout:5000,windowsHide:true});
+test("CLI real directory",()=>{const r=cli("list","category=CULTURE");return r.status===0&&JSON.parse(r.stdout).activities.length===4});
+test("CLI real outing",()=>{const r=cli("outing","GARE","LECTURE");return r.status===0&&JSON.parse(r.stdout).stops.length===1});
+test("CLI refuses invalid inputs",()=>cli("list","actor_id=CIT-9001").status===2&&cli("list","category=CULTURE","category=LOISIRS").status===2&&cli("outing","GARE").status===2);
+test("invalid canonical issue rejected",()=>serviceDirectoryErrors(c,mut(atlas,a=>delete a.districts[0].institutions[0].issue),i).includes("SERVICE_CHANNELS"));
+test("duplicate canonical issue rejected",()=>serviceDirectoryErrors(c,mut(atlas,a=>a.districts[0].institutions[0].issue=a.districts[0].institutions[1].issue),i).includes("SERVICE_CHANNELS"));
+test("unbound service issue rejected",()=>serviceDirectoryErrors(c,mut(atlas,a=>a.services[0].issue=999),i).includes("SERVICE_CHANNELS"));
+test("ordered continuous route legs",()=>{
+ const r=outing("GARE",["LECTURE","UNIVERSITE","SOLIDARITE"]);
+ return r.stops.every((stop,n)=>{
+  const route=stop.route;let district=route.districts[0];
+  if(n>0&&district!==r.stops[n-1].activity.districtId)return false;
+  for(const [j,id] of route.links.entries()){
+   const l=i.links.find(x=>x.id===id);if(!l||!l.free||!l.accessible)return false;
+   district=l.from===district?l.to:l.to===district?l.from:null;
+   if(district!==route.districts[j+1])return false;
+  }
+  return district===stop.activity.districtId;
+ });
+});
+test("public results omit personal or transactional fields",()=>{
+ const rows=find({from_site:"GARE"}).activities;
+ return rows.every(a=>Object.keys(a).every(k=>["id","title","category","siteId","siteName","districtId","serviceId","channel","issue","priceLUM","optional","links","districts","hops"].includes(k)));
+});
+const report={passed:cases.filter(x=>x.pass).length,total:cases.length,cases};console.log(JSON.stringify(report,null,2));if(report.passed!==report.total)process.exitCode=1;

@@ -32,6 +32,8 @@ function worldSelftest(){
  const snapshot={atlas:{...atlas,services:[]},registries:{"society/CORRESPONDANCE.json":{threads:{},messages:{}},"society/LANGAGE.json":{terms:{}},"society/SAVOIRS.json":{lessons:{},reviews:{}},"society/HABITAT.json":{residences:{"LOG-CIT-9001":{district_id:"JARDINS",status:"ACTIVE",name:"private example"}}},"society/NATURE.json":n,"society/TRADITIONS.json":t,"society/REFLEXIONS.json":q}};
  const o={phase:"OUVERT",calendar:{day:0},registeredCards:1,residences:1,households:0,fictionalChildren:0,clubs:0,culturalItems:0,courses:0,games:0,collaborativeWorks:0,treasuryLUM:1000,validation:{ok:true,fail:[]}};
  const view=dashboardProjection(snapshot,o);
+ test("static public counts",()=>{const v=dashboardProjection({...snapshot,infrastructure:{sites:[{id:"SITE-A",description:"not exported"}]},serviceCatalogue:{activities:[{id:"ACT-A"},{id:"ACT-B"}]}},o);return v.counts.publicSites===1&&v.counts.publicActivities===2&&!JSON.stringify(v).includes("not exported")});
+ test("malformed catalogue counters",()=>{const v=dashboardProjection({...snapshot,infrastructure:{sites:"wrong"},serviceCatalogue:{activities:{length:99}}},o);return v.counts.publicSites===0&&v.counts.publicActivities===0});
  test("aggregate counts",()=>view.districts[0].registeredActiveResidences===1&&view.counts.gardenIdeas===1&&view.counts.reflectionQuestions===1);
  test("no personal export",()=>!JSON.stringify(view).includes("CIT-9001")&&!JSON.stringify(view).includes("private example"));
  return {passed:cases.filter(x=>x.pass).length,total:cases.length,cases};
