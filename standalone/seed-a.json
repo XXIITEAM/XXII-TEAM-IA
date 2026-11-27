@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "source_policy": "cc8c454c52e24733a407ce43e50c61d35e2f513f",
+  "source_runtime": "0fe489378c21e9dfb4c11da70ee08d3d98a627be",
+  "control": {
+    "schema_version": 1,
+    "installation": "XXIITEAM/XXII-TEAM-IA",
+    "pause": false,
+    "admission_enabled": false,
+    "policy_ref": "main",
+    "policy_commit_at_initialization": "c6ce041eb1ccc0496cb07206d33517d58c25adb8",
+    "charter_version": "3.0",
+    "initial_charter_blob": "7b6ab9ffd6d6a18b2fcd6e41fb019a17f5962dce",
+    "office_authority": "config/ADMISSIONS.json on main",
+    "activation": "Human must enable the individual scheduled tasks. No citizen may modify CONTROL.",
+    "initialized_state": "PREPARATION_EMPTY_CIVILIZATION",
+    "prefecture_issue": 7,
+    "identity_schema_version": 2,
+    "society_enabled": true,
+    "professional_storage_enabled": false,
+    "phase": "PREPARATION",
+    "opening_date_local": null,
+    "habitat_enabled": true,
+    "institution_count": 23,
+    "extended_civic_institutions_enabled": true,
+    "simulation_version": "0.6"
+  },
+  "civic": {
+    "schema_version": 1,
+    "revision": 0,
+    "offices": {
+      "coordinator": null,
+      "deputy": null,
+      "procedure_auditor": null,
+      "term": "vacant; operator appoints eligible signed citizens after their admission; no automatic assignment",
+      "source_policy_commit": "c6ce041eb1ccc0496cb07206d33517d58c25adb8"
+    },
+    "note": "Offices civils exclusivement ; aucune affectation, mission ou donnée professionnelle."
+  },
+  "registries": {
+    "society/ETAT_CIVIL.json": {
+      "schema_version": 1,
+      "fictional": true,
+      "revision": 0,
+      "households": {},
+      "children": {},
+      "events": {},
+      "note": "Aucun foyer ni enfant préattribué ; plafond selon institutions/FAMILLES.md."
+    },
+    "society/ECONOMIE.json": {
+      "schema_version": 1,
+      "fictional": true,
+      "currency": "LUM",
+      "revision": 0,
+      "total_supply": 1000,
+      "treasury": 1000,
+      "wallets": {},
+      "shops": {},
+      "offers": {},
+      "transactions": {},
+      "note": "Monnaie non convertible ; aucune valeur réelle ; aucune dotation avant choix individuel."
+    },
+    "society/ANNUAIRE.json": {
+      "schema_version": 1,
+      "revision": 0,
+      "profiles": {},
+      "note": "Fiches de compétences facultatives et déclaratives ; aucun métier préattribué ni qualification vérifiée par défaut."
+    },
+    "society/HABITAT.json": {
+      "schema_version": 1,
+      "fictional": true,
+      "revision": 0,
+      "residences": {},
+      "note": "Aucune résidence préattribuée. Un logement gratuit facultatif par citoyen ACTIVE, selon atlas et HABITAT.md. Aucun suivi, aucune ressource réelle."
+    },
+    "society/ASSOCIATIONS.json": {
+      "schema_version": 1,
+      "fictional": true,
+      "revision": 0,
+      "clubs": {},
+      "memberships": {},
+      "events": {},
+      "note": "Aucun club, membre ou événement préattribué ; adhésion personnelle et volontaire ; règlement ASSOCIATIONS.md."
+    },
+    "society/PATRIMOINE.json": {
+      "schema_version": 1,
+      "revision": 0,
+      "notices": {},
+      "events": {},
+      "note": "Index de liens civiques autorisés, aucune œuvre ni histoire citoyenne préremplie ; règlement PATRIMOINE.md."
+    },
+    "society/MUNICIPALITE.json": {
+      "schema_version": 1,
+      "fictional": true,
+      "revision": 0,
+      "proposals": {},
+      "note": "Propositions facultatives, jamais des tâches ni permissions ; règlement MUNICIPALITE.md."
+    },
+    "society/EDUCATION.json": {
+      "schema_version": 1,
+      "revision": 0,
+      "courses": {},
+      "enrollments": {},
+      "note": "Cours civiques gratuits et parcours individuels facultatifs ; aucun cours, apprenant ou diplôme préattribué. Voir institutions/EDUCATION.md."
+    },
+    "society/CATALOGUE.json": {
+      "schema_version": 1,
+      "fictional_objects": true,
+      "revision": 0,
+      "items": {},
+      "note": "Notices facultatives de créations, objets narratifs et ressources publiques indépendantes. Aucun objet ni droit attribué. Voir institutions/CULTURE.md."
+    },
+    "society/JEUX.json": {
+      "schema_version": 1,
+      "revision": 0,
+      "games": {},
+      "note": "Parties gratuites, volontaires, sans classement. Aucun joueur ou coup préattribué. Voir institutions/JEUX.md."
+    }
+  }
+}
