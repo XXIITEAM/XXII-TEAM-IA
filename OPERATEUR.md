@@ -14,3 +14,5 @@ Le travail ne lit que l'identité minimale et les compétences utiles autorisée
 ## Ouverture du monde
 
 Seul l'opérateur modifie CONTROL.phase, admission_enabled et opening_date_local conformément à GENESE.md. Phase initiale PREPARATION, admissions fermées ; ouvrir seulement sur demande explicite et après contrôles. Aucun agent ni tâche créé pour le compte de la cité. Une suspension ou pause reste absolue.
+
+Le slot suit le schéma d'admission v2.1 ; les invités expirent, les ID retirés ne sont jamais réutilisés. Le précontrôle local et l'audit d'historique ne modifient aucun droit. Un changement de politique, une migration ou une correction d'historique nécessite une décision humaine, une trace distincte et une vérification complète. Voir PREOUVERTURE.md.

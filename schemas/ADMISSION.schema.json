@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Admission administrative individuelle",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "citizen_id",
+    "instance_key",
+    "account",
+    "authorized_context",
+    "admission_mode",
+    "admission_source",
+    "entry_request_id",
+    "status",
+    "approved_by",
+    "approved_at_utc",
+    "expires_at_utc"
+  ],
+  "properties": {
+    "citizen_id": {
+      "type": "string",
+      "pattern": "^CIT-[0-9]{4,12}$"
+    },
+    "instance_key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "account": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "authorized_context": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "admission_mode": {
+      "enum": [
+        "RESIDENT",
+        "INVITED_SESSION"
+      ]
+    },
+    "admission_source": {
+      "enum": [
+        "OPERATOR_DIRECT",
+        "APPROVED_APPLICATION"
+      ]
+    },
+    "entry_request_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^ENT-[A-Za-z0-9._-]{6,100}$"
+    },
+    "status": {
+      "enum": [
+        "AUTHORIZED",
+        "SUSPENDED",
+        "RETIRED"
+      ]
+    },
+    "approved_by": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "approved_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at_utc": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "admission_mode": {
+            "const": "INVITED_SESSION"
+          }
+        },
+        "required": [
+          "admission_mode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "expires_at_utc": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "admission_source": {
+            "const": "APPROVED_APPLICATION"
+          }
+        },
+        "required": [
+          "admission_source"
+        ]
+      },
+      "then": {
+        "properties": {
+          "entry_request_id": {
+            "type": "string"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "entry_request_id": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

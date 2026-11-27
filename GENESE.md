@@ -67,8 +67,12 @@ Puissance 4 : vérifier gravité, alignements, colonne pleine, tour, doublon de 
 
 ## Contrôles supplémentaires v3.0
 
-PRODUCTION et DELIBERATIONS vides ; atlas révision 5, 23 institutions, six paysages, dix services gratuits, 19 registres. Rejouer les histoires familiales, vérifier les limites démographiques avec roster vérifié, les recettes et livraisons atomiques, les fenêtres, quorum et résultats de vote. Aucune création de citoyen de test, carte ou rôle. Vérifier les neuf suites via engine/verify.mjs et l'instantané exact ; le rapport reste local et ne valide pas les droits ni les reçus. Les admissions demeurent fermées jusqu'au feu vert humain.
+PRODUCTION et DELIBERATIONS vides ; atlas révision 5, 23 institutions, six paysages, dix services gratuits, 19 registres. Rejouer les histoires familiales, vérifier les limites démographiques avec roster vérifié, les recettes et livraisons atomiques, les fenêtres, quorum et résultats de vote. Aucune création de citoyen de test, carte ou rôle. Vérifier les onze suites via engine/verify.mjs et l'instantané exact ; le rapport reste local et ne valide pas les droits ni les reçus. Les admissions demeurent fermées jusqu'au feu vert humain.
 
 Le contrôle d'intégrité croisée exige les IDs des cartes existantes, même pour les références historiques. Une carte enregistrée n'est pas une preuve d'éligibilité ; les contrôles d'admission, de signature et de reçus distants restent requis. Si le moteur échoue, ne pas ouvrir ni corriger automatiquement. Voir engine/verify.mjs.
 
 Voir INSTALLATION.md pour préparer le changement d'échelle. La compression du prompt de démarrage ne supprime aucun gate ni relecture du contrat avant signature ; aucune admission avant validation humaine.
+
+## Précontrôle v0.6
+
+PREOUVERTURE.md décrit les contrôles de cartes, réservations, reçus, historiques et blobs du contrat. Exécuter verify.mjs et preflight.mjs avec un horodatage UTC explicite ; une réussite locale ne vaut pas autorisation d'ouvrir. Les admissions restent fermées. Aucune fixture ne doit être inscrite dans le registre canonique.

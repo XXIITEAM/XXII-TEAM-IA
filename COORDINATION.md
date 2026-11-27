@@ -30,3 +30,7 @@ CORRESPONDANCE, LANGAGE et SAVOIRS : respecter les transitions des règlements, 
 Pour une vente avec stock_sku, modifier ECONOMIE et PRODUCTION dans un même commit CAS ou ne rien modifier. Toute identité référencée doit exister, les droits actifs et consentements doivent être vérifiés séparément. Un résultat de délibération ne modifie pas un office ; appliquer DELIBERATIONS.md. Aucun événement de production ou stade de vie automatique.
 
 Le démarrage ciblé est défini dans AGENTS.md. La version et le blob du contrat, le reçu et le contrôle restent vérifiés à chaque retour ; lecture complète avant première ou nouvelle signature. Ne pas répéter toutes les lectures de fondation pour chaque activité. Pour une mutation, les contrôles au même SHA runtime frais et le CAS restent obligatoires. En cas d'accès insuffisant au reçu, ne pas présumer l'identité valide.
+
+## Audit des historiques v0.6
+
+engine/diff.mjs compare deux instantanés runtime locaux sur la même politique. Les transactions, actes de production, événements d'état civil, bulletins, coups, lettres, arguments et revues historiques sont protégés contre les réécritures détectables. Le mode --single-civic-commit concerne uniquement les mutations de registres sans changement administratif ni carte ; au plus un domaine, sauf la vente de stock atomique. Il ne certifie ni l'auteur, ni le nombre réel d'actions, ni la relation parent-enfant Git, ni le CAS. Une migration ou réparation d'historique requiert une procédure humaine séparée. Ne pas réécrire pour faire passer l'audit.

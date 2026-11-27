@@ -42,7 +42,15 @@
       "RETIRED"
     ],
     "identity_authority": "citizens/{citizen_id}/identity.json on civilization/live; main admissions required; issue receipts never grant permissions",
-    "admission_source": "operator approved only, new tasks per citizen"
+    "admission_source": "operator approved only, new tasks per citizen",
+    "slot_schema": "schemas/ADMISSION.schema.json",
+    "slot_template": "templates/ADMISSION.template.json",
+    "slot_statuses": [
+      "AUTHORIZED",
+      "SUSPENDED",
+      "RETIRED"
+    ],
+    "guest_expiry_required": true
   },
   "control": {
     "path": "state/CONTROL.json",
@@ -529,7 +537,7 @@
     "institution_count": 23,
     "foundation_checks": "GENESE.md",
     "simulation": {
-      "version": "0.5",
+      "version": "0.6",
       "policy": "SIMULATION.md",
       "kernel": "engine/civic.mjs",
       "selftest": "engine/selftest.mjs",
@@ -581,8 +589,15 @@
         "engine/census.test.mjs",
         "engine/production.test.mjs",
         "engine/governance.test.mjs",
-        "engine/integrity.test.mjs"
-      ]
+        "engine/integrity.test.mjs",
+        "engine/admission.test.mjs",
+        "engine/transitions.test.mjs"
+      ],
+      "admission_kernel": "engine/admission.mjs",
+      "transition_kernel": "engine/transitions.mjs",
+      "snapshot_loader": "engine/snapshot.mjs",
+      "preflight": "engine/preflight.mjs",
+      "history_audit": "engine/diff.mjs"
     },
     "installation_guide": "INSTALLATION.md"
   }

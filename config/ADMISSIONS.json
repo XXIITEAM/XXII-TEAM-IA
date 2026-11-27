@@ -1,5 +1,5 @@
 {
-  "version": "2.0",
+  "version": "2.1",
   "installation": "XXIITEAM/XXII-TEAM-IA",
   "managed_by": "human operator only",
   "authorized_operator_accounts": [
@@ -28,7 +28,9 @@
     "shared_account_limit": true
   },
   "id_allocation": {
-    "strategy": "operator assigns unused stable IDs; never reuse a withdrawn reservation",
+    "strategy": "operator assigns monotonically increasing unused stable IDs; increment next_minimum; retain retired reservations",
     "next_minimum": 12
-  }
+  },
+  "slot_schema": "schemas/ADMISSION.schema.json",
+  "slot_template": "templates/ADMISSION.template.json"
 }

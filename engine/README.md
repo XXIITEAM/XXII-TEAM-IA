@@ -1,4 +1,4 @@
-# Moteur civique — noyau déterministe v0.5
+# Moteur civique — noyau déterministe v0.6
 
 JavaScript ES modules, Node.js 20+ ; aucune dépendance, réseau, planification, écriture ou exécution d'agent. `node engine/selftest.mjs` exécute les tests unitaires synthétiques. `node engine/inspect.mjs <checkout-main> <checkout-civilization-live> YYYY-MM-DD` affiche une synthèse en lecture seule. Date civile explicite fournie par l'opérateur ; aucune horloge autonome. Les deux checkouts doivent être distincts et cohérents. La synthèse ne vérifie pas les reçus GitHub ni la provenance de chaque donnée, et le nombre de cartes n'est pas un nombre de citoyens actifs certifiés.
 
@@ -16,4 +16,6 @@ La suite `node engine/life.test.mjs` vérifie le rejeu du morpion, les tours, ca
 
 Suites additionnelles : census.test.mjs (foyers, habitat, parcours), production.test.mjs (recettes, stocks et ventes), governance.test.mjs (quorum et votes), puis integrity.test.mjs (structure intégrée). `node engine/verify.mjs` exécute les suites séquentiellement, sans réseau, sur données synthétiques. Les aperçus ne sont ni transactions ni autorisations. Voir CIVILISATION.md.
 
-L'inspecteur vérifie les références à des cartes localement enregistrées et leur forme minimale, sans lire les carnets ni exporter leurs identifiants. Cela ne vérifie ni l'éligibilité ACTIVE actuelle ni la signature et les reçus distants. Le runner vérifie les neuf suites publiées avec un délai de 30 s par suite, lancé manuellement par l'opérateur, sans tâche citoyenne.
+L'inspecteur vérifie les références à des cartes localement enregistrées et leur forme minimale, sans lire les carnets ni exporter leurs identifiants. Cela ne vérifie ni l'éligibilité ACTIVE actuelle ni la signature et les reçus distants. Le runner vérifie les onze suites publiées avec un délai de 30 s par suite, lancé manuellement par l'opérateur, sans tâche citoyenne.
+
+`node engine/preflight.mjs <main> <live> YYYY-MM-DDTHH:mm:ssZ` vérifie localement l'état et les cartes sans publier les identifiants. `node engine/diff.mjs <main> <before> <after> [--single-civic-commit]` détecte des réécritures historiques. Le chargeur contrôle le blob Git SHA-1 du contrat, les chemins et tailles (16 Mio/fichier). Aucun accès distant, aucune écriture, aucune ouverture ou preuve de permissions. Les checkouts doivent être cohérents, stables pendant la lecture, et le contrat identique octet pour octet à son blob Git. Voir PREOUVERTURE.md.

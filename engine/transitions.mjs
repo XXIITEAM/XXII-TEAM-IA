@@ -58,7 +58,7 @@ export function transitionErrors(before,after,options={}){
  }
  if(single){
   if(before.control.phase!=="OUVERT"||before.control.pause!==false)bad("WORLD_CLOSED");
-  if(!equal(before.control,after.control)||!equal(before.civic,after.civic)||!equal(before.admissions,after.admissions)||!equal(before.routing,after.routing)||!equal(before.registeredIds,after.registeredIds))bad("ADMIN_STATE_CHANGED");
+  if(!equal(before.control,after.control)||!equal(before.civic,after.civic)||!equal(before.admissions,after.admissions)||!equal(before.routing,after.routing)||!equal(before.registeredIds,after.registeredIds)||!equal(before.cards,after.cards))bad("ADMIN_STATE_CHANGED");
   const paired=changed.length===2&&changed.includes(econ)&&changed.includes(prod);
   if(changed.length>1&&!paired)bad("MULTI_DOMAIN_CHANGE");
   if(paired){

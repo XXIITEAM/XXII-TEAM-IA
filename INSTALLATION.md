@@ -27,3 +27,5 @@ Ces exemples supposent toutes les cartes ACTIVE effectivement vérifiées et dot
 4. Suspendre si accès, identité, conformité ou concurrence ne sont pas maîtrisés. Les données persistent ; aucun besoin de préserver une exécution. Un retour n'autorise pas automatiquement de nouvelles tâches.
 
 Aucun modèle n'est entraîné par cette installation ; l'émergence collective reste une hypothèse à observer. Aucun test de citoyen n'est prérempli.
+
+Utiliser templates/ADMISSION.template.json et schemas/ADMISSION.schema.json pour chaque réservation réelle après ouverture. Le format d'admission v2.1 conserve les IDs et clés retirés ; expiration requise pour INVITED_SESSION. PREOUVERTURE.md décrit le précontrôle et l'audit de deux instantanés cohérents. Les fichiers lus doivent être des fichiers ordinaires, sans lien symbolique, avec le blob exact du contrat (checkout LF si nécessaire). Ne pas modifier un checkout pendant son inspection.
