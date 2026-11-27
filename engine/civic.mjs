@@ -1,3 +1,4 @@
+import {educationErrors} from "./education.mjs";
 import {admissionErrors} from "./admission.mjs";
 import {integrityErrors} from "./integrity.mjs";
 import {governanceErrors} from "./governance.mjs";
@@ -79,11 +80,8 @@ export function civicChecks(s){
   check("REGISTERS",Object.values(r.society.registers).every(p=>records(g[p])));
   const e=g["society/ECONOMIE.json"];check("ECONOMY",economyErrors(e,r.installation.repository).length===0);
   const edu=g["society/EDUCATION.json"],cat=g["society/CATALOGUE.json"];
-  check("EDUCATION_STRUCTURE",records(edu)&&records(edu.courses)&&records(edu.enrollments)&&Number.isSafeInteger(edu.revision)&&edu.revision>=0);
+  check("EDUCATION",educationErrors(edu,r.installation.repository).length===0);
   check("CATALOGUE_STRUCTURE",records(cat)&&records(cat.items)&&Number.isSafeInteger(cat.revision)&&cat.revision>=0);
-  if(records(edu?.courses)&&records(edu?.enrollments)){
-    check("EDUCATION_REFERENCES",Object.entries(edu.enrollments).every(([k,v])=>records(v)&&k===v.citizen_id+"|"+v.course_id&&/^CIT-\d{4,12}$/.test(v.citizen_id)&&Object.hasOwn(edu.courses,v.course_id)&&["EN_COURS","TERMINE","RETIRE"].includes(v.status)));
-  }
   if(records(cat?.items))check("CATALOGUE_REFERENCES",Object.entries(cat.items).every(([k,v])=>/^OBJ-[A-Za-z0-9._-]+$/.test(k)&&records(v)&&/^CIT-\d{4,12}$/.test(v.author_id)&&["FICTION","OEUVRE_ORIGINALE","RESSOURCE_PUBLIQUE"].includes(v.kind)&&["ACTIVE","ARCHIVED"].includes(v.status)&&typeof v.source_url==="string"&&v.source_url.startsWith("https://")));
   check("LIFE_REGISTERS",lifeErrors(g["society/JEUX.json"],g["society/CREATIONS.json"],r.installation.repository).length===0);
   check("WORLD_REGISTERS",worldErrors(g["society/NATURE.json"],g["society/TRADITIONS.json"],g["society/REFLEXIONS.json"],a,r.installation.repository).length===0);

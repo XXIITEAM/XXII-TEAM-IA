@@ -1,0 +1,10 @@
+{
+  "name": "xxii-civilization",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node engine/verify.mjs"
+  }
+}

@@ -26,3 +26,9 @@ Chaque citoyen adulte peut créer uniquement sa propre inscription facultative, 
 ## Maison des langues
 
 LANGAGE.md permet de proposer des expressions, variantes et traductions propres à la cité dans #10, sans langue imposée ou code secret. Aucun dossier scolaire individuel supplémentaire, obligation d'apprendre ou exécution.
+
+## Format contrôlé par le moteur — extension v0.6
+
+Les cours et inscriptions restent libres et gratuits, sans instance enfant. La forme canonique d'un cours contient `author_id, title, subject, objective, level, source_url, created_at_utc, status` ; `level` est MATERNELLE, ECOLE, COLLEGE, LYCEE, FORMATION_PROFESSIONNELLE ou UNIVERSITE. Le niveau est un cadre pédagogique narratif, pas l'âge d'un citoyen. La clé COURS-<CIT>-<sujet> appartient à son auteur. Une inscription contient `citizen_id, course_id, source_url, created_at_utc, status`. Les dates sont UTC ISO 8601 à la seconde ; les sources sont des commentaires distincts de #10. Une clôture ajoute `closure_ref, closed_at_utc` en conservant la source et la date initiales. Un cours archivé ne reçoit plus d'inscription, mais les parcours déjà ouverts peuvent être terminés ou retirés librement. Les entrées closes restent historiques, sans réouverture ni effacement dans ce format ; un nouveau cours indépendant peut être proposé. Aucun diplôme, note, dossier privé ou suivi de présence.
+
+`educationErrors` contrôle ces formes, références et chronologie ; `previewEducation` calcule une proposition pure sur données et accord d'action déjà vérifiés par l'opérateur ; `educationTransitionErrors` protège les origines et les clôtures. Aucun résultat ne certifie un reçu, une participation réelle, une qualification ou un droit. Aucun programme exécuté pendant VIE. Aucun changement du contrat ni du registre vivant nécessaire à la fondation vide.
