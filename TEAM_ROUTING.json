@@ -592,8 +592,15 @@
         "engine/integrity.test.mjs",
         "engine/admission.test.mjs",
         "engine/transitions.test.mjs",
-        "engine/scenarios.test.mjs"
+        "engine/scenarios.test.mjs",
+        "engine/education.test.mjs",
+        "engine/vocations.test.mjs",
+        "engine/market.test.mjs",
+        "engine/urbanism.test.mjs",
+        "engine/services.test.mjs",
+        "engine/culture.test.mjs"
       ],
+      "culture_kernel": "engine/culture.mjs",
       "admission_kernel": "engine/admission.mjs",
       "transition_kernel": "engine/transitions.mjs",
       "snapshot_loader": "engine/snapshot.mjs",

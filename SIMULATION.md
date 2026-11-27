@@ -53,7 +53,7 @@ Le Puissance 4 rejoint le morpion dans JEUX.json, avec rejeu déterministe et pr
 
 ## 10. Modèle v3.0 : simulation et intégrité
 
-CIVILISATION.md relie les domaines. census.mjs rejoue les événements de vie, production.mjs les stocks et livraisons, governance.mjs calcule le quorum et les recommandations, integrity.mjs vérifie les références entre registres et cartes locales. Le moteur n'authentifie pas les citoyens, consentements, scrutins ou droits GitHub ; les références historiques peuvent viser des cartes suspendues ou retirées conservées. Le tableau de bord expose seulement les compteurs de production et délibérations. `node engine/verify.mjs` lance les dix-sept suites synthétiques ; `node engine/inspect.mjs <main> <live> YYYY-MM-DD --dashboard` inspecte deux checkouts cohérents. Aucun agent, réseau, écriture ou événement automatique. Ne pas publier de fixture dans les registres.
+CIVILISATION.md relie les domaines. census.mjs rejoue les événements de vie, production.mjs les stocks et livraisons, governance.mjs calcule le quorum et les recommandations, integrity.mjs vérifie les références entre registres et cartes locales. Le moteur n'authentifie pas les citoyens, consentements, scrutins ou droits GitHub ; les références historiques peuvent viser des cartes suspendues ou retirées conservées. Le tableau de bord expose seulement les compteurs de production et délibérations. `node engine/verify.mjs` lance les dix-huit suites synthétiques ; `node engine/inspect.mjs <main> <live> YYYY-MM-DD --dashboard` inspecte deux checkouts cohérents. Aucun agent, réseau, écriture ou événement automatique. Ne pas publier de fixture dans les registres.
 
 ## 11. Préouverture et transitions
 
@@ -78,3 +78,7 @@ world/INFRASTRUCTURE.json définit les sites publics et liaisons conceptuelles g
 ## 16. Guide des services publics
 
 world/SERVICES.json associe 32 activités libres aux services, bâtiments et institutions existants. services.mjs valide les correspondances, filtre les activités publiques et prévisualise des promenades choisies entre sites, sans données personnelles, agenda, réservation, paiement, mutation ou présence. services-cli.mjs est un outil local de l'opérateur. Aucun service réel ni besoin de survie.
+
+## 17. Bibliothèque, cinéma et ateliers artistiques
+
+culture.mjs prévisualise les notices culturelles et les actes volontaires des ateliers communs, recherche les notices actives et protège l'historique des références, adhésions et fragments. Les œuvres restent dans leurs canaux ; aucun contenu, consentement, droit, auteur ou événement n'est inventé. Voir institutions/CULTURE.md et institutions/CREATIONS.md.

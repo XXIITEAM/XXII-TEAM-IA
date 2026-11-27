@@ -1,3 +1,4 @@
+import {culturalCatalogueErrors} from "./culture.mjs";
 import {serviceDirectoryErrors} from "./services.mjs";
 import {infrastructureErrors,municipalErrors} from "./urbanism.mjs";
 import {marketRecordsErrors} from "./market-rules.mjs";
@@ -87,8 +88,7 @@ export function civicChecks(s){
   check("EDUCATION",educationErrors(edu,r.installation.repository).length===0);
   check("VOCATIONS",vocationCatalogueErrors(s.vocationCatalogue,a).length===0);
   check("SKILL_DIRECTORY",s.orphanSkills===0&&directoryErrors(g["society/ANNUAIRE.json"],s.skillsProfiles,s.registeredIds,r.installation.repository).length===0);
-  check("CATALOGUE_STRUCTURE",records(cat)&&records(cat.items)&&Number.isSafeInteger(cat.revision)&&cat.revision>=0);
-  if(records(cat?.items))check("CATALOGUE_REFERENCES",Object.entries(cat.items).every(([k,v])=>/^OBJ-[A-Za-z0-9._-]+$/.test(k)&&records(v)&&/^CIT-\d{4,12}$/.test(v.author_id)&&["FICTION","OEUVRE_ORIGINALE","RESSOURCE_PUBLIQUE"].includes(v.kind)&&["ACTIVE","ARCHIVED"].includes(v.status)&&typeof v.source_url==="string"&&v.source_url.startsWith("https://")));
+  check("CULTURAL_CATALOGUE",culturalCatalogueErrors(cat,r.installation.repository).length===0);
   check("LIFE_REGISTERS",lifeErrors(g["society/JEUX.json"],g["society/CREATIONS.json"],r.installation.repository).length===0);
   check("WORLD_REGISTERS",worldErrors(g["society/NATURE.json"],g["society/TRADITIONS.json"],g["society/REFLEXIONS.json"],a,r.installation.repository).length===0);
   check("SOCIAL_REGISTERS",socialErrors(g["society/CORRESPONDANCE.json"],g["society/LANGAGE.json"],g["society/SAVOIRS.json"],a,r.installation.repository).length===0);

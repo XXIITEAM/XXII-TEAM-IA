@@ -1,3 +1,4 @@
+import {catalogueTransitionErrors,creationTransitionErrors} from "./culture.mjs";
 import {municipalTransitionErrors} from "./urbanism.mjs";
 import {marketTransitionErrors} from "./market-rules.mjs";
 import {skillTransitionErrors} from "./vocations.mjs";
@@ -31,6 +32,8 @@ export function transitionErrors(before,after,options={}){
   if(p==="society/MUNICIPALITE.json")for(const code of municipalTransitionErrors(a,b,{single}))bad(code);
   if(p==="society/ANNUAIRE.json")for(const code of skillTransitionErrors(a,b,before.skillsProfiles??{},after.skillsProfiles??{},{single}))bad(code);
   if(p==="society/EDUCATION.json")for(const code of educationTransitionErrors(a,b,{single}))bad(code);
+  if(p==="society/CATALOGUE.json")for(const code of catalogueTransitionErrors(a,b,{single}))bad(code);
+  if(p==="society/CREATIONS.json")for(const code of creationTransitionErrors(a,b,{single}))bad(code);
   if(p===prod)append(a.entries,b.entries,"PRODUCTION_HISTORY_REWRITTEN");
   if(p===civil){
    append(a.events,b.events,"CIVIL_HISTORY_REWRITTEN");retained(a.households,b.households,"HOUSEHOLD_REMOVED");retained(a.children,b.children,"CHILD_REMOVED");

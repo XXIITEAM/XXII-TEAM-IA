@@ -41,7 +41,7 @@ Garder PREPARATION et admission_enabled=false jusqu'à la décision explicite de
 
 La suite scenarios.test.mjs construit en mémoire des populations synthétiques de 2, 5, 20 et 50 cartes, vérifie la cohérence déclarée et les dotations LUM sans créer de citoyen ou transaction réelle. Les reçus de fixture ne sont jamais authentifiés ni comptés en production.
 
-La suite `education.test.mjs` couvre la création et l'archivage de cours, l'inscription et les clôtures personnelles, ainsi que les refus et l'audit de l'historique sur fixtures isolées. Les dix-sept suites sont exécutables par `npm test` sans dépendances applicatives. La phase PREPARATION reste inchangée.
+La suite `education.test.mjs` couvre la création et l'archivage de cours, l'inscription et les clôtures personnelles, ainsi que les refus et l'audit de l'historique sur fixtures isolées. Les dix-huit suites sont exécutables par `npm test` sans dépendances applicatives. La phase PREPARATION reste inchangée.
 
 Les scénarios de `vocations.test.mjs` contrôlent les fiches facultatives, leur index, les références et les parcours d'apprentissage suggérés. La phase de préparation doit rester vide de toute fiche citoyenne.
 
@@ -50,3 +50,5 @@ Les scénarios de `vocations.test.mjs` contrôlent les fiches facultatives, leur
 `urbanism.test.mjs` vérifie les infrastructures et propositions sur données isolées. Les lieux et itinéraires sont publics, fictifs, gratuits, sans suivi ; les citoyens et le registre municipal réel restent absents.
 
 `services.test.mjs` vérifie le guide statique des activités publiques, les routes et refus de requêtes invalides, ainsi que l'interface de consultation locale. Les services et lieux ne constituent pas des inscriptions ou des actes de citoyens.
+
+`culture.test.mjs` vérifie les notices, leur recherche et archivage, la fondation et la vie volontaire d'ateliers communs, les retraits, réadhésions, clôtures et l'audit d'historique sur fixtures isolées. Les sources et consentements déclarés restent à vérifier indépendamment ; aucune lecture externe, écriture réelle ou attribution automatique.

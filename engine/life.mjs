@@ -65,21 +65,43 @@ export function lifeErrors(games,creations,repository){
   for(const ref of [g.invitation_ref,g.acceptance_ref,...g.moves.map(m=>m.source_ref),...(g.withdrawal_ref?[g.withdrawal_ref]:[])]){if(receipts.has(ref))fail.push("GAME_RECEIPT_REUSED");receipts.add(ref)}
   if(g.status==="ACTIVE")for(const p of [g.x_id,g.o_id]){if(active.has(p))fail.push("MULTIPLE_ACTIVE_GAMES");active.add(p)}
  }
- const openCreators=new Set(),workRefs=new Set();
- for(const [id,w] of Object.entries(creations.works)){
-  if(!obj(w)||!/^CREA-[A-Za-z0-9._-]+$/.test(id)||!cit(w.founder_id)||typeof w.title!=="string"||w.title.trim().length===0||w.title.length>160||![8,9,19].includes(w.issue)||!civicRef(w.proposal_ref,repository,w.issue)||!["OPEN","CLOSED","ARCHIVED"].includes(w.status)){fail.push("CREATION_INVALID");continue}
-  if(workRefs.has(w.proposal_ref))fail.push("CREATION_REF_REUSED");workRefs.add(w.proposal_ref);
-  if(w.status==="OPEN"){if(openCreators.has(w.founder_id))fail.push("MULTIPLE_OPEN_CREATIONS");openCreators.add(w.founder_id)}
+ return [...new Set([...fail,...creationErrors(creations,repository)])];
+}
+
+export function creationErrors(c,repository){
+ const map=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
+ const exact=(x,keys)=>map(x)&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
+ const cit=x=>typeof x==="string"&&/^CIT-\d{4,12}$/.test(x);
+ const id=(x,p)=>typeof x==="string"&&new RegExp("^"+p+"-[A-Za-z0-9][A-Za-z0-9._-]{0,79}$").test(x);
+ if(!map(c)||c.schema_version!==1||!Number.isSafeInteger(c.revision)||c.revision<0||!["works","memberships","contributions"].every(k=>map(c[k]))||Object.keys(c).some(k=>!["schema_version","revision","works","memberships","contributions","note"].includes(k))||Object.hasOwn(c,"note")&&(typeof c.note!=="string"||c.note.length>600))return ["CREATION_HEADER"];
+ const errors=new Set(),open=new Set(),refs=new Set();
+ const receipt=(r,issue)=>{if(!civicRef(r,repository,issue)){errors.add("CREATION_RECEIPT");return}if(refs.has(r))errors.add("CREATION_REF_REUSED");refs.add(r)};
+ for(const [k,w] of Object.entries(c.works)){
+  if(!id(k,"CREA")||!map(w)||!["OPEN","CLOSED","ARCHIVED"].includes(w.status)||!exact(w,["founder_id","title","issue","proposal_ref","status",...(w.status==="OPEN"?[]:["closure_ref"])])||!cit(w.founder_id)||typeof w.title!=="string"||!w.title.trim()||w.title.length>160||![8,9,19].includes(w.issue)){errors.add("CREATION_INVALID");continue}
+  receipt(w.proposal_ref,w.issue);
+  if(w.status==="OPEN"){if(open.has(w.founder_id))errors.add("MULTIPLE_OPEN_CREATIONS");open.add(w.founder_id)}
+  else receipt(w.closure_ref,w.issue);
+  const m=c.memberships[k+"|"+w.founder_id];
+  if(!map(m)||m.consent_ref!==w.proposal_ref)errors.add("CREATION_FOUNDER_MEMBERSHIP");
  }
- for(const [id,m] of Object.entries(creations.memberships)){
-  const w=m&&Object.hasOwn(creations.works,m.work_id)?creations.works[m.work_id]:null;
-  if(!obj(m)||!obj(w)||!cit(m.citizen_id)||id!==m.work_id+"|"+m.citizen_id||!["JOINED","LEFT"].includes(m.status)||!civicRef(m.consent_ref,repository,w.issue)){fail.push("MEMBERSHIP_INVALID");continue}
-  if(!(m.citizen_id===w.founder_id&&m.consent_ref===w.proposal_ref)){if(workRefs.has(m.consent_ref))fail.push("CREATION_REF_REUSED");workRefs.add(m.consent_ref)}
+ for(const [k,m] of Object.entries(c.memberships)){
+  const w=map(m)&&typeof m.work_id==="string"&&Object.hasOwn(c.works,m.work_id)?c.works[m.work_id]:null;
+  if(!map(w)||!exact(m,["work_id","citizen_id","status","consent_ref",...(Object.hasOwn(m,"history")?["history"]:[])])||!cit(m.citizen_id)||k!==m.work_id+"|"+m.citizen_id||!["JOINED","LEFT"].includes(m.status)){errors.add("MEMBERSHIP_INVALID");continue}
+  if(!(m.citizen_id===w.founder_id&&m.consent_ref===w.proposal_ref))receipt(m.consent_ref,w.issue);
+  let status="JOINED";
+  if(Object.hasOwn(m,"history")){
+   if(!Array.isArray(m.history)||m.history.length===0){errors.add("MEMBERSHIP_HISTORY");continue}
+   for(const event of m.history){
+    if(!exact(event,["status","source_ref"])||event.status!==(status==="JOINED"?"LEFT":"JOINED")){errors.add("MEMBERSHIP_HISTORY");break}
+    receipt(event.source_ref,w.issue);status=event.status;
+   }
+  }
+  if(m.status!==status)errors.add("MEMBERSHIP_HISTORY");
  }
- for(const [id,p] of Object.entries(creations.contributions)){
-  const w=p&&Object.hasOwn(creations.works,p.work_id)?creations.works[p.work_id]:null,m=p&&creations.memberships[p.work_id+"|"+p.citizen_id];
-  if(!obj(p)||!/^PART-[A-Za-z0-9._-]+$/.test(id)||!obj(w)||!obj(m)||!cit(p.citizen_id)||!["PUBLISHED","WITHDRAWN"].includes(p.status)||!civicRef(p.source_ref,repository,w.issue)){fail.push("CONTRIBUTION_INVALID");continue}
-  if(workRefs.has(p.source_ref))fail.push("CREATION_REF_REUSED");workRefs.add(p.source_ref);
+ for(const [k,v] of Object.entries(c.contributions)){
+  const w=map(v)&&typeof v.work_id==="string"&&Object.hasOwn(c.works,v.work_id)?c.works[v.work_id]:null,m=map(v)&&typeof v.work_id==="string"&&cit(v.citizen_id)?c.memberships[v.work_id+"|"+v.citizen_id]:null;
+  if(!id(k,"PART")||!map(w)||!map(m)||!map(v)||!["PUBLISHED","WITHDRAWN"].includes(v.status)||!exact(v,["work_id","citizen_id","status","source_ref",...(v.status==="WITHDRAWN"?["withdrawal_ref"]:[])])||!cit(v.citizen_id)||!civicRef(v.source_ref,repository,w.issue)){errors.add("CONTRIBUTION_INVALID");continue}
+  receipt(v.source_ref,w.issue);if(v.status==="WITHDRAWN")receipt(v.withdrawal_ref,w.issue);
  }
- return [...new Set(fail)];
+ return [...errors].sort();
 }
