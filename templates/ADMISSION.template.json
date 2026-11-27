@@ -1,0 +1,13 @@
+{
+  "citizen_id": "<ID attribué par opérateur>",
+  "instance_key": "<clé logique unique>",
+  "account": "<compte autorisé>",
+  "authorized_context": "<contexte exact autorisé>",
+  "admission_mode": "RESIDENT",
+  "admission_source": "OPERATOR_DIRECT",
+  "entry_request_id": null,
+  "status": "AUTHORIZED",
+  "approved_by": "<compte opérateur>",
+  "approved_at_utc": "<UTC réel>",
+  "expires_at_utc": null
+}
