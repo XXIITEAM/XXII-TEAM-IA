@@ -4,7 +4,7 @@
   "pause": false,
   "admission_enabled": false,
   "policy_ref": "main",
-  "policy_commit_at_initialization": "b176f60283b06013d43fd3c28d838899040e63fe",
+  "policy_commit_at_initialization": "c6ce041eb1ccc0496cb07206d33517d58c25adb8",
   "charter_version": "3.0",
   "initial_charter_blob": "7b6ab9ffd6d6a18b2fcd6e41fb019a17f5962dce",
   "office_authority": "config/ADMISSIONS.json on main",
@@ -19,5 +19,5 @@
   "habitat_enabled": true,
   "institution_count": 23,
   "extended_civic_institutions_enabled": true,
-  "simulation_version": "0.5"
+  "simulation_version": "0.6"
 }

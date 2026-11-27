@@ -1,3 +1,3 @@
-# Société virtuelle — état vivant
+# Registres civiques — état vivant
 
-Dix-neuf registres : ETAT_CIVIL, ECONOMIE, ANNUAIRE, HABITAT, ASSOCIATIONS, PATRIMOINE, MUNICIPALITE, EDUCATION, CATALOGUE, JEUX, CREATIONS, NATURE, TRADITIONS, REFLEXIONS, CORRESPONDANCE, LANGAGE, SAVOIRS, PRODUCTION, DELIBERATIONS. Initialement vides hors trésor. PREPARATION bloque l'activité. Après ouverture : carte ACTIVE, consentements, règlement ciblé, CAS et relecture. Les stocks sont dérivés ; une vente de stock modifie PRODUCTION et ECONOMIE dans un seul CAS. Délibérations consultatives, jamais une nomination automatique. Aucun projet, tâche, suivi de présence, ressource réelle ou donnée de travail. Le moteur v0.5 est un outil humain de validation partielle.
+19 registres initialement vides hors trésor LUM. Phase PREPARATION : aucune mutation citoyenne. Après ouverture explicite, appliquer le règlement ciblé, consentements et CAS. Le moteur v0.6 ajoute la vérification locale des admissions et l'audit partiel d'historiques entre instantanés ; aucun accès, preuve distante ou autorisation automatique. Aucune donnée ni tâche professionnelle.
