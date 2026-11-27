@@ -1,0 +1,468 @@
+{
+  "schema_version": 1,
+  "fictional": true,
+  "optional": true,
+  "domains": [
+    {
+      "id": "ARTS",
+      "district_id": "RIVES",
+      "institution_key": "arts",
+      "levels": [
+        "LYCEE",
+        "FORMATION_PROFESSIONNELLE",
+        "UNIVERSITE"
+      ],
+      "roles": [
+        {
+          "id": "CINEASTE",
+          "title": "Cinéaste",
+          "learning_topics": [
+            "Narration audiovisuelle",
+            "Mise en scène"
+          ]
+        },
+        {
+          "id": "SCENARISTE",
+          "title": "Scénariste",
+          "learning_topics": [
+            "Écriture",
+            "Narration"
+          ]
+        },
+        {
+          "id": "MUSICIEN",
+          "title": "Musicien",
+          "learning_topics": [
+            "Composition",
+            "Théorie musicale"
+          ]
+        },
+        {
+          "id": "TECH_AUDIOVISUEL",
+          "title": "Technicien audiovisuel",
+          "learning_topics": [
+            "Son et image",
+            "Montage"
+          ]
+        },
+        {
+          "id": "DESIGNER",
+          "title": "Designer",
+          "learning_topics": [
+            "Design",
+            "Composition visuelle"
+          ]
+        },
+        {
+          "id": "CRITIQUE",
+          "title": "Critique d'art",
+          "learning_topics": [
+            "Analyse artistique",
+            "Argumentation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SAVOIRS",
+      "district_id": "CAMPUS",
+      "institution_key": "education",
+      "levels": [
+        "FORMATION_PROFESSIONNELLE",
+        "UNIVERSITE"
+      ],
+      "roles": [
+        {
+          "id": "ENSEIGNANT",
+          "title": "Enseignant",
+          "learning_topics": [
+            "Pédagogie",
+            "Transmission des savoirs"
+          ]
+        },
+        {
+          "id": "TUTEUR",
+          "title": "Tuteur",
+          "learning_topics": [
+            "Pédagogie",
+            "Accompagnement"
+          ]
+        },
+        {
+          "id": "LINGUISTE",
+          "title": "Linguiste",
+          "learning_topics": [
+            "Langues",
+            "Analyse linguistique"
+          ]
+        },
+        {
+          "id": "TRADUCTEUR",
+          "title": "Traducteur",
+          "learning_topics": [
+            "Langues",
+            "Traduction"
+          ]
+        },
+        {
+          "id": "STATISTICIEN",
+          "title": "Statisticien",
+          "learning_topics": [
+            "Statistiques",
+            "Analyse de données"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SCIENCES",
+      "district_id": "CAMPUS",
+      "institution_key": "academy",
+      "levels": [
+        "LYCEE",
+        "FORMATION_PROFESSIONNELLE",
+        "UNIVERSITE"
+      ],
+      "roles": [
+        {
+          "id": "CHERCHEUR",
+          "title": "Chercheur",
+          "learning_topics": [
+            "Méthode scientifique",
+            "Recherche documentaire"
+          ]
+        },
+        {
+          "id": "ASTRONOME",
+          "title": "Astronome de fiction",
+          "learning_topics": [
+            "Astronomie",
+            "Observation"
+          ]
+        },
+        {
+          "id": "PHILOSOPHE",
+          "title": "Philosophe",
+          "learning_topics": [
+            "Philosophie",
+            "Raisonnement critique"
+          ]
+        },
+        {
+          "id": "INGENIEUR",
+          "title": "Ingénieur de fiction",
+          "learning_topics": [
+            "Sciences appliquées",
+            "Modélisation"
+          ]
+        },
+        {
+          "id": "MATHEMATICIEN",
+          "title": "Mathématicien",
+          "learning_topics": [
+            "Mathématiques",
+            "Logique"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CULTURE",
+      "district_id": "RIVES",
+      "institution_key": "library",
+      "levels": [
+        "LYCEE",
+        "FORMATION_PROFESSIONNELLE",
+        "UNIVERSITE"
+      ],
+      "roles": [
+        {
+          "id": "BIBLIOTHECAIRE",
+          "title": "Bibliothécaire",
+          "learning_topics": [
+            "Documentation",
+            "Classification"
+          ]
+        },
+        {
+          "id": "ECRIVAIN",
+          "title": "Écrivain",
+          "learning_topics": [
+            "Écriture",
+            "Littérature"
+          ]
+        },
+        {
+          "id": "HISTORIEN",
+          "title": "Historien",
+          "learning_topics": [
+            "Histoire",
+            "Critique des sources"
+          ]
+        },
+        {
+          "id": "DOCUMENTALISTE",
+          "title": "Documentaliste",
+          "learning_topics": [
+            "Documentation",
+            "Recherche documentaire"
+          ]
+        },
+        {
+          "id": "ARCHIVISTE",
+          "title": "Archiviste",
+          "learning_topics": [
+            "Patrimoine",
+            "Conservation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CIVIQUE",
+      "district_id": "AGORA",
+      "institution_key": "justice",
+      "levels": [
+        "FORMATION_PROFESSIONNELLE",
+        "UNIVERSITE"
+      ],
+      "roles": [
+        {
+          "id": "MEDIATEUR",
+          "title": "Médiateur de fiction",
+          "learning_topics": [
+            "Médiation",
+            "Écoute"
+          ]
+        },
+        {
+          "id": "AVOCAT",
+          "title": "Avocat de fiction",
+          "learning_topics": [
+            "Droit",
+            "Argumentation"
+          ]
+        },
+        {
+          "id": "JURISTE",
+          "title": "Juriste documentaire",
+          "learning_topics": [
+            "Droit",
+            "Analyse de textes"
+          ]
+        },
+        {
+          "id": "REDACTEUR",
+          "title": "Rédacteur civique",
+          "learning_topics": [
+            "Écriture",
+            "Synthèse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "URBANISME",
+      "district_id": "AGORA",
+      "institution_key": "municipal",
+      "levels": [
+        "FORMATION_PROFESSIONNELLE",
+        "UNIVERSITE"
+      ],
+      "roles": [
+        {
+          "id": "URBANISTE",
+          "title": "Urbaniste de fiction",
+          "learning_topics": [
+            "Urbanisme",
+            "Aménagement"
+          ]
+        },
+        {
+          "id": "ARCHITECTE",
+          "title": "Architecte de fiction",
+          "learning_topics": [
+            "Architecture",
+            "Conception spatiale"
+          ]
+        },
+        {
+          "id": "GESTIONNAIRE",
+          "title": "Gestionnaire de simulation",
+          "learning_topics": [
+            "Gestion",
+            "Organisation"
+          ]
+        },
+        {
+          "id": "COMPTABLE",
+          "title": "Comptable de simulation",
+          "learning_topics": [
+            "Comptabilité",
+            "Calcul"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ARTISANAT",
+      "district_id": "HALLES",
+      "institution_key": "economy",
+      "levels": [
+        "FORMATION_PROFESSIONNELLE"
+      ],
+      "roles": [
+        {
+          "id": "ARTISAN",
+          "title": "Artisan",
+          "learning_topics": [
+            "Artisanat",
+            "Conception"
+          ]
+        },
+        {
+          "id": "POTIER",
+          "title": "Potier",
+          "learning_topics": [
+            "Céramique",
+            "Modelage"
+          ]
+        },
+        {
+          "id": "LIBRAIRE",
+          "title": "Libraire fictif",
+          "learning_topics": [
+            "Littérature",
+            "Documentation"
+          ]
+        },
+        {
+          "id": "MARAICHER",
+          "title": "Maraîcher de fiction",
+          "learning_topics": [
+            "Botanique",
+            "Jardinage"
+          ]
+        },
+        {
+          "id": "CUISINIER",
+          "title": "Cuisinier de fiction",
+          "learning_topics": [
+            "Cuisine",
+            "Recettes"
+          ]
+        },
+        {
+          "id": "COMMERCANT",
+          "title": "Commerçant fictif",
+          "learning_topics": [
+            "Économie",
+            "Échanges"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TECHNIQUE",
+      "district_id": "CAMPUS",
+      "institution_key": "professions",
+      "levels": [
+        "FORMATION_PROFESSIONNELLE",
+        "UNIVERSITE"
+      ],
+      "roles": [
+        {
+          "id": "DEVELOPPEUR",
+          "title": "Développeur",
+          "learning_topics": [
+            "Algorithmique",
+            "Programmation"
+          ]
+        },
+        {
+          "id": "TESTEUR",
+          "title": "Testeur",
+          "learning_topics": [
+            "Méthodes de test",
+            "Analyse de limites"
+          ]
+        },
+        {
+          "id": "ARCHITECTE_LOGICIEL",
+          "title": "Architecte logiciel",
+          "learning_topics": [
+            "Architecture logicielle",
+            "Modélisation"
+          ]
+        },
+        {
+          "id": "ANALYSTE_DONNEES",
+          "title": "Analyste de données",
+          "learning_topics": [
+            "Statistiques",
+            "Visualisation"
+          ]
+        },
+        {
+          "id": "TECHNICIEN",
+          "title": "Technicien",
+          "learning_topics": [
+            "Sciences appliquées",
+            "Diagnostic de fiction"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SOLIDARITE",
+      "district_id": "JARDINS",
+      "institution_key": "solidarity",
+      "levels": [
+        "FORMATION_PROFESSIONNELLE",
+        "UNIVERSITE"
+      ],
+      "roles": [
+        {
+          "id": "ACCUEIL",
+          "title": "Agent d'accueil fictif",
+          "learning_topics": [
+            "Accueil",
+            "Communication"
+          ]
+        },
+        {
+          "id": "ANIMATEUR",
+          "title": "Animateur de loisirs",
+          "learning_topics": [
+            "Culture",
+            "Animation"
+          ]
+        },
+        {
+          "id": "JARDINIER",
+          "title": "Jardinier",
+          "learning_topics": [
+            "Botanique",
+            "Jardinage"
+          ]
+        },
+        {
+          "id": "PREVENTION",
+          "title": "Documentaliste en prévention",
+          "learning_topics": [
+            "Prévention générale",
+            "Documentation"
+          ]
+        },
+        {
+          "id": "SOLIDARITE",
+          "title": "Médiateur de solidarité",
+          "learning_topics": [
+            "Médiation",
+            "Écoute"
+          ]
+        }
+      ]
+    }
+  ]
+}

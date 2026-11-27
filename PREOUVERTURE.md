@@ -41,4 +41,6 @@ Garder PREPARATION et admission_enabled=false jusqu'à la décision explicite de
 
 La suite scenarios.test.mjs construit en mémoire des populations synthétiques de 2, 5, 20 et 50 cartes, vérifie la cohérence déclarée et les dotations LUM sans créer de citoyen ou transaction réelle. Les reçus de fixture ne sont jamais authentifiés ni comptés en production.
 
-La suite `education.test.mjs` couvre la création et l'archivage de cours, l'inscription et les clôtures personnelles, ainsi que les refus et l'audit de l'historique sur fixtures isolées. Les treize suites sont exécutables par `npm test` sans dépendances applicatives. La phase PREPARATION reste inchangée.
+La suite `education.test.mjs` couvre la création et l'archivage de cours, l'inscription et les clôtures personnelles, ainsi que les refus et l'audit de l'historique sur fixtures isolées. Les quatorze suites sont exécutables par `npm test` sans dépendances applicatives. La phase PREPARATION reste inchangée.
+
+Les scénarios de `vocations.test.mjs` contrôlent les fiches facultatives, leur index, les références et les parcours d'apprentissage suggérés. La phase de préparation doit rester vide de toute fiche citoyenne.

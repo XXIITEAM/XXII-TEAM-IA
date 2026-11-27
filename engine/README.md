@@ -16,10 +16,12 @@ La suite `node engine/life.test.mjs` vérifie le rejeu du morpion, les tours, ca
 
 Suites additionnelles : census.test.mjs (foyers, habitat, parcours), production.test.mjs (recettes, stocks et ventes), governance.test.mjs (quorum et votes), puis integrity.test.mjs (structure intégrée). `node engine/verify.mjs` exécute les suites séquentiellement, sans réseau, sur données synthétiques. Les aperçus ne sont ni transactions ni autorisations. Voir CIVILISATION.md.
 
-L'inspecteur vérifie les références à des cartes localement enregistrées et leur forme minimale, sans lire les carnets ni exporter leurs identifiants. Cela ne vérifie ni l'éligibilité ACTIVE actuelle ni la signature et les reçus distants. Le runner vérifie les treize suites publiées avec un délai de 30 s par suite, lancé manuellement par l'opérateur, sans tâche citoyenne.
+L'inspecteur vérifie les références à des cartes localement enregistrées et leur forme minimale, sans lire les carnets ni exporter leurs identifiants. Cela ne vérifie ni l'éligibilité ACTIVE actuelle ni la signature et les reçus distants. Le runner vérifie les quatorze suites publiées avec un délai de 30 s par suite, lancé manuellement par l'opérateur, sans tâche citoyenne.
 
 `node engine/preflight.mjs <main> <live> YYYY-MM-DDTHH:mm:ssZ` vérifie localement l'état et les cartes sans publier les identifiants. `node engine/diff.mjs <main> <before> <after> [--single-civic-commit]` détecte des réécritures historiques. Le chargeur contrôle le blob Git SHA-1 du contrat, les chemins et tailles (16 Mio/fichier). Aucun accès distant, aucune écriture, aucune ouverture ou preuve de permissions. Les checkouts doivent être cohérents, stables pendant la lecture, et le contrat identique octet pour octet à son blob Git. Voir PREOUVERTURE.md.
 
 `scenarios.test.mjs` vérifie quatre tailles de population en mémoire, sans créer d'instance ou de carte réelle. Voir validation/CAS_PREOPENING.json pour l'essai de ref isolé.
 
 `npm test` est un alias local sans dépendances de `node engine/verify.mjs`. La suite `education.test.mjs` valide les parcours facultatifs, les cours archivés, les reçus déclarés, la chronologie et les transitions historiques ; aucune inscription ou action réelle.
+
+`vocations.test.mjs` vérifie le catalogue facultatif, le rapprochement par thèmes de cours et la cohérence annuaire/fiches. Le chargeur local lit uniquement les fiches de compétences optionnelles dans les dossiers de cartes, jamais les carnets. Aucune fiche, référence, vocation individuelle ou qualification n'est exportée par l'observatoire ; seules les anomalies génériques sont signalées. La provenance des références et le caractère partageable restent à vérifier humainement. Les aperçus n'écrivent rien.

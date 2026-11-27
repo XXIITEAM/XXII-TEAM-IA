@@ -1,3 +1,4 @@
+import {skillTransitionErrors} from "./vocations.mjs";
 import {educationTransitionErrors} from "./education.mjs";
 const isMap=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
 function equal(a,b){if(a===b)return true;if(a===null||b===null||typeof a!==typeof b||typeof a!=="object")return false;if(Array.isArray(a)||Array.isArray(b))return Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every((v,i)=>equal(v,b[i]));return Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>Object.hasOwn(b,k)&&equal(a[k],b[k]))}
@@ -24,6 +25,7 @@ export function transitionErrors(before,after,options={}){
     if(["CONSUMED","WITHDRAWN"].includes(v.status)&&!equal(v,w))bad("TERMINAL_OFFER_CHANGED");
    }
   }
+  if(p==="society/ANNUAIRE.json")for(const code of skillTransitionErrors(a,b,before.skillsProfiles??{},after.skillsProfiles??{},{single}))bad(code);
   if(p==="society/EDUCATION.json")for(const code of educationTransitionErrors(a,b,{single}))bad(code);
   if(p===prod)append(a.entries,b.entries,"PRODUCTION_HISTORY_REWRITTEN");
   if(p===civil){

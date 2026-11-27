@@ -32,18 +32,19 @@ export function loadSnapshot(policyPath,runtimePath){
  if(new Set(registryPaths).size!==registryPaths.length||registryPaths.some(p=>typeof p!=="string"||!/^society\/[A-Z_]+\.json$/.test(p)))throw Error("Invalid registry paths");
  const registries=Object.fromEntries(registryPaths.map(p=>[p,read(live,p)]));
  const citizenDir=safePath(live,"citizens");
- const registeredIds=[],cards={};let cardShapeErrors=0;
+ const registeredIds=[],cards={},skillsProfiles={};let cardShapeErrors=0,orphanSkills=0;
  for(const d of readdirSync(citizenDir,{withFileTypes:true})){
   if(!/^CIT-\d{4,12}$/.test(d.name))continue;
   if(!d.isDirectory()||d.isSymbolicLink())throw Error("Unsafe citizen directory");
   const dir=safePath(live,"citizens/"+d.name);
-  const entry=readdirSync(dir,{withFileTypes:true}).find(f=>f.name==="identity.json");
-  if(!entry)continue;
+  const files=readdirSync(dir,{withFileTypes:true}),entry=files.find(f=>f.name==="identity.json"),skill=files.find(f=>f.name==="skills.json");
+  if(!entry){if(skill)orphanSkills++;continue}
   if(!entry.isFile()||entry.isSymbolicLink())throw Error("Unsafe card file");
   const card=read(live,"citizens/"+d.name+"/identity.json");
   registeredIds.push(d.name);cards[d.name]=card;
+  if(skill){if(!skill.isFile()||skill.isSymbolicLink())throw Error("Unsafe skills file");skillsProfiles[d.name]=read(live,"citizens/"+d.name+"/skills.json")}
   if(cardErrors(card,d.name,routing.installation.repository).length)cardShapeErrors++;
  }
  registeredIds.sort();
- return {routing,atlas:read(main,"world/ATLAS.json"),control,admissions:read(main,"config/ADMISSIONS.json"),identityTemplate:read(main,"templates/IDENTITY.template.json"),charter:charterBytes.toString("utf8"),charterBlob,civic:read(live,"state/CIVIC.json"),registries,identityCount:registeredIds.length,registeredIds,cards,cardShapeErrors,productionCatalogue:read(main,"world/PRODUCTION.json")};
+ return {routing,atlas:read(main,"world/ATLAS.json"),control,admissions:read(main,"config/ADMISSIONS.json"),identityTemplate:read(main,"templates/IDENTITY.template.json"),charter:charterBytes.toString("utf8"),charterBlob,civic:read(live,"state/CIVIC.json"),registries,identityCount:registeredIds.length,registeredIds,cards,cardShapeErrors,skillsProfiles,orphanSkills,vocationCatalogue:read(main,"world/VOCATIONS.json"),productionCatalogue:read(main,"world/PRODUCTION.json")};
 }

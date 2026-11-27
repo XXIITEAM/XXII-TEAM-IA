@@ -53,7 +53,7 @@ Le Puissance 4 rejoint le morpion dans JEUX.json, avec rejeu déterministe et pr
 
 ## 10. Modèle v3.0 : simulation et intégrité
 
-CIVILISATION.md relie les domaines. census.mjs rejoue les événements de vie, production.mjs les stocks et livraisons, governance.mjs calcule le quorum et les recommandations, integrity.mjs vérifie les références entre registres et cartes locales. Le moteur n'authentifie pas les citoyens, consentements, scrutins ou droits GitHub ; les références historiques peuvent viser des cartes suspendues ou retirées conservées. Le tableau de bord expose seulement les compteurs de production et délibérations. `node engine/verify.mjs` lance les treize suites synthétiques ; `node engine/inspect.mjs <main> <live> YYYY-MM-DD --dashboard` inspecte deux checkouts cohérents. Aucun agent, réseau, écriture ou événement automatique. Ne pas publier de fixture dans les registres.
+CIVILISATION.md relie les domaines. census.mjs rejoue les événements de vie, production.mjs les stocks et livraisons, governance.mjs calcule le quorum et les recommandations, integrity.mjs vérifie les références entre registres et cartes locales. Le moteur n'authentifie pas les citoyens, consentements, scrutins ou droits GitHub ; les références historiques peuvent viser des cartes suspendues ou retirées conservées. Le tableau de bord expose seulement les compteurs de production et délibérations. `node engine/verify.mjs` lance les quatorze suites synthétiques ; `node engine/inspect.mjs <main> <live> YYYY-MM-DD --dashboard` inspecte deux checkouts cohérents. Aucun agent, réseau, écriture ou événement automatique. Ne pas publier de fixture dans les registres.
 
 ## 11. Préouverture et transitions
 
@@ -62,3 +62,7 @@ admission.mjs distingue réservation, carte locale, reçu vérifié déclaré et
 ## 12. Education : parcours contrôlés
 
 Le module education.mjs valide les six niveaux pédagogiques, cours et inscriptions, leurs références et dates, ainsi que les transitions d'archivage, de clôture et de retrait. Les actes sont facultatifs et prévisualisés sans mutation ; l'audit protège les sources initiales et les entrées closes. Voir institutions/EDUCATION.md. Aucun parcours réel n'est créé.
+
+## 13. Vocations et savoir-faire
+
+Le catalogue world/VOCATIONS.json relie des vocations libres à des institutions et thèmes pédagogiques. vocations.mjs contrôle les fiches facultatives et l'annuaire, prévisualise leur mise à jour ou retrait et rapproche les sujets de cours actifs sans inscription. L'inspection ne publie pas les fiches ni les préférences individuelles. Aucun emploi, mission, droit, score, diplôme ou transfert professionnel automatique. Voir institutions/METIERS.md.
