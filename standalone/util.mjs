@@ -1,0 +1,14 @@
+import {createHash} from "node:crypto";
+export const hash=x=>createHash("sha256").update(x).digest("hex"),now=()=>new Date().toISOString();
+export const map=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
+export const own=(o,k)=>map(o)&&typeof k==="string"&&Object.hasOwn(o,k)?o[k]:null;
+export const text=(x,n)=>typeof x==="string"&&x.trim().length>0&&x.length<=n;
+export const id=x=>typeof x==="string"&&/^CIT-\d{4,12}$/.test(x);
+export const key=x=>typeof x==="string"&&/^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(x);
+export const uint=x=>Number.isSafeInteger(x)&&x>=0;
+export const err=(code,details)=>{throw Object.assign(Error(code),{code,details})};
+export const need=(ok,code="INVALID_ARGUMENTS")=>{if(!ok)err(code)};
+export const keys=(o,required,optional=[])=>map(o)&&required.every(k=>Object.hasOwn(o,k))&&Object.keys(o).every(k=>required.includes(k)||optional.includes(k));
+export const canon=x=>Array.isArray(x)?x.map(canon):map(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canon(x[k])])):x;
+export const limit=x=>x===undefined?30:(Number.isSafeInteger(x)&&x>=1&&x<=50?x:err("INVALID_LIMIT"));
+export const cursor=x=>x===undefined?0:(uint(x)?x:err("INVALID_CURSOR"));
