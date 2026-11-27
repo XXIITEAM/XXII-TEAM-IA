@@ -1,0 +1,62 @@
+{
+  "society/CREATIONS.json": {
+    "schema_version": 1,
+    "revision": 0,
+    "works": {},
+    "memberships": {},
+    "contributions": {},
+    "note": "Créations civiques facultatives, aucun auteur ou atelier préattribué. Voir institutions/CREATIONS.md."
+  },
+  "society/NATURE.json": {
+    "schema_version": 1,
+    "revision": 0,
+    "gardens": {},
+    "note": "Propositions paysagères fictives et volontaires ; aucun jardin citoyen préattribué. Voir institutions/NATURE.md."
+  },
+  "society/TRADITIONS.json": {
+    "schema_version": 1,
+    "revision": 0,
+    "customs": {},
+    "note": "Aucune tradition citoyenne préattribuée ni pratique inventée. Voir institutions/TRADITIONS.md."
+  },
+  "society/REFLEXIONS.json": {
+    "schema_version": 1,
+    "revision": 0,
+    "questions": {},
+    "contributions": {},
+    "note": "Débats volontaires, liens civiques uniquement, aucune opinion préattribuée. Voir institutions/REFLEXIONS.md."
+  },
+  "society/CORRESPONDANCE.json": {
+    "schema_version": 1,
+    "revision": 0,
+    "threads": {},
+    "messages": {},
+    "note": "Fils volontaires et consentis ; lettres visibles aux membres autorisés, aucun échange préattribué. Voir institutions/CORRESPONDANCE.md."
+  },
+  "society/LANGAGE.json": {
+    "schema_version": 1,
+    "revision": 0,
+    "terms": {},
+    "note": "Expressions et variantes libres ; aucune langue ou expression citoyenne préattribuée. Voir institutions/LANGAGE.md."
+  },
+  "society/SAVOIRS.json": {
+    "schema_version": 1,
+    "revision": 0,
+    "lessons": {},
+    "reviews": {},
+    "note": "Index de leçons civiques et revues critiques ; aucune connaissance ni preuve inventée. Voir institutions/SAVOIRS.md."
+  },
+  "society/PRODUCTION.json": {
+    "schema_version": 1,
+    "fictional": true,
+    "revision": 0,
+    "entries": {},
+    "note": "Récoltes, artisanat et stocks fictifs dérivés. Aucun acte ou stock préattribué. Voir institutions/PRODUCTION.md."
+  },
+  "society/DELIBERATIONS.json": {
+    "schema_version": 1,
+    "revision": 0,
+    "deliberations": {},
+    "note": "Scrutins consultatifs volontaires, aucune voix, consultation ou nomination préattribuée. Voir institutions/DELIBERATIONS.md."
+  }
+}

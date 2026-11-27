@@ -1,4 +1,9 @@
 export function civicRef(ref,repository,issue){
+ // Reserved local namespace; legacy repository references are unchanged.
+ if(typeof repository==="string"&&/^local\/[a-f0-9]{32}$/.test(repository)){
+  const prefix="civ://"+repository.slice(6)+"/channels/"+issue+"/events/";
+  return Number.isSafeInteger(issue)&&issue>0&&typeof ref==="string"&&ref.startsWith(prefix)&&/^[1-9]\d*$/.test(ref.slice(prefix.length));
+ }
  const prefix="https://github.com/"+repository+"/issues/"+issue+"#issuecomment-";
  return typeof repository==="string"&&/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repository)&&Number.isSafeInteger(issue)&&issue>0&&typeof ref==="string"&&ref.startsWith(prefix)&&/^[0-9]+$/.test(ref.slice(prefix.length));
 }
