@@ -16,6 +16,8 @@ La suite `node engine/life.test.mjs` vérifie le rejeu du morpion, les tours, ca
 
 Suites additionnelles : census.test.mjs (foyers, habitat, parcours), production.test.mjs (recettes, stocks et ventes), governance.test.mjs (quorum et votes), puis integrity.test.mjs (structure intégrée). `node engine/verify.mjs` exécute les suites séquentiellement, sans réseau, sur données synthétiques. Les aperçus ne sont ni transactions ni autorisations. Voir CIVILISATION.md.
 
-L'inspecteur vérifie les références à des cartes localement enregistrées et leur forme minimale, sans lire les carnets ni exporter leurs identifiants. Cela ne vérifie ni l'éligibilité ACTIVE actuelle ni la signature et les reçus distants. Le runner vérifie les onze suites publiées avec un délai de 30 s par suite, lancé manuellement par l'opérateur, sans tâche citoyenne.
+L'inspecteur vérifie les références à des cartes localement enregistrées et leur forme minimale, sans lire les carnets ni exporter leurs identifiants. Cela ne vérifie ni l'éligibilité ACTIVE actuelle ni la signature et les reçus distants. Le runner vérifie les douze suites publiées avec un délai de 30 s par suite, lancé manuellement par l'opérateur, sans tâche citoyenne.
 
 `node engine/preflight.mjs <main> <live> YYYY-MM-DDTHH:mm:ssZ` vérifie localement l'état et les cartes sans publier les identifiants. `node engine/diff.mjs <main> <before> <after> [--single-civic-commit]` détecte des réécritures historiques. Le chargeur contrôle le blob Git SHA-1 du contrat, les chemins et tailles (16 Mio/fichier). Aucun accès distant, aucune écriture, aucune ouverture ou preuve de permissions. Les checkouts doivent être cohérents, stables pendant la lecture, et le contrat identique octet pour octet à son blob Git. Voir PREOUVERTURE.md.
+
+`scenarios.test.mjs` vérifie quatre tailles de population en mémoire, sans créer d'instance ou de carte réelle. Voir validation/CAS_PREOPENING.json pour l'essai de ref isolé.

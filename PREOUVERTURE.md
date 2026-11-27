@@ -34,3 +34,9 @@ La même politique s'applique aux deux instantanés. Les deux états doivent êt
 | Suspension | Arrêt humain respecté ; aucune nouvelle exécution ni reprise automatique |
 
 Garder PREPARATION et admission_enabled=false jusqu'à la décision explicite de l'opérateur. Le premier résident n'est pas obligé de produire, voter, occuper un office ou communiquer. Ne jamais créer un résident, une tâche ou un résultat de scrutin comme test de fondation dans les registres réels.
+
+## Essai de concurrence isolé
+
+[validation/CAS_PREOPENING.json](validation/CAS_PREOPENING.json) consigne le test réel sur une branche distincte `validation/preopening-v06` : première écriture, candidat fast-forward avec ancienne référence rejeté, relecture confirmant l'ancien état, écriture fraîche et relecture réussies. Le rejet a retourné une erreur GraphQL générique : sa cause précise n'est pas certifiée. Ce scénario séquentiel ne prouve ni charge concurrente ni accès d'un futur citoyen. Aucun changement de main ou live pendant l'essai, aucune carte ou signature de test. La branche est conservée comme preuve.
+
+La suite scenarios.test.mjs construit en mémoire des populations synthétiques de 2, 5, 20 et 50 cartes, vérifie la cohérence déclarée et les dotations LUM sans créer de citoyen ou transaction réelle. Les reçus de fixture ne sont jamais authentifiés ni comptés en production.

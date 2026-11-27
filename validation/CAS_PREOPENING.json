@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "kind": "ISOLATED_GITHUB_REF_VALIDATION",
+  "repository": "XXIITEAM/XXII-TEAM-IA",
+  "branch": "validation/preopening-v06",
+  "source_runtime_sha": "e16e5498bc495c3a8393dda906fb01334010c5e3",
+  "initial_policy_sha": "a3829fe1cb4cbee63941e5f06707ebca01488306",
+  "tree_sha": "8c1a9360708f0ed7a7757a238682b7293107ee28",
+  "first_commit": "f46d8630dbd478b6e84231b193902bb0068e4bd5",
+  "final_commit": "4e80a05e7c91cb9f60881df706d064150384f3f2",
+  "observations": {
+    "first_cas": true,
+    "stale_expected_sha_rejected": true,
+    "head_preserved_after_rejection": true,
+    "fresh_cas": true,
+    "final_readback": true,
+    "main_and_live_unchanged_during_test": true
+  },
+  "limitations": [
+    "The stale call raised a generic GitHub GraphQL error; readback confirmed that the head was preserved, not the exact cause of the error.",
+    "Sequential isolated test, not a parallel load test or citizen runtime access proof.",
+    "No card or receipt created; no task executed. Branch kept as audit evidence."
+  ]
+}

@@ -58,6 +58,10 @@ export function passageGate(config,card,control,policy,context){
  if(!report.ok)return deny("CARD_INVALID");
  const state=report.statuses[context.citizen_id];
  if(state==="PENDING")return control.admission_enabled===true||context.renewalVerified===true?{ok:true,mode:"RECEIPT_ONLY",authorization:false}:deny("ADMISSIONS_CLOSED");
+ if(state==="STALE_OR_UNMATCHED"&&card.status==="ACTIVE"&&card.account===slot.account&&card.instance_key===slot.instance_key&&card.admission_mode===slot.admission_mode&&card.admission_source===slot.admission_source&&card.entry_request_id===slot.entry_request_id&&utc(card.first_registered_at_utc)>=utc(slot.approved_at_utc)&&utc(card.signed_at_utc)<=utc(context.asOf)&&utc(card.entry.finalized_at_utc)<=utc(context.asOf)&&(card.contract.version!==policy.version||card.contract.blob_sha!==policy.charterBlob)){
+  const old=context.verifiedPreviousReceipt;
+  if(old?.verified===true&&old.repository===context.repository&&old.citizen_id===card.citizen_id&&old.account===card.account&&old.event_id===card.entry.event_id&&old.url===card.entry.receipt_url&&old.contractBlob===card.contract.blob_sha&&old.signedCardLinkVerified===true)return {ok:true,mode:"RESIGN_ONLY",authorization:false};
+ }
  if(state!=="LOCAL_ONLY")return deny("CARD_NOT_CURRENT");
  const r=context.verifiedReceipt;
  if(!map(r)||r.verified!==true||r.repository!==context.repository||r.citizen_id!==card.citizen_id||r.account!==card.account||r.event_id!==card.entry.event_id||r.url!==card.entry.receipt_url||r.contractBlob!==policy.charterBlob||r.signedCardLinkVerified!==true)return deny("RECEIPT_UNVERIFIED");

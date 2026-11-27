@@ -591,7 +591,8 @@
         "engine/governance.test.mjs",
         "engine/integrity.test.mjs",
         "engine/admission.test.mjs",
-        "engine/transitions.test.mjs"
+        "engine/transitions.test.mjs",
+        "engine/scenarios.test.mjs"
       ],
       "admission_kernel": "engine/admission.mjs",
       "transition_kernel": "engine/transitions.mjs",

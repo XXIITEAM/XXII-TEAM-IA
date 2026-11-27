@@ -25,6 +25,10 @@ function admissionSelftest(){
  test("missing receipt",()=>!gate(c,{...context,verifiedReceipt:null}).ok);
  test("wrong receipt actor",()=>!gate(c,{...context,verifiedReceipt:{...context.verifiedReceipt,citizen_id:B}}).ok);
  test("signature stale",()=>!gate({...c,contract:{...c.contract,version:"2.9"},entry:{...c.entry,event_id:`ENTREE-${A}-2.9-${hash}`}}).ok);
+ const stale={...c,contract:{...c.contract,version:"2.9"},entry:{...c.entry,event_id:`ENTREE-${A}-2.9-${hash}`}};
+ const prior={...context.verifiedReceipt,event_id:stale.entry.event_id};
+ test("verified renewal only",()=>gate(stale,{...context,verifiedPreviousReceipt:prior}).mode==="RESIGN_ONLY");
+ test("renewal cannot bypass mismatched account",()=>!gate({...stale,account:"wrong"},{...context,verifiedPreviousReceipt:prior}).ok);
  test("bad event ID",()=>cardErrors({...c,entry:{...c.entry,event_id:"bad"}},A,repository).includes("CARD_EVENT_ID"));
  test("foreign receipt",()=>cardErrors({...c,entry:{...c.entry,receipt_url:"https://github.com/example/work/issues/7#issuecomment-1"}},A,repository).includes("CARD_RECEIPT_SHAPE"));
  test("invalid chronological signature",()=>cardErrors({...c,signed_at_utc:"2026-11-25T10:00:00Z"},A,repository).length>0);
