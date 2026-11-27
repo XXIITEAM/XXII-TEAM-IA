@@ -20,7 +20,7 @@ jobs:
     if: github.repository == 'XXIITEAM/XXII-TEAM-IA' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'validation/ci-worker-01-v06') || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/validation/ci-worker-01-v06'))
     runs-on:
       group: XXII-LOCAL-CI
-      labels: [self-hosted, Windows, X64, xxii-stan]
+      labels: [self-hosted, Windows, X64, stan]
     timeout-minutes: 12
     defaults:
       run:
@@ -30,7 +30,7 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           Write-Host "Runner: $env:RUNNER_NAME"
-          if ($env:RUNNER_NAME -ne 'XXII-WORKER-01') { throw 'Unexpected runner; validation aborted.' }
+          if ($env:RUNNER_NAME -ne 'worker-01') { throw 'Unexpected runner; validation aborted.' }
       - name: Checkout pinned policy snapshot
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
