@@ -20,7 +20,7 @@ jobs:
     if: github.repository == 'XXIITEAM/XXII-TEAM-IA' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'validation/ci-worker-01-v06') || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/validation/ci-worker-01-v06'))
     runs-on:
       group: XXII-LOCAL-CI
-      labels: [self-hosted, Windows, X64, xxii-build, stan]
+      labels: [self-hosted, Windows, X64, xxii-stan]
     timeout-minutes: 12
     defaults:
       run:
