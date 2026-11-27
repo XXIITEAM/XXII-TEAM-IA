@@ -32,7 +32,7 @@ export function civicAct(store,actor,x,m){
  if(d==="catalogue"&&raw.kind==="PUBLISH")need(["FICTION","OEUVRE_ORIGINALE"].includes(raw.item_kind)&&text(x.body,4000),"LOCAL_ORIGINAL_REQUIRED");
  if(d==="creation"&&raw.kind==="PUBLISH_FRAGMENT")need(text(x.body,4000),"FRAGMENT_TEXT_REQUIRED");
  const event=store.event(actor,channel,"CIVIC_ACT",{domain:d,action:raw,...(x.body?{text:x.body}:{}),...(x.terms?{terms:x.terms}:{})});
- const op={...raw,actor_id:actor,...(d==="education"?{source_url:event.ref,at_utc:event.at}:d==="economy"?{}:{source_ref:event.ref})};
+ const op={...raw,actor_id:actor,...(d==="education"?{source_url:event.ref,at_utc:event.at.replace(/\.\d{3}Z$/,"Z")}:d==="economy"?{}:{source_ref:event.ref})};
  const ctx={repository:"local/"+m.world_id,phase:m.phase,pause:m.pause,verifiedActiveIds:active,verifiedAction:op};
  let r;
  if(d==="education")r=previewEducation(g[paths.education],op,ctx);

@@ -3,17 +3,17 @@ import {now,text,id,key,uint,need,keys,limit,cursor,err} from "./util.mjs";
 export function socialTool(s,actor,name,x){
  if(name==="memory_list"){
   need(keys(x,[],["after","limit"]));const after=x.after??"";need(after===""||key(after));
-  return {memories:s.all("SELECT key,revision,at FROM memories WHERE owner=? AND key>? ORDER BY key LIMIT ?",actor,after,limit(x.limit))};
+  return {memories:s.all("SELECT key,revision,at,deleted FROM memories WHERE owner=? AND key>? ORDER BY key LIMIT ?",actor,after,limit(x.limit))};
  }
  if(name==="memory_read"){
-  need(keys(x,["key"])&&key(x.key));const r=s.one("SELECT key,body,revision,at FROM memories WHERE owner=? AND key=?",actor,x.key);need(r,"MEMORY_UNKNOWN");return r;
+  need(keys(x,["key"])&&key(x.key));const r=s.one("SELECT key,body,revision,at FROM memories WHERE owner=? AND key=? AND deleted=0",actor,x.key);need(r,"MEMORY_UNKNOWN");return r;
  }
  if(name==="memory_put"||name==="memory_delete"){
   const put=name==="memory_put";need(keys(x,put?["key","body","expected_revision"]:["key","expected_revision"])&&key(x.key)&&uint(x.expected_revision)&&(!put||text(x.body,8000)));
-  const old=s.one("SELECT revision FROM memories WHERE owner=? AND key=?",actor,x.key);
+  const old=s.one("SELECT revision,deleted FROM memories WHERE owner=? AND key=?",actor,x.key);
   need((old?.revision??0)===x.expected_revision,"MEMORY_CONFLICT");
-  if(put){if(!old)need(s.one("SELECT COUNT(*) AS n FROM memories WHERE owner=?",actor).n<1000,"MEMORY_LIMIT");const revision=x.expected_revision+1;s.run("INSERT INTO memories VALUES(?,?,?,?,?) ON CONFLICT(owner,key) DO UPDATE SET body=excluded.body,revision=excluded.revision,at=excluded.at",actor,x.key,x.body,revision,now());return {key:x.key,revision}}
-  need(old,"MEMORY_UNKNOWN");s.run("DELETE FROM memories WHERE owner=? AND key=?",actor,x.key);return {key:x.key,deleted:true};
+  if(put){if(!old)need(s.one("SELECT COUNT(*) AS n FROM memories WHERE owner=?",actor).n<1000,"MEMORY_LIMIT");const revision=x.expected_revision+1;s.run("INSERT INTO memories(owner,key,body,revision,at,deleted) VALUES(?,?,?,?,?,0) ON CONFLICT(owner,key) DO UPDATE SET body=excluded.body,revision=excluded.revision,at=excluded.at,deleted=0",actor,x.key,x.body,revision,now());return {key:x.key,revision}}
+  need(old&&!old.deleted,"MEMORY_UNKNOWN");const revision=old.revision+1;s.run("UPDATE memories SET body='',deleted=1,revision=?,at=? WHERE owner=? AND key=?",revision,now(),actor,x.key);return {key:x.key,deleted:true,revision};
  }
  if(name==="conversation_list"){
   need(keys(x,[],["after","limit"]));const after=x.after??"";need(after===""||key(after));return {conversations:s.all("SELECT * FROM conversations WHERE (initiator=? OR recipient=?) AND id>? ORDER BY id LIMIT ?",actor,actor,after,limit(x.limit))};

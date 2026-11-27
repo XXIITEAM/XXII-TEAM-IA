@@ -17,7 +17,7 @@ const schema=[
 "CREATE TABLE IF NOT EXISTS registers(path TEXT PRIMARY KEY,body TEXT NOT NULL)",
 "CREATE TABLE IF NOT EXISTS events(seq INTEGER PRIMARY KEY AUTOINCREMENT,channel INTEGER NOT NULL,actor TEXT NOT NULL REFERENCES citizens(id),kind TEXT NOT NULL,body TEXT NOT NULL,at TEXT NOT NULL,reply_to INTEGER REFERENCES events(seq))",
 "CREATE INDEX IF NOT EXISTS events_channel ON events(channel,seq)",
-"CREATE TABLE IF NOT EXISTS memories(owner TEXT NOT NULL REFERENCES citizens(id),key TEXT NOT NULL,body TEXT NOT NULL,revision INTEGER NOT NULL,at TEXT NOT NULL,PRIMARY KEY(owner,key))",
+"CREATE TABLE IF NOT EXISTS memories(owner TEXT NOT NULL REFERENCES citizens(id),key TEXT NOT NULL,body TEXT NOT NULL,revision INTEGER NOT NULL,at TEXT NOT NULL,deleted INTEGER NOT NULL DEFAULT 0 CHECK(deleted IN (0,1)),PRIMARY KEY(owner,key))",
 "CREATE TABLE IF NOT EXISTS conversations(id TEXT PRIMARY KEY,initiator TEXT NOT NULL REFERENCES citizens(id),recipient TEXT NOT NULL REFERENCES citizens(id),status TEXT NOT NULL CHECK(status IN ('PENDING','OPEN','CLOSED','DECLINED')),at TEXT NOT NULL, CHECK(initiator<>recipient))",
 "CREATE TABLE IF NOT EXISTS letters(seq INTEGER PRIMARY KEY AUTOINCREMENT,conversation TEXT NOT NULL REFERENCES conversations(id),actor TEXT NOT NULL REFERENCES citizens(id),body TEXT NOT NULL,at TEXT NOT NULL)",
 "CREATE INDEX IF NOT EXISTS letters_conversation ON letters(conversation,seq)",
@@ -71,7 +71,7 @@ export class WorldStore{
     this.set("next_id",m.next_id+1);validateSnapshot(this.snapshot());return {citizen_id:citizen,token};
    }else if(action==="revoke"||action==="rotate"){
     need(id(args.citizen_id));const r=this.one("SELECT status FROM citizens WHERE id=?",args.citizen_id);need(r&&r.status!=="REVOKED","CITIZEN_UNKNOWN");
-    if(action==="revoke")this.run("UPDATE citizens SET status='REVOKED',token_hash=NULL WHERE id=?",args.citizen_id);
+    if(action==="revoke"){this.run("UPDATE citizens SET status='REVOKED',token_hash=NULL WHERE id=?",args.citizen_id);this.run("UPDATE conversations SET status='CLOSED' WHERE status IN ('PENDING','OPEN') AND (initiator=? OR recipient=?)",args.citizen_id,args.citizen_id)}
     else{const token=randomBytes(32).toString("hex");this.run("UPDATE citizens SET token_hash=? WHERE id=?",hash(token),args.citizen_id);return {citizen_id:args.citizen_id,token}}
    }else if(action!=="status")err("UNKNOWN_ADMIN_ACTION");
    validateSnapshot(this.snapshot());return this.status();
