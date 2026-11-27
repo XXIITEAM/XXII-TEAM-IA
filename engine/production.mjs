@@ -63,6 +63,11 @@ export function previewProduction(p,e,c,op,ctx){
   if(!ctx.verifiedActiveIds.includes(op.recipient_id)||!g||g.id!==op.id||g.from_id!==op.actor_id||g.recipient_id!==op.recipient_id||g.sku!==op.sku||g.ref!==op.acceptance_ref)return reject("GIFT_CONSENT");
   ev.recipient_id=op.recipient_id;ev.acceptance_ref=op.acceptance_ref;
  }
+ // Receipts already attached to a shop, offer or monetary sale cannot authorize
+ // another act of production. The sale/delivery pairing is handled by market.mjs.
+ const marketRefs=new Set([...Object.values(e.shops??{}),...Object.values(e.offers??{})].flatMap(v=>[v?.source_ref,v?.closure_ref]).filter(v=>typeof v==="string"));
+ for(const tx of Object.values(e.transactions))if(tx?.kind==="SALE")marketRefs.add(tx.acceptance_ref);
+ if(marketRefs.has(ev.source_ref)||ev.kind==="GIFT"&&marketRefs.has(ev.acceptance_ref))return reject("RECEIPT_REUSED");
  const n=clone(p);n.entries[op.id]=ev;n.revision++;const after=replayProduction(n,e,c,ctx.repository);
  return after.ok?{ok:true,previewOnly:true,state:n,stocks:after.stocks}:{ok:false,error:"INVALID_RESULT",errors:after.errors};
 }

@@ -1,3 +1,4 @@
+import {marketRecordsErrors} from "./market-rules.mjs";
 import {directoryErrors,vocationCatalogueErrors} from "./vocations.mjs";
 import {educationErrors} from "./education.mjs";
 import {admissionErrors} from "./admission.mjs";
@@ -91,6 +92,7 @@ export function civicChecks(s){
   check("SOCIAL_REGISTERS",socialErrors(g["society/CORRESPONDANCE.json"],g["society/LANGAGE.json"],g["society/SAVOIRS.json"],a,r.installation.repository).length===0);
   check("CIVIL_STATE",familyErrors(g["society/ETAT_CIVIL.json"],g["society/HABITAT.json"],a,r.installation.repository).length===0);
   check("PRODUCTION",replayProduction(g["society/PRODUCTION.json"],e,s.productionCatalogue,r.installation.repository).ok);
+  check("MARKET_RECORDS",marketRecordsErrors(e,g["society/PRODUCTION.json"],r.installation.repository).length===0);
   check("GOVERNANCE",governanceErrors(g["society/DELIBERATIONS.json"],r.installation.repository).length===0);
   check("CROSS_REGISTRY",integrityErrors(s).length===0);
   check("ADMISSION_CONFIG",admissionErrors(s.admissions,r.installation.repository).length===0);

@@ -1,3 +1,4 @@
+import {marketTransitionErrors} from "./market-rules.mjs";
 import {skillTransitionErrors} from "./vocations.mjs";
 import {educationTransitionErrors} from "./education.mjs";
 const isMap=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
@@ -16,6 +17,7 @@ export function transitionErrors(before,after,options={}){
   if(!isMap(a)||!isMap(b)||!Number.isSafeInteger(a.revision)||a.revision<0||!Number.isSafeInteger(b.revision)||b.revision<0){bad("DIFF_REVISION");continue}
   if(!equal(a,b)){changed.push(p);if(b.revision<=a.revision||single&&b.revision!==a.revision+1)bad("DIFF_REVISION")}
   if(p===econ){
+   for(const code of marketTransitionErrors(a,b,{single}))bad(code);
    append(a.transactions,b.transactions,"LEDGER_HISTORY_REWRITTEN");
    retained(a.wallets,b.wallets,"WALLET_REMOVED");
    retained(a.offers,b.offers,"OFFER_REMOVED");retained(a.shops,b.shops,"SHOP_REMOVED");

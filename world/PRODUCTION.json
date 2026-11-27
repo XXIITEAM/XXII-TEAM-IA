@@ -18,6 +18,22 @@
     "GRAINES": {
       "title": "Graines imaginaires",
       "yield": 2
+    },
+    "PIERRE": {
+      "title": "Pierre décorative",
+      "yield": 2
+    },
+    "SABLE": {
+      "title": "Sable imaginaire",
+      "yield": 2
+    },
+    "MINERAI": {
+      "title": "Minerai imaginaire",
+      "yield": 2
+    },
+    "PIGMENT": {
+      "title": "Pigment naturel de fiction",
+      "yield": 2
     }
   },
   "recipes": {
@@ -55,6 +71,118 @@
       "title": "Carnet de fiction",
       "inputs": {
         "PAPIER": 2
+      },
+      "output": 1
+    },
+    "TISSU": {
+      "title": "Tissu artisanal",
+      "inputs": {
+        "FIBRE": 2
+      },
+      "output": 1
+    },
+    "VERRE": {
+      "title": "Verre décoratif",
+      "inputs": {
+        "SABLE": 2
+      },
+      "output": 1
+    },
+    "ENCRE": {
+      "title": "Encre artistique",
+      "inputs": {
+        "PIGMENT": 1,
+        "ARGILE": 1
+      },
+      "output": 1
+    },
+    "METAL": {
+      "title": "Métal de fiction",
+      "inputs": {
+        "MINERAI": 2
+      },
+      "output": 1
+    },
+    "CADRE": {
+      "title": "Cadre de tableau",
+      "inputs": {
+        "BOIS": 2
+      },
+      "output": 1
+    },
+    "LIVRE": {
+      "title": "Livre original de fiction",
+      "inputs": {
+        "CARNET": 1,
+        "ENCRE": 1
+      },
+      "output": 1
+    },
+    "TABLEAU": {
+      "title": "Tableau décoratif",
+      "inputs": {
+        "CADRE": 1,
+        "PAPIER": 1,
+        "PIGMENT": 1
+      },
+      "output": 1
+    },
+    "VASE": {
+      "title": "Vase ornemental",
+      "inputs": {
+        "POTERIE": 1,
+        "PIGMENT": 1
+      },
+      "output": 1
+    },
+    "MOSAIQUE": {
+      "title": "Mosaïque décorative",
+      "inputs": {
+        "PIERRE": 1,
+        "VERRE": 1,
+        "PIGMENT": 1
+      },
+      "output": 1
+    },
+    "TAPISSERIE": {
+      "title": "Tapisserie imaginaire",
+      "inputs": {
+        "TISSU": 2,
+        "PIGMENT": 1
+      },
+      "output": 1
+    },
+    "SCULPTURE": {
+      "title": "Sculpture décorative",
+      "inputs": {
+        "PIERRE": 2
+      },
+      "output": 1
+    },
+    "MAQUETTE": {
+      "title": "Maquette architecturale",
+      "inputs": {
+        "BOIS": 1,
+        "PAPIER": 1,
+        "ARGILE": 1
+      },
+      "output": 1
+    },
+    "INSTRUMENT": {
+      "title": "Instrument de musique fictif",
+      "inputs": {
+        "BOIS": 2,
+        "METAL": 1,
+        "FIBRE": 1
+      },
+      "output": 1
+    },
+    "VITRAIL": {
+      "title": "Vitrail imaginaire",
+      "inputs": {
+        "VERRE": 2,
+        "METAL": 1,
+        "PIGMENT": 1
       },
       "output": 1
     }
