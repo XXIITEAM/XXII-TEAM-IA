@@ -2,9 +2,13 @@
   "name": "xxii-civilization",
   "private": true,
   "engines": {
-    "node": ">=20"
+    "node": ">=22.13.0"
   },
   "scripts": {
-    "test": "node engine/verify.mjs"
+    "test": "node engine/verify.mjs",
+    "standalone:init": "node standalone/admin.mjs init",
+    "standalone:serve": "node standalone/server.mjs",
+    "standalone:admin": "node standalone/admin.mjs",
+    "standalone:test": "node standalone/test.mjs"
   }
 }

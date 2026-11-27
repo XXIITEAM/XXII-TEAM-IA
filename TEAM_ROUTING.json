@@ -598,7 +598,8 @@
         "engine/market.test.mjs",
         "engine/urbanism.test.mjs",
         "engine/services.test.mjs",
-        "engine/culture.test.mjs"
+        "engine/culture.test.mjs",
+        "engine/standalone.test.mjs"
       ],
       "culture_kernel": "engine/culture.mjs",
       "admission_kernel": "engine/admission.mjs",
