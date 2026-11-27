@@ -34,7 +34,7 @@ jobs:
       - name: Checkout pinned policy snapshot
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 4b65aed6cceab777da0be6885a198d11ab05c934
+          ref: e7ecccbdd8597efcce43e0005913babcd5033d56
           path: policy
           persist-credentials: false
           fetch-depth: 1
@@ -54,7 +54,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Node.js 20+ required' }
           $policySha = (git -C policy rev-parse HEAD).Trim()
           $liveSha = (git -C live rev-parse HEAD).Trim()
-          if ($policySha -ne '4b65aed6cceab777da0be6885a198d11ab05c934' -or $liveSha -ne '0fe489378c21e9dfb4c11da70ee08d3d98a627be') { throw 'Unexpected snapshot ref' }
+          if ($policySha -ne 'e7ecccbdd8597efcce43e0005913babcd5033d56' -or $liveSha -ne '0fe489378c21e9dfb4c11da70ee08d3d98a627be') { throw 'Unexpected snapshot ref' }
           node -e "const cp=require('node:child_process'),fs=require('node:fs');fs.writeFileSync('policy/CONTRAT_IA.md',cp.execFileSync('git',['-C','policy','show','HEAD:CONTRAT_IA.md']))"
           if ($LASTEXITCODE -ne 0) { throw 'Exact charter extraction failed' }
           Write-Host "Policy $policySha / runtime $liveSha"
