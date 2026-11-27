@@ -34,7 +34,7 @@ jobs:
       - name: Checkout pinned policy snapshot
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: cc8c454c52e24733a407ce43e50c61d35e2f513f
+          ref: 4b65aed6cceab777da0be6885a198d11ab05c934
           path: policy
           persist-credentials: false
           fetch-depth: 1
@@ -54,18 +54,23 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Node.js 20+ required' }
           $policySha = (git -C policy rev-parse HEAD).Trim()
           $liveSha = (git -C live rev-parse HEAD).Trim()
-          if ($policySha -ne 'cc8c454c52e24733a407ce43e50c61d35e2f513f' -or $liveSha -ne '0fe489378c21e9dfb4c11da70ee08d3d98a627be') { throw 'Unexpected snapshot ref' }
+          if ($policySha -ne '4b65aed6cceab777da0be6885a198d11ab05c934' -or $liveSha -ne '0fe489378c21e9dfb4c11da70ee08d3d98a627be') { throw 'Unexpected snapshot ref' }
           node -e "const cp=require('node:child_process'),fs=require('node:fs');fs.writeFileSync('policy/CONTRAT_IA.md',cp.execFileSync('git',['-C','policy','show','HEAD:CONTRAT_IA.md']))"
           if ($LASTEXITCODE -ne 0) { throw 'Exact charter extraction failed' }
           Write-Host "Policy $policySha / runtime $liveSha"
       - name: Syntax checks
         run: |
           $ErrorActionPreference = 'Stop'
-          foreach ($file in Get-ChildItem policy/engine -File -Filter '*.mjs') {
+          foreach ($file in Get-ChildItem policy/engine,policy/standalone -File -Filter '*.mjs') {
             node --check $file.FullName
             if ($LASTEXITCODE -ne 0) { throw "Syntax validation failed: $($file.Name)" }
           }
-      - name: All eighteen native test suites
+      - name: Standalone SQLite and concurrent MCP integration
+        run: |
+          $ErrorActionPreference = 'Stop'
+          node policy/standalone/test.mjs
+          if ($LASTEXITCODE -ne 0) { throw 'Standalone integration failed' }
+      - name: All nineteen native test suites
         run: |
           $ErrorActionPreference = 'Stop'
           node policy/engine/verify.mjs
