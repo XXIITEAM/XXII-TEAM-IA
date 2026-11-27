@@ -68,7 +68,7 @@ try{
  await test("concurrent stock sale only one winner",async()=>{const r=await Promise.all([B,C].map(a=>tool(a,"civic_act",w({domain:"market",action:{kind:"BUY",offer_id:"OFF-A",tx_id:"TX-BUY-"+a.citizen_id,delivery_id:"PROD-BUY-"+a.citizen_id},terms}))));return r.filter(x=>!x.error).length===1&&r.filter(x=>x.error).length===1&&s.admin("status").treasury===965});
  await test("one delivery and no partial second sale",()=>call(A,"registry",{name:"PRODUCTION",collection:"entries"}).entries.filter(x=>x.value.kind==="SALE_TRANSFER").length===1&&call(A,"registry",{name:"ECONOMIE",collection:"transactions"}).entries.filter(x=>x.value.kind==="SALE").length===1);
  await test("concurrent memory CAS only one update",async()=>{const r=await Promise.all([1,2].map(i=>tool(A,"memory_put",w({key:"race",body:"candidate-"+i,expected_revision:0}))));return r.filter(x=>!x.error).length===1&&r.filter(x=>x.error).length===1});
- await test("allowlisted institutional rules",()=>call(A,"institution_rules").names.length===25&&call(A,"institution_rules",{name:"EDUCATION"}).text.includes("éducation")||call(A,"institution_rules",{name:"EDUCATION"}).text.length>100);
+ await test("allowlisted institutional rules",()=>call(A,"institution_rules").names.length===25&&call(A,"institution_rules",{name:"EDUCATION"}).text.length>100);
  await test("no arbitrary file read",()=>denied(()=>call(A,"institution_rules",{name:"../CONTRAT_IA.md"}),"RULE_UNKNOWN"));
  await test("two independent SQLite worker connections serialize CAS",async()=>{
   const workers=[1,2].map(i=>new Worker(new URL("race-worker.mjs",import.meta.url),{workerData:{path,token:A.token,args:w({key:"thread-race",body:"worker-"+i,expected_revision:0})}}));
