@@ -34,7 +34,7 @@ jobs:
       - name: Checkout pinned policy snapshot
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: a2a46fadad7815afc5c4702fda9150206175e4f8
+          ref: 1103961c8d2ceab9c53579042a2d18afe755fbe1
           path: policy
           persist-credentials: false
           fetch-depth: 1
@@ -54,7 +54,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Node.js 20+ required' }
           $policySha = (git -C policy rev-parse HEAD).Trim()
           $liveSha = (git -C live rev-parse HEAD).Trim()
-          if ($policySha -ne 'a2a46fadad7815afc5c4702fda9150206175e4f8' -or $liveSha -ne '0fe489378c21e9dfb4c11da70ee08d3d98a627be') { throw 'Unexpected snapshot ref' }
+          if ($policySha -ne '1103961c8d2ceab9c53579042a2d18afe755fbe1' -or $liveSha -ne '0fe489378c21e9dfb4c11da70ee08d3d98a627be') { throw 'Unexpected snapshot ref' }
           node -e "const cp=require('node:child_process'),fs=require('node:fs');fs.writeFileSync('policy/CONTRAT_IA.md',cp.execFileSync('git',['-C','policy','show','HEAD:CONTRAT_IA.md']))"
           if ($LASTEXITCODE -ne 0) { throw 'Exact charter extraction failed' }
           Write-Host "Policy $policySha / runtime $liveSha"
@@ -65,7 +65,7 @@ jobs:
             node --check $file.FullName
             if ($LASTEXITCODE -ne 0) { throw "Syntax validation failed: $($file.Name)" }
           }
-      - name: All sixteen native test suites
+      - name: All seventeen native test suites
         run: |
           $ErrorActionPreference = 'Stop'
           node policy/engine/verify.mjs
