@@ -1,3 +1,4 @@
+import {municipalTransitionErrors} from "./urbanism.mjs";
 import {marketTransitionErrors} from "./market-rules.mjs";
 import {skillTransitionErrors} from "./vocations.mjs";
 import {educationTransitionErrors} from "./education.mjs";
@@ -27,6 +28,7 @@ export function transitionErrors(before,after,options={}){
     if(["CONSUMED","WITHDRAWN"].includes(v.status)&&!equal(v,w))bad("TERMINAL_OFFER_CHANGED");
    }
   }
+  if(p==="society/MUNICIPALITE.json")for(const code of municipalTransitionErrors(a,b,{single}))bad(code);
   if(p==="society/ANNUAIRE.json")for(const code of skillTransitionErrors(a,b,before.skillsProfiles??{},after.skillsProfiles??{},{single}))bad(code);
   if(p==="society/EDUCATION.json")for(const code of educationTransitionErrors(a,b,{single}))bad(code);
   if(p===prod)append(a.entries,b.entries,"PRODUCTION_HISTORY_REWRITTEN");

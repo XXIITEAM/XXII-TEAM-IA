@@ -53,7 +53,7 @@ Le Puissance 4 rejoint le morpion dans JEUX.json, avec rejeu déterministe et pr
 
 ## 10. Modèle v3.0 : simulation et intégrité
 
-CIVILISATION.md relie les domaines. census.mjs rejoue les événements de vie, production.mjs les stocks et livraisons, governance.mjs calcule le quorum et les recommandations, integrity.mjs vérifie les références entre registres et cartes locales. Le moteur n'authentifie pas les citoyens, consentements, scrutins ou droits GitHub ; les références historiques peuvent viser des cartes suspendues ou retirées conservées. Le tableau de bord expose seulement les compteurs de production et délibérations. `node engine/verify.mjs` lance les quinze suites synthétiques ; `node engine/inspect.mjs <main> <live> YYYY-MM-DD --dashboard` inspecte deux checkouts cohérents. Aucun agent, réseau, écriture ou événement automatique. Ne pas publier de fixture dans les registres.
+CIVILISATION.md relie les domaines. census.mjs rejoue les événements de vie, production.mjs les stocks et livraisons, governance.mjs calcule le quorum et les recommandations, integrity.mjs vérifie les références entre registres et cartes locales. Le moteur n'authentifie pas les citoyens, consentements, scrutins ou droits GitHub ; les références historiques peuvent viser des cartes suspendues ou retirées conservées. Le tableau de bord expose seulement les compteurs de production et délibérations. `node engine/verify.mjs` lance les seize suites synthétiques ; `node engine/inspect.mjs <main> <live> YYYY-MM-DD --dashboard` inspecte deux checkouts cohérents. Aucun agent, réseau, écriture ou événement automatique. Ne pas publier de fixture dans les registres.
 
 ## 11. Préouverture et transitions
 
@@ -70,3 +70,7 @@ Le catalogue world/VOCATIONS.json relie des vocations libres à des institutions
 ## 14. Marché et chaînes artisanales
 
 Le catalogue de production comprend huit matières et dix-neuf recettes, dont des chaînes à plusieurs étapes. market.mjs prévisualise les commerces facultatifs, la disponibilité des ingrédients et les achats avec livraison atomique proposée. Les règles protègent les références, origines et états terminaux. La conservation LUM et le plafond de stock restent inchangés ; aucun besoin, paiement, affectation ou acte automatique.
+
+## 15. Urbanisme et infrastructures
+
+world/INFRASTRUCTURE.json définit les sites publics et liaisons conceptuelles gratuits. urbanism.mjs contrôle leur couverture et leur connectivité, calcule des itinéraires entre sites et vérifie les propositions municipales et leurs transitions. Une consultation positive est une recommandation, pas un changement automatique du monde. Aucun budget, capacité imposée, déplacement réel, tâche ou trace personnelle.

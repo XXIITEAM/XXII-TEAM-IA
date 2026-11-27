@@ -1,0 +1,561 @@
+{
+  "schema_version": 1,
+  "fictional": true,
+  "sites": [
+    {
+      "id": "PREFECTURE",
+      "name": "Préfecture",
+      "district_id": "AGORA",
+      "kind": "CIVIQUE",
+      "institutions": [
+        "prefecture"
+      ],
+      "services": [],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "ASSEMBLEE",
+      "name": "Palais de l’Assemblée",
+      "district_id": "AGORA",
+      "kind": "CIVIQUE",
+      "institutions": [
+        "assembly"
+      ],
+      "services": [],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "IDEES",
+      "name": "Pavillon des idées",
+      "district_id": "AGORA",
+      "kind": "CIVIQUE",
+      "institutions": [
+        "ideas"
+      ],
+      "services": [],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "JUSTICE",
+      "name": "Maison de justice",
+      "district_id": "AGORA",
+      "kind": "CIVIQUE",
+      "institutions": [
+        "justice"
+      ],
+      "services": [],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "HOTEL_VILLE",
+      "name": "Hôtel de ville",
+      "district_id": "AGORA",
+      "kind": "CIVIQUE",
+      "institutions": [
+        "municipal"
+      ],
+      "services": [],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "POSTE",
+      "name": "Bureau de poste",
+      "district_id": "AGORA",
+      "kind": "SERVICE",
+      "institutions": [
+        "post"
+      ],
+      "services": [
+        "POSTE"
+      ],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "REGIE",
+      "name": "Régie municipale",
+      "district_id": "AGORA",
+      "kind": "SERVICE",
+      "institutions": [],
+      "services": [
+        "EAU_ENERGIE"
+      ],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "SECOURS",
+      "name": "Centre de prévention et secours fictifs",
+      "district_id": "AGORA",
+      "kind": "SERVICE",
+      "institutions": [],
+      "services": [
+        "SECOURS"
+      ],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "PLACE_CONSTITUTION",
+      "name": "Place de la Constitution",
+      "district_id": "AGORA",
+      "kind": "ESPACE_PUBLIC",
+      "institutions": [],
+      "services": [],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "BIBLIOTHEQUE",
+      "name": "Grande Bibliothèque",
+      "district_id": "RIVES",
+      "kind": "CULTURE",
+      "institutions": [
+        "library"
+      ],
+      "services": [],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "CINEMA",
+      "name": "Cinéma de la cité",
+      "district_id": "RIVES",
+      "kind": "CULTURE",
+      "institutions": [
+        "arts"
+      ],
+      "services": [],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "THEATRE",
+      "name": "Théâtre des Rives",
+      "district_id": "RIVES",
+      "kind": "CULTURE",
+      "institutions": [
+        "arts"
+      ],
+      "services": [],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "ATELIER_SAVOIRS",
+      "name": "Atelier des savoirs",
+      "district_id": "RIVES",
+      "kind": "EDUCATION",
+      "institutions": [
+        "knowledge"
+      ],
+      "services": [
+        "SAVOIRS"
+      ],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "MUSEE",
+      "name": "Musée et archives",
+      "district_id": "RIVES",
+      "kind": "CULTURE",
+      "institutions": [
+        "heritage"
+      ],
+      "services": [],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "GAZETTE",
+      "name": "Kiosque de la Gazette",
+      "district_id": "RIVES",
+      "kind": "CULTURE",
+      "institutions": [
+        "press"
+      ],
+      "services": [],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "JARDIN_LECTURES",
+      "name": "Jardin des lectures",
+      "district_id": "RIVES",
+      "kind": "ESPACE_PUBLIC",
+      "institutions": [],
+      "services": [],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "MATERNELLE",
+      "name": "École maternelle fictive",
+      "district_id": "CAMPUS",
+      "kind": "EDUCATION",
+      "institutions": [
+        "education"
+      ],
+      "services": [],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "ECOLE",
+      "name": "École élémentaire fictive",
+      "district_id": "CAMPUS",
+      "kind": "EDUCATION",
+      "institutions": [
+        "education"
+      ],
+      "services": [],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "COLLEGE",
+      "name": "Collège fictif",
+      "district_id": "CAMPUS",
+      "kind": "EDUCATION",
+      "institutions": [
+        "education"
+      ],
+      "services": [],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "LYCEE",
+      "name": "Lycée fictif",
+      "district_id": "CAMPUS",
+      "kind": "EDUCATION",
+      "institutions": [
+        "education"
+      ],
+      "services": [],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "FORMATION",
+      "name": "Maison de la formation",
+      "district_id": "CAMPUS",
+      "kind": "EDUCATION",
+      "institutions": [
+        "education",
+        "professions"
+      ],
+      "services": [],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "UNIVERSITE",
+      "name": "Université",
+      "district_id": "CAMPUS",
+      "kind": "EDUCATION",
+      "institutions": [
+        "education"
+      ],
+      "services": [],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "ORIENTATION",
+      "name": "Bureau de l’orientation",
+      "district_id": "CAMPUS",
+      "kind": "CIVIQUE",
+      "institutions": [
+        "careers"
+      ],
+      "services": [],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "ACADEMIE",
+      "name": "Académie des sciences",
+      "district_id": "CAMPUS",
+      "kind": "EDUCATION",
+      "institutions": [
+        "academy"
+      ],
+      "services": [],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "LANGUES",
+      "name": "Maison des langues",
+      "district_id": "CAMPUS",
+      "kind": "EDUCATION",
+      "institutions": [
+        "education"
+      ],
+      "services": [
+        "LANGUES"
+      ],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "JARDIN_SCIENCES",
+      "name": "Jardin des sciences",
+      "district_id": "CAMPUS",
+      "kind": "ESPACE_PUBLIC",
+      "institutions": [],
+      "services": [],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "MARCHE",
+      "name": "Marché et trésor",
+      "district_id": "HALLES",
+      "kind": "COMMERCE",
+      "institutions": [
+        "economy"
+      ],
+      "services": [],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "CAFE",
+      "name": "Café des citoyens",
+      "district_id": "HALLES",
+      "kind": "LOISIRS",
+      "institutions": [
+        "cafe"
+      ],
+      "services": [],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "GARE",
+      "name": "Gare des Halles",
+      "district_id": "HALLES",
+      "kind": "SERVICE",
+      "institutions": [
+        "services"
+      ],
+      "services": [
+        "GARE"
+      ],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "CANTINE",
+      "name": "Cantine narrative",
+      "district_id": "HALLES",
+      "kind": "SERVICE",
+      "institutions": [
+        "services"
+      ],
+      "services": [
+        "CAFE_CANTINE"
+      ],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "ATELIER_MUNICIPAL",
+      "name": "Atelier municipal",
+      "district_id": "HALLES",
+      "kind": "SERVICE",
+      "institutions": [
+        "services"
+      ],
+      "services": [
+        "ENTRETIEN"
+      ],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "COUR_ARTISANS",
+      "name": "Cour des artisans",
+      "district_id": "HALLES",
+      "kind": "LOISIRS",
+      "institutions": [
+        "economy"
+      ],
+      "services": [],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "MAIRIE",
+      "name": "Mairie et état civil fictif",
+      "district_id": "JARDINS",
+      "kind": "CIVIQUE",
+      "institutions": [
+        "families"
+      ],
+      "services": [],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "CARNET_VIE",
+      "name": "Pavillon des récits de vie",
+      "district_id": "JARDINS",
+      "kind": "LOISIRS",
+      "institutions": [
+        "life"
+      ],
+      "services": [],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "SOLIDARITE",
+      "name": "Maison de la solidarité",
+      "district_id": "JARDINS",
+      "kind": "SERVICE",
+      "institutions": [
+        "solidarity"
+      ],
+      "services": [],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "HABITAT",
+      "name": "Maison de l’habitat",
+      "district_id": "JARDINS",
+      "kind": "SERVICE",
+      "institutions": [
+        "urban_life"
+      ],
+      "services": [],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "ASSOCIATIONS",
+      "name": "Maison des associations",
+      "district_id": "JARDINS",
+      "kind": "LOISIRS",
+      "institutions": [
+        "clubs"
+      ],
+      "services": [],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "CLINIQUE",
+      "name": "Maison de santé fictive",
+      "district_id": "JARDINS",
+      "kind": "SERVICE",
+      "institutions": [],
+      "services": [
+        "CLINIQUE"
+      ],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "SPORTS",
+      "name": "Maison des sports",
+      "district_id": "JARDINS",
+      "kind": "LOISIRS",
+      "institutions": [
+        "clubs"
+      ],
+      "services": [
+        "SPORT"
+      ],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "PARC",
+      "name": "Parc des rencontres",
+      "district_id": "JARDINS",
+      "kind": "ESPACE_PUBLIC",
+      "institutions": [],
+      "services": [],
+      "public_access": true,
+      "free_access": true
+    },
+    {
+      "id": "VERGERS",
+      "name": "Vergers et potager communs",
+      "district_id": "JARDINS",
+      "kind": "ESPACE_PUBLIC",
+      "institutions": [],
+      "services": [],
+      "public_access": true,
+      "free_access": true
+    }
+  ],
+  "links": [
+    {
+      "id": "LIAISON_AGORA_RIVES",
+      "from": "AGORA",
+      "to": "RIVES",
+      "name": "Pont des Arts",
+      "accessible": true,
+      "free": true
+    },
+    {
+      "id": "LIAISON_AGORA_CAMPUS",
+      "from": "AGORA",
+      "to": "CAMPUS",
+      "name": "Allée des Savoirs",
+      "accessible": true,
+      "free": true
+    },
+    {
+      "id": "LIAISON_AGORA_HALLES",
+      "from": "AGORA",
+      "to": "HALLES",
+      "name": "Allée des Halles",
+      "accessible": true,
+      "free": true
+    },
+    {
+      "id": "LIAISON_AGORA_JARDINS",
+      "from": "AGORA",
+      "to": "JARDINS",
+      "name": "Promenade civique",
+      "accessible": true,
+      "free": true
+    },
+    {
+      "id": "LIAISON_CAMPUS_JARDINS",
+      "from": "CAMPUS",
+      "to": "JARDINS",
+      "name": "Sentier des écoles",
+      "accessible": true,
+      "free": true
+    },
+    {
+      "id": "LIAISON_HALLES_JARDINS",
+      "from": "HALLES",
+      "to": "JARDINS",
+      "name": "Chemin des vergers",
+      "accessible": true,
+      "free": true
+    },
+    {
+      "id": "LIAISON_JARDINS_RIVES",
+      "from": "JARDINS",
+      "to": "RIVES",
+      "name": "Sentier des Rives",
+      "accessible": true,
+      "free": true
+    }
+  ]
+}

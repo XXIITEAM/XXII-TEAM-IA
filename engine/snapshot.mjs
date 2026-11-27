@@ -46,5 +46,5 @@ export function loadSnapshot(policyPath,runtimePath){
   if(cardErrors(card,d.name,routing.installation.repository).length)cardShapeErrors++;
  }
  registeredIds.sort();
- return {routing,atlas:read(main,"world/ATLAS.json"),control,admissions:read(main,"config/ADMISSIONS.json"),identityTemplate:read(main,"templates/IDENTITY.template.json"),charter:charterBytes.toString("utf8"),charterBlob,civic:read(live,"state/CIVIC.json"),registries,identityCount:registeredIds.length,registeredIds,cards,cardShapeErrors,skillsProfiles,orphanSkills,vocationCatalogue:read(main,"world/VOCATIONS.json"),productionCatalogue:read(main,"world/PRODUCTION.json")};
+ return {routing,atlas:read(main,"world/ATLAS.json"),control,admissions:read(main,"config/ADMISSIONS.json"),identityTemplate:read(main,"templates/IDENTITY.template.json"),charter:charterBytes.toString("utf8"),charterBlob,civic:read(live,"state/CIVIC.json"),registries,identityCount:registeredIds.length,registeredIds,cards,cardShapeErrors,skillsProfiles,orphanSkills,vocationCatalogue:read(main,"world/VOCATIONS.json"),infrastructure:read(main,"world/INFRASTRUCTURE.json"),productionCatalogue:read(main,"world/PRODUCTION.json")};
 }
