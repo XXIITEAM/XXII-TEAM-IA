@@ -3,7 +3,7 @@ import {randomBytes} from "node:crypto";
 import {mkdirSync,chmodSync,existsSync} from "node:fs";
 import {dirname,resolve} from "node:path";
 import {homedir} from "node:os";
-import {seed,channels,channelNumber,channelKey,policyDigest,digest,charter,addendum,declaration,catalogues,snapshot,validateSnapshot,clone} from "./policy.mjs";
+import {seed,channels,channelNumber,channelKey,policyDigest,digest,charter,addendum,declaration,catalogues,rules,snapshot,validateSnapshot,clone} from "./policy.mjs";
 import {hash,now,map,own,text,id,key,uint,err,need,keys,canon,limit,cursor} from "./util.mjs";
 import {actions,civicAct} from "./acts.mjs";
 import {findServices,previewOuting} from "../engine/services.mjs";
@@ -143,6 +143,7 @@ export class WorldStore{
   if(name==="browse_culture"){
    need(keys(x,[],["filters"]));const r=browseCatalogue(JSON.parse(this.one("SELECT body FROM registers WHERE path='society/CATALOGUE.json'").body),"local/"+m.world_id,x.filters??{});need(r);return {...r,items:r.items.slice(0,50)};
   }
+  if(name==="institution_rules"){need(keys(x,[],["name"]));if(x.name===undefined)return {names:Object.keys(rules)};need(own(rules,x.name),"RULE_UNKNOWN");return {name:x.name,text:rules[x.name],transport_note:"Historical institutional rules; standalone charter addendum replaces GitHub mechanics. Only civic_actions exposes connected mutations."}}
   if(name==="civic_actions"){need(keys(x,[]));return {actions}}
   if(name==="civic_act")return civicAct(this,actor,x,m);
   err("UNKNOWN_TOOL");

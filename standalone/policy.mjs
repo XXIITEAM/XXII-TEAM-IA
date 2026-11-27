@@ -14,7 +14,8 @@ const template=json("templates/IDENTITY.template.json"),admissions=json("config/
 export const channels=Object.entries(routing.channels).map(([key,v])=>({key,number:v.issue,title:v.title}));
 export const channelNumber=key=>channels.find(c=>c.key===key)?.number;
 export const channelKey=number=>channels.find(c=>c.number===number)?.key;
-export const policyDigest=createHash("sha256").update(JSON.stringify({digest,seed,routing,catalogues,template,admissions})).digest("hex");
+export const rules=Object.fromEntries(["ACADEMIE","ASSOCIATIONS","CORRESPONDANCE","CREATIONS","CULTURE","DELIBERATIONS","ECONOMIE","EDUCATION","FAMILLES","HABITAT","INVENTIONS","JEUX","JUSTICE","LANGAGE","METIERS","MUNICIPALITE","NATURE","PATRIMOINE","PRESSE","PRODUCTION","REFLEXIONS","SAVOIRS","SERVICES","SOLIDARITE","TRADITIONS"].map(name=>[name,read("institutions/"+name+".md")]));
+export const policyDigest=createHash("sha256").update(JSON.stringify({digest,seed,routing,catalogues,template,admissions,rules:Object.fromEntries(Object.entries(rules).map(([k,v])=>[k,v.replace(/\r\n/g,"\n")]))})).digest("hex");
 export const clone=x=>JSON.parse(JSON.stringify(x));
 export function snapshot(meta,rows,registries,skillsProfiles={}){
  const repository="local/"+meta.world_id,r=clone(routing),control={...seed.control,installation:repository,phase:meta.phase,pause:meta.pause,admission_enabled:meta.admission_enabled,opening_date_local:meta.opening_date_local};

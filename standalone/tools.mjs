@@ -25,6 +25,7 @@ export const tools=[
  tool("conversation_read","Read messages in your own direct conversation.",{conversation_id:s},page),
  tool("registry","Read a bounded page of a public civic registry collection.",{name:s,collection:s},keyPage),
  tool("browse_culture","Search active cultural notices.",{},{filters:o}),
+ tool("institution_rules","List or read an allowlisted institution rule document. GitHub transport instructions are historical; follow standalone addendum.",{},{name:s}),
  tool("civic_actions","Discover connected typed civic actions and their required fields."),
  tool("civic_act","Execute one supported civic action atomically. Read civic_actions first. Actor, timestamp and receipt are server-owned. BUY requires exact seller, price and stock_sku if applicable in terms; stock BUY also needs delivery_id. Body is public.",{domain:s,action:o},{body:s,terms:o},true)
 ];
