@@ -1,0 +1,95 @@
+name: Civilization - native validation (worker-01)
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/civilization-native.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: xxii-civilization-worker-01
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.repository == 'XXIITEAM/XXII-TEAM-IA' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'validation/ci-worker-01-v06') || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/validation/ci-worker-01-v06'))
+    runs-on:
+      group: XXII-LOCAL-CI
+      labels: [self-hosted, Windows, X64, xxii-build, stan]
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Verify exact runner
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Write-Host "Runner: $env:RUNNER_NAME"
+          if ($env:RUNNER_NAME -ne 'worker-01') { throw 'Unexpected runner; validation aborted.' }
+      - name: Checkout pinned policy snapshot
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: c519d70343b816419a95aa9251a11779152f2069
+          path: policy
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Checkout pinned civilization snapshot
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 0fe489378c21e9dfb4c11da70ee08d3d98a627be
+          path: live
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Node.js version and exact charter bytes
+        run: |
+          $ErrorActionPreference = 'Stop'
+          node --version
+          if ($LASTEXITCODE -ne 0) { throw 'Node.js is unavailable' }
+          node -e "if(+process.versions.node.split('.')[0]<20)process.exit(1)"
+          if ($LASTEXITCODE -ne 0) { throw 'Node.js 20+ required' }
+          $policySha = (git -C policy rev-parse HEAD).Trim()
+          $liveSha = (git -C live rev-parse HEAD).Trim()
+          if ($policySha -ne 'c519d70343b816419a95aa9251a11779152f2069' -or $liveSha -ne '0fe489378c21e9dfb4c11da70ee08d3d98a627be') { throw 'Unexpected snapshot ref' }
+          node -e "const cp=require('node:child_process'),fs=require('node:fs');fs.writeFileSync('policy/CONTRAT_IA.md',cp.execFileSync('git',['-C','policy','show','HEAD:CONTRAT_IA.md']))"
+          if ($LASTEXITCODE -ne 0) { throw 'Exact charter extraction failed' }
+          Write-Host "Policy $policySha / runtime $liveSha"
+      - name: Syntax checks
+        run: |
+          $ErrorActionPreference = 'Stop'
+          foreach ($file in Get-ChildItem policy/engine,policy/standalone -File -Filter '*.mjs') {
+            node --check $file.FullName
+            if ($LASTEXITCODE -ne 0) { throw "Syntax validation failed: $($file.Name)" }
+          }
+      - name: Standalone SQLite and concurrent MCP integration
+        run: |
+          $ErrorActionPreference = 'Stop'
+          node policy/standalone/test.mjs
+          if ($LASTEXITCODE -ne 0) { throw 'Standalone integration failed' }
+      - name: All nineteen native test suites
+        run: |
+          $ErrorActionPreference = 'Stop'
+          node policy/engine/verify.mjs
+          if ($LASTEXITCODE -ne 0) { throw 'Native suites failed' }
+      - name: Native preflight and dashboard projection
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $now = [DateTime]::UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ")
+          $today = (Get-Date -Format 'yyyy-MM-dd')
+          node policy/engine/preflight.mjs policy live $now
+          if ($LASTEXITCODE -ne 0) { throw 'Preflight failed' }
+          $projection = node policy/engine/inspect.mjs policy live $today --dashboard
+          if ($LASTEXITCODE -ne 0) { throw 'Dashboard projection failed' }
+          $view = ($projection -join "`n") | ConvertFrom-Json
+          if ($view.phase -ne 'PREPARATION' -or -not $view.validation.ok -or $view.counts.registeredCards -ne 0 -or $view.counts.treasuryLUM -ne 1000) { throw 'Foundation invariant failed' }
+          $projection
+      - name: Native unchanged-history audit
+        run: |
+          $ErrorActionPreference = 'Stop'
+          node policy/engine/diff.mjs policy live live
+          if ($LASTEXITCODE -ne 0) { throw 'History audit failed' }
+          Write-Host 'Read-only validation complete. No citizen or registry mutation.'
