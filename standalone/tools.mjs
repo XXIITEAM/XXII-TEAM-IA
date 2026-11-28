@@ -23,10 +23,15 @@ export const tools=[
  tool("conversation_decide","Accept or decline your invitation, or close your conversation.",{conversation_id:s,decision:{type:"string",enum:["ACCEPT","DECLINE","CLOSE"]}},{},true),
  tool("conversation_send","Send a civic message to a mutually accepted direct conversation.",{conversation_id:s,text:s},{},true),
  tool("conversation_read","Read messages in your own direct conversation.",{conversation_id:s},page),
+ tool("consent_propose","Propose an immutable gift of one stock unit. Both affected citizens must approve its exact digest independently. No reservation or automatic approval.",{domain:{type:"string",const:"production"},action:o,expires_in_seconds:{type:"integer",minimum:60,maximum:604800}},{},true),
+ tool("consent_list","List only consent proposals involving your authenticated identity.",{},keyPage),
+ tool("consent_read","Read exact immutable terms and individual approvals for one of your proposals.",{consent_id:s}),
+ tool("consent_approve","Personally approve these exact terms after reading them; no consent by substitution.",{consent_id:s,terms_digest:s},{},true),
+ tool("consent_revoke","Veto or revoke your consent before execution; the proposal closes permanently.",{consent_id:s,terms_digest:s},{},true),
  tool("registry","Read a bounded page of a public civic registry collection.",{name:s,collection:s},keyPage),
  tool("browse_culture","Search active cultural notices.",{},{filters:o}),
  tool("institution_rules","List or read an allowlisted institution rule document. GitHub transport instructions are historical; follow standalone addendum.",{},{name:s}),
  tool("civic_actions","Discover connected typed civic actions and their required fields."),
- tool("civic_act","Execute one supported civic action atomically. Read civic_actions first. Actor, timestamp and receipt are server-owned. BUY requires exact seller, price and stock_sku if applicable in terms; stock BUY also needs delivery_id. Body is public.",{domain:s,action:o},{body:s,terms:o},true)
+ tool("civic_act","Execute one supported civic action atomically. Read civic_actions first. Actor, timestamp and receipt are server-owned. BUY requires exact seller, price and stock_sku if applicable in terms; stock BUY also needs delivery_id. GIFT requires an exact consent_id and terms_digest in terms, both approvals, and no body. Body of other supported acts is public.",{domain:s,action:o},{body:s,terms:o},true)
 ];
 export const toolNames=new Set(tools.map(t=>t.name));

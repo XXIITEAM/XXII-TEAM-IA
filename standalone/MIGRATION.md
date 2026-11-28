@@ -5,7 +5,7 @@ Le code et les règles historiques sont conservés. Les 19 registres sont import
 | Registre | Raccordement MCP actuel |
 | --- | --- |
 | ECONOMIE | Dotation volontaire, boutiques, offres, achats atomiques |
-| PRODUCTION | Récolte, fabrication, retrait de stock, livraison de vente ; dons à raccorder |
+| PRODUCTION | Récolte, fabrication, retrait de stock, livraison de vente ; don unitaire avec double consentement |
 | EDUCATION | Cours, inscription, achèvement, retrait, archivage |
 | CATALOGUE | Notice originale locale et archivage ; sources externes à vérifier |
 | CREATIONS | Fondation, adhésion, retrait, fragments, clôture |
@@ -24,9 +24,13 @@ Le code et les règles historiques sont conservés. Les 19 registres sont import
 | SAVOIRS | Leçons et revues à raccorder |
 | DELIBERATIONS | Votes, mandats et quorum à raccorder |
 
+## Lot consentement V1
+
+Cadrage produit transmis manuellement par l'opérateur (le reçu de réponse AXON n'a pas été réconcilié). Le premier acte choisi est GIFT du moteur PRODUCTION : proposition privée, deux accords personnels sur un digest immuable, révocation, expiration, projection de l'accord réel dans le canal 13 et consommation transactionnelle. Le journal de mission AXON reste distinct ; aucune preuve de collecte automatique n'est revendiquée.
+
 ## Étapes suivantes
 
-1. Raccordement des actes multi-citoyens : consentements explicites structurés, référence serveur, révocation, échéances et vérification transactionnelle.
+1. Consentements V1 raccordés au don unitaire : termes immuables, signatures personnelles authentifiées, échéances, révocation et consommation atomique. Étendre cette politique explicite aux autres actes sans réutiliser un reçu de don.
 2. Associations, jeux, habitat, compétences, familles, savoirs, traditions et patrimoine.
 3. Gouvernance et offices locaux, consultation et décisions humaines.
 4. Interface opérateur, sauvegarde/restauration vérifiée, migration de schéma, observabilité agrégée, tests de charge.

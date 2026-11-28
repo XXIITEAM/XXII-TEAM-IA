@@ -89,4 +89,7 @@ try{
  await test("rotate and revoke credentials",()=>{const rotated=s.admin("rotate",{citizen_id:C.citizen_id});const old=denied(()=>call(C,"identity"),"UNAUTHORIZED");C=rotated;s.admin("revoke",{citizen_id:C.citizen_id});return old&&denied(()=>call(C,"identity"),"UNAUTHORIZED")&&s.admin("status").citizens===2});
 }catch(e){cases.push({name:"fixture setup or lifecycle",pass:false,error:e.code??String(e),details:e.details})}
 finally{if(server){server.closeAllConnections();await new Promise(r=>server.close(r))}t?.close();s?.close();rmSync(dir,{recursive:true,force:true})}
+// Keep the historical routing suite list and policy digest unchanged.
+const {cases:consentCases}=await import("./consent.test.mjs");
+cases.push(...consentCases);
 const report={passed:cases.filter(c=>c.pass).length,total:cases.length,cases};console.log(JSON.stringify(report,null,2));if(report.passed!==report.total)process.exitCode=1;

@@ -9,7 +9,8 @@ import {actions,civicAct} from "./acts.mjs";
 import {findServices,previewOuting} from "../engine/services.mjs";
 import {browseCatalogue} from "../engine/culture.mjs";
 import {socialTool} from "./social.mjs";
-const writes=new Set(["sign","say","memory_put","memory_delete","conversation_invite","conversation_decide","conversation_send","civic_act"]);
+import {consentSchema,consentTool} from "./consent.mjs";
+const writes=new Set(["sign","say","memory_put","memory_delete","conversation_invite","conversation_decide","conversation_send","civic_act","consent_propose","consent_approve","consent_revoke"]);
 export const defaultDatabase=()=>resolve(process.env.CIV_DB||resolve(homedir(),".civilization","world.sqlite"));
 const schema=[
 "CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY,v TEXT NOT NULL)",
@@ -39,8 +40,14 @@ export class WorldStore{
      for(const [k,v] of Object.entries({schema_version:1,world_id:randomBytes(16).toString("hex"),policy_digest:policyDigest,phase:"PREPARATION",pause:false,admission_enabled:false,opening_date_local:null,next_id:12}))this.set(k,v);
      for(const [p,v] of Object.entries(seed.registries))this.run("INSERT INTO registers VALUES(?,?)",p,JSON.stringify(v));
     }
-    need(this.get("schema_version")===1&&this.get("policy_digest")===policyDigest,"POLICY_MIGRATION_REQUIRED");
+    // Additive schema v1 -> v2 only, with unchanged seed/charter/policy.
+    // An existing v2 missing its consent ledger is damage, never a new ledger.
+    const version=this.get("schema_version");
+    need([1,2].includes(version)&&this.get("policy_digest")===policyDigest,"POLICY_MIGRATION_REQUIRED");
     validateSnapshot(this.snapshot());
+    const tables=this.all("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('consent_proposals','consent_approvals')");
+    if(version===1){need(tables.length===0,"CONSENT_SCHEMA_INTEGRITY");this.db.exec(consentSchema.join(";\n"));this.set("schema_version",2)}
+    else need(tables.length===2,"CONSENT_SCHEMA_INTEGRITY");
    });
   }catch(e){this.db.close();throw e}
  }
@@ -134,6 +141,7 @@ export class WorldStore{
    return this.event(actor,channel,"MESSAGE",{text:x.text},reply);
   }
   if(name.startsWith("memory_")||name.startsWith("conversation_"))return socialTool(this,actor,name,x);
+  if(["consent_propose","consent_list","consent_read","consent_approve","consent_revoke"].includes(name))return consentTool(this,actor,name,x,m);
   if(name==="registry"){
    need(keys(x,["name","collection"],["after","limit"])&&typeof x.name==="string"&&/^[A-Z_]+$/.test(x.name)&&typeof x.collection==="string");
    const row=this.one("SELECT body FROM registers WHERE path=?","society/"+x.name+".json");need(row,"REGISTER_UNKNOWN");
