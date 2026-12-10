@@ -110,9 +110,12 @@ def build():
                 tags=[home]+([HOME_CUT] if cut else [])+([HOME_DOOR] if door else [])+([HOME_HANDLE] if handle else [])
                 tags=[t for t in tags if t not in original]
                 changes.append((a,original))
-                a.tags=original+tags
+                a.modify()
+                a.set_editor_property("tags", original + tags)
                 if door or handle:
-                    a.get_editor_property("static_mesh_component").set_mobility(unreal.ComponentMobility.MOVABLE)
+                    component = a.get_editor_property("static_mesh_component")
+                    component.modify()
+                    component.set_mobility(unreal.ComponentMobility.MOVABLE)
             for name,p,size,color,solid in layout:
                 if solid and abs(p[0]-(-480 if str(home).endswith("CAMILLE") else 445)) - size[0]/2 < 55:
                     raise RuntimeError("Meuble dans le couloir : " + name)
@@ -135,7 +138,7 @@ def build():
         for a in reversed(spawned):
             ed.destroy_actor(a)
         for a,tags in changes:
-            a.tags=tags
+            a.set_editor_property("tags", tags)
         raise
     unreal.log("CIV_HOME_INTERIORS_READY: two homes, %d furniture pieces; 2 doors and cutaway tagged." % len(spawned))
 
