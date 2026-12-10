@@ -1,0 +1,1029 @@
+{
+  "schema_version": 1,
+  "atlas_revision": 5,
+  "map": "/Game/VilleJeannette",
+  "unit": "centimeter",
+  "terrain": {
+    "center": [
+      0,
+      0
+    ],
+    "size": [
+      42000,
+      38000
+    ]
+  },
+  "river": {
+    "center_x": 6510,
+    "width": 1620,
+    "bridges": [
+      {
+        "id": "pont-des-arts",
+        "center": [
+          6510,
+          3500
+        ],
+        "size": [
+          2050,
+          920
+        ]
+      },
+      {
+        "id": "pont-des-jardins",
+        "center": [
+          6510,
+          -8500
+        ],
+        "size": [
+          2050,
+          920
+        ]
+      }
+    ]
+  },
+  "districts": [
+    {
+      "id": "AGORA",
+      "label": "L'Agora",
+      "center": [
+        0,
+        0
+      ],
+      "neighbors": [
+        "RIVES",
+        "CAMPUS",
+        "HALLES",
+        "JARDINS"
+      ]
+    },
+    {
+      "id": "RIVES",
+      "label": "Les Rives des Arts",
+      "center": [
+        13200,
+        0
+      ],
+      "neighbors": [
+        "AGORA",
+        "JARDINS"
+      ]
+    },
+    {
+      "id": "CAMPUS",
+      "label": "Le Quartier des Savoirs",
+      "center": [
+        0,
+        11600
+      ],
+      "neighbors": [
+        "AGORA",
+        "JARDINS"
+      ]
+    },
+    {
+      "id": "HALLES",
+      "label": "Les Halles",
+      "center": [
+        -12200,
+        0
+      ],
+      "neighbors": [
+        "AGORA",
+        "JARDINS"
+      ]
+    },
+    {
+      "id": "JARDINS",
+      "label": "Les Jardins",
+      "center": [
+        0,
+        -11400
+      ],
+      "neighbors": [
+        "AGORA",
+        "RIVES",
+        "CAMPUS",
+        "HALLES"
+      ]
+    }
+  ],
+  "roads": [
+    {
+      "id": "civique",
+      "center": [
+        -3300,
+        -3150
+      ],
+      "size": [
+        22200,
+        850
+      ],
+      "material": "pave"
+    },
+    {
+      "id": "boulevard-nord",
+      "center": [
+        0,
+        8400
+      ],
+      "size": [
+        14800,
+        760
+      ],
+      "material": "road"
+    },
+    {
+      "id": "axe-campus",
+      "center": [
+        -6700,
+        5650
+      ],
+      "size": [
+        760,
+        15700
+      ],
+      "material": "road"
+    },
+    {
+      "id": "axe-jardins",
+      "center": [
+        -6650,
+        -8500
+      ],
+      "size": [
+        760,
+        12600
+      ],
+      "material": "road"
+    },
+    {
+      "id": "rue-halles",
+      "center": [
+        -12200,
+        -3150
+      ],
+      "size": [
+        12000,
+        760
+      ],
+      "material": "road"
+    },
+    {
+      "id": "rives-nord",
+      "center": [
+        13700,
+        3500
+      ],
+      "size": [
+        10800,
+        760
+      ],
+      "material": "road"
+    },
+    {
+      "id": "rives-sud",
+      "center": [
+        13700,
+        -8500
+      ],
+      "size": [
+        10800,
+        760
+      ],
+      "material": "road"
+    },
+    {
+      "id": "promenade-rives",
+      "center": [
+        8250,
+        -1200
+      ],
+      "size": [
+        740,
+        16000
+      ],
+      "material": "pave"
+    }
+  ],
+  "buildings": [
+    {
+      "id": "municipal",
+      "label": "Hôtel de ville et services municipaux",
+      "district": "AGORA",
+      "kind": "city-hall",
+      "center": [
+        0,
+        4200
+      ],
+      "size": [
+        2600,
+        1550
+      ],
+      "entrance": [
+        0,
+        3425,
+        0
+      ],
+      "issue": 21,
+      "services": [
+        {
+          "id": "eau-energie",
+          "label": "Régie de l'eau et de l'énergie",
+          "issue": 23
+        },
+        {
+          "id": "secours",
+          "label": "Centre de secours",
+          "issue": 23
+        }
+      ]
+    },
+    {
+      "id": "ideas",
+      "label": "Boîte à idées",
+      "district": "AGORA",
+      "kind": "pavilion",
+      "center": [
+        -4400,
+        1390
+      ],
+      "size": [
+        1380,
+        980
+      ],
+      "entrance": [
+        -4400,
+        900,
+        0
+      ],
+      "issue": 2
+    },
+    {
+      "id": "assembly",
+      "label": "Assemblée et CE",
+      "district": "AGORA",
+      "kind": "civic",
+      "center": [
+        -1550,
+        1390
+      ],
+      "size": [
+        1650,
+        1150
+      ],
+      "entrance": [
+        -1550,
+        815,
+        0
+      ],
+      "issue": 3
+    },
+    {
+      "id": "prefecture",
+      "label": "Préfecture et bureau d'entrée",
+      "district": "AGORA",
+      "kind": "prefecture",
+      "center": [
+        1550,
+        1390
+      ],
+      "size": [
+        1750,
+        1100
+      ],
+      "entrance": [
+        1550,
+        840,
+        0
+      ],
+      "issue": 7
+    },
+    {
+      "id": "justice",
+      "label": "Maison de justice et médiation",
+      "district": "AGORA",
+      "kind": "civic",
+      "center": [
+        4400,
+        1390
+      ],
+      "size": [
+        1650,
+        1150
+      ],
+      "entrance": [
+        4400,
+        815,
+        0
+      ],
+      "issue": 16
+    },
+    {
+      "id": "post",
+      "label": "Poste et correspondance",
+      "district": "AGORA",
+      "kind": "post",
+      "center": [
+        -4400,
+        -1050
+      ],
+      "size": [
+        1450,
+        980
+      ],
+      "entrance": [
+        -4400,
+        -1540,
+        0
+      ],
+      "issue": 22,
+      "services": [
+        {
+          "id": "poste",
+          "label": "Poste",
+          "issue": 22
+        }
+      ]
+    },
+    {
+      "id": "library",
+      "label": "Grande Bibliothèque",
+      "district": "RIVES",
+      "kind": "library",
+      "center": [
+        9700,
+        1550
+      ],
+      "size": [
+        1650,
+        1200
+      ],
+      "entrance": [
+        9700,
+        950,
+        0
+      ],
+      "issue": 8
+    },
+    {
+      "id": "arts",
+      "label": "Cinéma, arts et spectacles",
+      "district": "RIVES",
+      "kind": "cinema",
+      "center": [
+        12200,
+        1550
+      ],
+      "size": [
+        1650,
+        1200
+      ],
+      "entrance": [
+        12200,
+        950,
+        0
+      ],
+      "issue": 9
+    },
+    {
+      "id": "knowledge",
+      "label": "Atelier des savoirs",
+      "district": "RIVES",
+      "kind": "workshop",
+      "center": [
+        14800,
+        1550
+      ],
+      "size": [
+        1590,
+        1100
+      ],
+      "entrance": [
+        14800,
+        1000,
+        0
+      ],
+      "issue": 5,
+      "services": [
+        {
+          "id": "savoirs",
+          "label": "Centre de documentation",
+          "issue": 5
+        }
+      ]
+    },
+    {
+      "id": "heritage",
+      "label": "Musée, patrimoine et archives",
+      "district": "RIVES",
+      "kind": "museum",
+      "center": [
+        17300,
+        1550
+      ],
+      "size": [
+        1690,
+        1250
+      ],
+      "entrance": [
+        17300,
+        925,
+        0
+      ],
+      "issue": 17
+    },
+    {
+      "id": "press",
+      "label": "La Gazette de la cité",
+      "district": "RIVES",
+      "kind": "shop",
+      "center": [
+        9700,
+        -1050
+      ],
+      "size": [
+        1400,
+        990
+      ],
+      "entrance": [
+        9700,
+        -1545,
+        0
+      ],
+      "issue": 18
+    },
+    {
+      "id": "home-rives-1",
+      "label": "Maison 1 · Les Rives des Arts",
+      "district": "RIVES",
+      "kind": "home",
+      "center": [
+        12200,
+        -1050
+      ],
+      "size": [
+        1200,
+        1100
+      ],
+      "entrance": [
+        12200,
+        -1600,
+        0
+      ],
+      "issue": null
+    },
+    {
+      "id": "home-rives-2",
+      "label": "Maison 2 · Les Rives des Arts",
+      "district": "RIVES",
+      "kind": "home",
+      "center": [
+        14800,
+        -1050
+      ],
+      "size": [
+        1200,
+        1100
+      ],
+      "entrance": [
+        14800,
+        -1600,
+        0
+      ],
+      "issue": null
+    },
+    {
+      "id": "education",
+      "label": "Cité éducative et université",
+      "district": "CAMPUS",
+      "kind": "school",
+      "center": [
+        -4200,
+        13350
+      ],
+      "size": [
+        2180,
+        1350
+      ],
+      "entrance": [
+        -4200,
+        12675,
+        0
+      ],
+      "issue": 10,
+      "services": [
+        {
+          "id": "langues",
+          "label": "Maison des langues",
+          "issue": 10
+        }
+      ]
+    },
+    {
+      "id": "professions",
+      "label": "Maison des métiers et des compétences",
+      "district": "CAMPUS",
+      "kind": "workshop",
+      "center": [
+        -1500,
+        13350
+      ],
+      "size": [
+        1590,
+        1100
+      ],
+      "entrance": [
+        -1500,
+        12800,
+        0
+      ],
+      "issue": 11
+    },
+    {
+      "id": "careers",
+      "label": "Bureau de l'orientation professionnelle",
+      "district": "CAMPUS",
+      "kind": "pavilion",
+      "center": [
+        1500,
+        13350
+      ],
+      "size": [
+        1380,
+        980
+      ],
+      "entrance": [
+        1500,
+        12860,
+        0
+      ],
+      "issue": 6
+    },
+    {
+      "id": "academy",
+      "label": "Académie des sciences et de la philosophie",
+      "district": "CAMPUS",
+      "kind": "civic",
+      "center": [
+        4200,
+        13350
+      ],
+      "size": [
+        1650,
+        1150
+      ],
+      "entrance": [
+        4200,
+        12775,
+        0
+      ],
+      "issue": 20
+    },
+    {
+      "id": "home-campus-1",
+      "label": "Maison 1 · Le Quartier des Savoirs",
+      "district": "CAMPUS",
+      "kind": "home",
+      "center": [
+        -4200,
+        10670
+      ],
+      "size": [
+        1200,
+        1100
+      ],
+      "entrance": [
+        -4200,
+        10120,
+        0
+      ],
+      "issue": null
+    },
+    {
+      "id": "home-campus-2",
+      "label": "Maison 2 · Le Quartier des Savoirs",
+      "district": "CAMPUS",
+      "kind": "home",
+      "center": [
+        -1500,
+        10670
+      ],
+      "size": [
+        1200,
+        1100
+      ],
+      "entrance": [
+        -1500,
+        10120,
+        0
+      ],
+      "issue": null
+    },
+    {
+      "id": "economy",
+      "label": "Marché, Trésor et centre des impôts",
+      "district": "HALLES",
+      "kind": "market",
+      "center": [
+        -16400,
+        1600
+      ],
+      "size": [
+        2000,
+        1100
+      ],
+      "entrance": [
+        -16400,
+        1050,
+        0
+      ],
+      "issue": 13
+    },
+    {
+      "id": "cafe",
+      "label": "Café des citoyens",
+      "district": "HALLES",
+      "kind": "cafe",
+      "center": [
+        -13750,
+        1600
+      ],
+      "size": [
+        1400,
+        980
+      ],
+      "entrance": [
+        -13750,
+        1110,
+        0
+      ],
+      "issue": 1,
+      "services": [
+        {
+          "id": "cafe-cantine",
+          "label": "Cantine et cuisine",
+          "issue": 23
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "label": "Maison des services du quotidien",
+      "district": "HALLES",
+      "kind": "pavilion",
+      "center": [
+        -10650,
+        1600
+      ],
+      "size": [
+        1380,
+        980
+      ],
+      "entrance": [
+        -10650,
+        1110,
+        0
+      ],
+      "issue": 23,
+      "services": [
+        {
+          "id": "entretien",
+          "label": "Atelier municipal",
+          "issue": 23
+        }
+      ]
+    },
+    {
+      "id": "gare",
+      "label": "Gare et transports",
+      "district": "HALLES",
+      "kind": "station",
+      "center": [
+        -8000,
+        1600
+      ],
+      "size": [
+        1800,
+        1020
+      ],
+      "entrance": [
+        -8000,
+        1090,
+        0
+      ],
+      "issue": 23
+    },
+    {
+      "id": "boulangerie",
+      "label": "Boulangerie",
+      "district": "HALLES",
+      "kind": "shop",
+      "center": [
+        -16400,
+        -950
+      ],
+      "size": [
+        1400,
+        990
+      ],
+      "entrance": [
+        -16400,
+        -1445,
+        0
+      ],
+      "issue": null
+    },
+    {
+      "id": "epicerie",
+      "label": "Épicerie",
+      "district": "HALLES",
+      "kind": "shop",
+      "center": [
+        -13750,
+        -950
+      ],
+      "size": [
+        1400,
+        990
+      ],
+      "entrance": [
+        -13750,
+        -1445,
+        0
+      ],
+      "issue": null
+    },
+    {
+      "id": "primeur",
+      "label": "Primeur",
+      "district": "HALLES",
+      "kind": "shop",
+      "center": [
+        -10650,
+        -950
+      ],
+      "size": [
+        1400,
+        990
+      ],
+      "entrance": [
+        -10650,
+        -1445,
+        0
+      ],
+      "issue": null
+    },
+    {
+      "id": "families",
+      "label": "Mairie, familles et état civil fictif",
+      "district": "JARDINS",
+      "kind": "civic",
+      "center": [
+        -4300,
+        -10250
+      ],
+      "size": [
+        1650,
+        1150
+      ],
+      "entrance": [
+        -4300,
+        -10825,
+        0
+      ],
+      "issue": 12
+    },
+    {
+      "id": "life",
+      "label": "Carnet de vie",
+      "district": "JARDINS",
+      "kind": "pavilion",
+      "center": [
+        -1500,
+        -10250
+      ],
+      "size": [
+        1380,
+        980
+      ],
+      "entrance": [
+        -1500,
+        -10740,
+        0
+      ],
+      "issue": 4
+    },
+    {
+      "id": "solidarity",
+      "label": "Maison de la solidarité et du bien-vivre",
+      "district": "JARDINS",
+      "kind": "clinic",
+      "center": [
+        1500,
+        -10250
+      ],
+      "size": [
+        1650,
+        1000
+      ],
+      "entrance": [
+        1500,
+        -10750,
+        0
+      ],
+      "issue": 14
+    },
+    {
+      "id": "urban_life",
+      "label": "Place publique, quartiers et habitat",
+      "district": "JARDINS",
+      "kind": "pavilion",
+      "center": [
+        4300,
+        -10250
+      ],
+      "size": [
+        1380,
+        980
+      ],
+      "entrance": [
+        4300,
+        -10740,
+        0
+      ],
+      "issue": 15
+    },
+    {
+      "id": "clubs",
+      "label": "Maison des associations, clubs et loisirs",
+      "district": "JARDINS",
+      "kind": "sports",
+      "center": [
+        -4300,
+        -13300
+      ],
+      "size": [
+        2250,
+        1350
+      ],
+      "entrance": [
+        -4300,
+        -13975,
+        0
+      ],
+      "issue": 19
+    },
+    {
+      "id": "clinique",
+      "label": "Maison de santé",
+      "district": "JARDINS",
+      "kind": "clinic",
+      "center": [
+        -1500,
+        -13300
+      ],
+      "size": [
+        1650,
+        1000
+      ],
+      "entrance": [
+        -1500,
+        -13800,
+        0
+      ],
+      "issue": 23
+    },
+    {
+      "id": "sport",
+      "label": "Maison des sports et loisirs",
+      "district": "JARDINS",
+      "kind": "sports",
+      "center": [
+        1500,
+        -13300
+      ],
+      "size": [
+        2250,
+        1350
+      ],
+      "entrance": [
+        1500,
+        -13975,
+        0
+      ],
+      "issue": 19
+    },
+    {
+      "id": "home-jardins-1",
+      "label": "Maison 1 · Les Jardins",
+      "district": "JARDINS",
+      "kind": "home",
+      "center": [
+        4300,
+        -13300
+      ],
+      "size": [
+        1200,
+        1100
+      ],
+      "entrance": [
+        4300,
+        -13850,
+        0
+      ],
+      "issue": null
+    },
+    {
+      "id": "home-jardins-2",
+      "label": "Maison 2 · Les Jardins",
+      "district": "JARDINS",
+      "kind": "home",
+      "center": [
+        -7250,
+        -15800
+      ],
+      "size": [
+        1200,
+        1100
+      ],
+      "entrance": [
+        -7250,
+        -16350,
+        0
+      ],
+      "issue": null
+    }
+  ],
+  "greens": [
+    {
+      "id": "parvis",
+      "label": "Place de l’Hôtel de ville",
+      "district": "AGORA",
+      "kind": "square",
+      "center": [
+        0,
+        2730
+      ],
+      "size": [
+        5500,
+        1370
+      ]
+    },
+    {
+      "id": "jardin-lectures",
+      "label": "Jardin des lectures",
+      "district": "RIVES",
+      "kind": "park",
+      "center": [
+        14000,
+        5720
+      ],
+      "size": [
+        6200,
+        3050
+      ]
+    },
+    {
+      "id": "jardin-sciences",
+      "label": "Jardin des sciences",
+      "district": "CAMPUS",
+      "kind": "park",
+      "center": [
+        0,
+        15700
+      ],
+      "size": [
+        5600,
+        2100
+      ]
+    },
+    {
+      "id": "cour-artisans",
+      "label": "Cour des artisans",
+      "district": "HALLES",
+      "kind": "square",
+      "center": [
+        -12200,
+        3830
+      ],
+      "size": [
+        5450,
+        2250
+      ]
+    },
+    {
+      "id": "parc-rencontres",
+      "label": "Parc des rencontres",
+      "district": "JARDINS",
+      "kind": "park",
+      "center": [
+        0,
+        -16140
+      ],
+      "size": [
+        7840,
+        3110
+      ]
+    }
+  ]
+}
