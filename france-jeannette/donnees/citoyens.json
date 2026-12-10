@@ -1,0 +1,11 @@
+{
+  "date_veille": "2026-12-10",
+  "population": {"date":"2026-01-01","nombre":69082000,"source":"https://www.insee.fr/fr/statistiques/5225246"},
+  "chomage": {"periode":"2026-T3","taux_pct":8.2,"source":"https://www.insee.fr/fr/statistiques/9118603"},
+  "smic": {"a_compter_du":"2026-12-01","mensuel_brut_eur":1897.35,"mensuel_net_indicatif_eur":1501.94,"temps_plein_heures_semaine":35,"source":"https://www.service-public.gouv.fr/particuliers/vosdroits/F2300"},
+  "rsa": {"bareme_du":"2026-04-01","personne_seule_non_majore_eur":651.69,"forfait_logement_personne_seule_eur":78.20,"source":"https://www.caf.fr/professionnels/offres-et-services/accompagnement-des-allocataires/bareme-revenu-de-solidarite-active","note":"Forfait de référence, non un versement automatique. Ressources et conditions à vérifier."},
+  "tva_normale_metropole": {"taux_pct":20,"source":"https://www.economie.gouv.fr/particuliers/impots-et-fiscalite/gerer-mes-autres-impots-et-taxes/tva-quels-sont-les-taux-de-votre-quotidien"},
+  "impot_societes_taux_normal": {"taux_pct":25,"source":"https://www.economie.gouv.fr/entreprises/gerer-sa-fiscalite-et-ses-impots/limpot-sur-les-benefices-ir-et/limpot-sur-les-societes-comment-ca-marche"},
+  "assurance_maladie": {"cadre":"Activité professionnelle ou résidence stable et régulière selon l’Assurance maladie.","source":"https://www.ameli.fr/assure/droits-demarches/principes/protection-universelle-maladie"},
+  "constitution": {"texte":"Constitution du 4 octobre 1958","articles_budget":["34","40","47","47-1","47-2"],"source":"https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000571356"}
+}

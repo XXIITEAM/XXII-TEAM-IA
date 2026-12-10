@@ -1,0 +1,24 @@
+{
+  "date_veille": "2026-12-10",
+  "masse_france_2024": {
+    "source": "https://www.insee.fr/fr/statistiques/9164328",
+    "champ": "Secteurs principalement marchands non agricoles et non financiers, figure 1. Les quatre catégories sont disjointes.",
+    "categories": {
+      "tpe": {"entreprises": 4252507, "salaries_etp": 2488400, "ca_m_eur": 599300, "va_m_eur": 223700, "investissements_m_eur": 49200},
+      "pme_hors_tpe": {"entreprises": 163678, "salaries_etp": 4319500, "ca_m_eur": 1056700, "va_m_eur": 318300, "investissements_m_eur": 48100},
+      "eti": {"entreprises": 7146, "salaries_etp": 3852600, "ca_m_eur": 1454400, "va_m_eur": 369600, "investissements_m_eur": 79400},
+      "grandes": {"entreprises": 319, "salaries_etp": 4146400, "ca_m_eur": 1808800, "va_m_eur": 487700, "investissements_m_eur": 118300}
+    },
+    "note": "Les investissements ne sont pas toutes les charges. Le chiffre d’affaires n’est ni le PIB ni le bénéfice. Les écarts d’arrondi ne sont pas imputés à une entreprise fictive."
+  },
+  "fiches_groupes_mondiaux_2025": [
+    {"groupe":"TotalEnergies","secteur":"énergie","devise":"USD","ca_m":182344,"resultat_net_m":13127,"type_resultat":"part du groupe","cout_documente_m":116740,"type_cout":"achats nets de variation des stocks","source":"https://totalenergies.com/system/files/documents/totalenergies_accounts-q4-2025_2026_en.pdf"},
+    {"groupe":"Stellantis","secteur":"automobile","devise":"EUR","ca_m":153500,"resultat_net_m":-22300,"type_resultat":"résultat net groupe","cout_documente_m":25400,"type_cout":"charges inhabituelles, non coût total","source":"https://www.media.stellantis.com/em-en/corporate/press/stellantis-reports-full-year-2025-financial-results"},
+    {"groupe":"EDF","secteur":"électricité","devise":"EUR","ca_m":113300,"resultat_net_m":8400,"type_resultat":"part du groupe","cout_documente_m":null,"type_cout":null,"indicateur_exploitation_m":29300,"type_indicateur":"EBITDA","source":"https://www.edf.fr/groupe-edf/espaces-dedies/journalistes/tous-les-communiques-de-presse/resultats-annuels-2025"},
+    {"groupe":"Carrefour","secteur":"distribution","devise":"EUR","ca_m":82102,"resultat_net_m":319,"type_resultat":"part du groupe","cout_documente_m":null,"type_cout":null,"indicateur_exploitation_m":2158,"type_indicateur":"résultat opérationnel courant","source":"https://www.carrefour.com/sites/default/files/2026-04/CFR2025_URD_FR_PDF_MEL_270326.pdf#page=50"},
+    {"groupe":"LVMH","secteur":"luxe","devise":"EUR","ca_m":80800,"resultat_net_m":null,"type_resultat":null,"cout_documente_m":27279,"type_cout":"coût des ventes","indicateur_exploitation_m":13209,"type_indicateur":"résultat opérationnel courant","source":"https://urd.lvmh.com/fr/2025"},
+    {"groupe":"Engie","secteur":"énergie","devise":"EUR","ca_m":71944,"resultat_net_m":null,"type_resultat":null,"cout_documente_m":null,"type_cout":null,"indicateur_exploitation_m":14732,"type_indicateur":"EBITDA","source":"https://www.engie.com/app/uploads/2026/04/Document-denregistrement-universel-2025.pdf#page=38"},
+    {"groupe":"CMA CGM","secteur":"transport et logistique","devise":"USD","ca_m":54400,"resultat_net_m":null,"type_resultat":null,"cout_documente_m":null,"type_cout":null,"indicateur_exploitation_m":10600,"type_indicateur":"EBITDA","source":"https://www.cmacgm-group.com/en/news-media/annual-financial-results-2025"}
+  ],
+  "note": "Sélection initiale de groupes à forte présence en France, pas un classement exhaustif. Comptes consolidés mondiaux, à ne ni additionner aux agrégats domestiques ni convertir sans taux et date. null = poste non renseigné dans la fiche initiale."
+}

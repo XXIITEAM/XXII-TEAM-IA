@@ -1,0 +1,54 @@
+{
+  "date_veille": "2026-12-10",
+  "unite": "millions_euros",
+  "maastricht": {
+    "date_observation": "2026-06-30",
+    "source": "https://www.insee.fr/fr/statistiques/9053525",
+    "dette_totale": 3595500,
+    "dette_pct_pib": 119,
+    "dette_nette": 3366800,
+    "secteurs": {"etat": 2942100, "odac": 69200, "apul": 274900, "asso": 309400},
+    "ajustement_arrondi_secteurs": -100,
+    "instruments": {"depots": 42700, "titres_negociables": 3229000, "credits": 323800}
+  },
+  "dette_negociable_etat": {
+    "date_observation": "2026-11-30",
+    "encours_euros": 2915327810833,
+    "source": "https://www.aft.gouv.fr/fr",
+    "definition": "Encours négociable de l’État. Indicateur distinct, à ne pas ajouter à la dette Maastricht."
+  },
+  "comptes_apu_2025": {
+    "source": "https://www.insee.fr/fr/statistiques/8997691",
+    "ensemble_consolide": {"recettes": 1561700, "depenses": 1714200, "interets": 64700, "impots_cotisations": 1374100, "solde": -152500},
+    "secteurs_non_additifs": {
+      "apuc": {"recettes": 550800, "depenses": 681100, "interets": 53300, "impots_cotisations": 458000, "solde": -130300},
+      "apul": {"recettes": 319900, "depenses": 335500, "interets": 6000, "impots_cotisations": 181600, "solde": -15600},
+      "asso": {"recettes": 796600, "depenses": 803300, "interets": 5600, "impots_cotisations": 740600, "solde": -6700}
+    },
+    "note": "La somme brute des recettes/dépenses des trois sous-secteurs double compte des transferts internes. Les vintages sont conservés sans recalage silencieux."
+  },
+  "depenses_par_fonction_2025": {
+    "source": "https://www.insee.fr/fr/statistiques/9164148",
+    "total_publie": 1714100,
+    "fonctions": {"services_generaux": 188000, "defense": 56700, "ordre_securite": 53100, "affaires_economiques": 168800, "environnement": 29400, "logement_equipements": 42400, "sante": 267600, "loisirs_culture_culte": 43600, "enseignement": 149600, "protection_sociale": 715000},
+    "note": "Ventilation COFOG publiée en décembre. Ce total propre à la source diffère de 100 M€ du compte utilisé pour les flux consolidés."
+  },
+  "budget_etat_2026": {
+    "source_index": "https://www.budget.gouv.fr/documentation/situation-mensuelle-budget-letat/smb-2026",
+    "definition": ["mois", "recettes_budget_general_hors_fonds_de_concours_cumulees", "depenses_budget_general_nettes_cumulees", "solde_general_etat_cumule", "source_pdf"],
+    "cumul": [
+      ["2026-01", 36149, 33714, -9724, "https://www.budget.gouv.fr/documentation/file-download/32267"],
+      ["2026-02", 51720, 65007, -32115, "https://www.budget.gouv.fr/documentation/file-download/32374"],
+      ["2026-03", 85800, 101233, -42865, "https://www.budget.gouv.fr/documentation/file-download/33304"],
+      ["2026-04", 112420, 145584, -69602, "https://www.budget.gouv.fr/documentation/file-download/33330"],
+      ["2026-05", 147344, 195033, -93309, "https://www.budget.gouv.fr/documentation/file-download/33354"],
+      ["2026-06", 184553, 240538, -106773, "https://www.budget.gouv.fr/documentation/file-download/33411"],
+      ["2026-07", 201195, 284241, -145909, "https://www.budget.gouv.fr/documentation/file-download/33429"],
+      ["2026-08", 224863, 313365, -159604, "https://www.budget.gouv.fr/documentation/file-download/34366"],
+      ["2026-09", 269998, 348194, -159173, "https://www.budget.gouv.fr/documentation/file-download/34541"],
+      ["2026-10", 311475, 383853, -134172, "https://www.budget.gouv.fr/documentation/file-download/34607"]
+    ],
+    "octobre_fiscal_cumul": {"total_net": 285189, "impot_revenu": 69815, "impot_societes": 42138},
+    "note": "Le solde général inclut des éléments hors écart recettes-dépenses du budget général. Aucune valeur d’exécution pour novembre ou décembre n’est inventée."
+  }
+}
