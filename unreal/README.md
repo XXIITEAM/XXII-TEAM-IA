@@ -14,4 +14,6 @@ La rue montée sur le poste de développement comprend la maison normande, le ca
 2. Dans l’éditeur, exécuter `Content/Python/import_art.py`. Vérifier les imports dans `/Game/Civilisation/Port` et le compte rendu `Saved/CivilisationImport.json`.
 3. Exécuter `Content/Python/build_rue.py`, puis `Content/Python/qualify_rue.py` sur la carte `/Game/RuePilote`. Conserver les changements locaux existants et vérifier le rendu avant de sauvegarder.
 
-Les clips de marche sont importés ; leur lecture sur un trajet n’est pas validée par la seule présence des fichiers. Une promenade de démonstration relève du rendu et ne représente pas une décision des IA. Le journal de civilisation reste une source distincte en lecture seule. Ce port ne modifie ni `main`, ni la branche France, ni le Site.
+## Jouer la rencontre dans l’éditeur
+
+Sur la carte `RuePilote`, exécuter une fois `Content/Python/build_encounter.py` pour créer `/Game/Civilisation/RuePilote_Trajets` si elle n’existe pas. Ouvrir cette séquence dans Sequencer, activer le verrouillage de la caméra de la séquence si nécessaire, puis lire depuis le début. Camille et Léonie se rejoignent sur le même trottoir, s’arrêtent face à face et échangent quatre répliques sous-titrées. Lecture vérifiée dans Unreal 5.9 ; pas de doublage ni de synchronisation des lèvres. Cette scène est une démonstration écrite, pas une décision des IA. Le journal de civilisation reste une source distincte en lecture seule. Ce port ne modifie ni `main`, ni la branche France, ni le Site.
