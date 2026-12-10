@@ -1,11 +1,79 @@
 {
   "version": 1,
-  "map": "/Game/VilleJeannette",
+  "map": "/Game/VilleJeannetteV2",
   "unit": "centimeter",
   "plots": [
-    {"id": "home-jardins-2", "center": [-7250, -15800, 0], "size": [1400, 1350], "access": "north"},
-    {"id": "lot-jardins-03", "center": [-9250, -15800, 0], "size": [1400, 1350], "access": "north"},
-    {"id": "lot-jardins-04", "center": [-11250, -15800, 0], "size": [1400, 1350], "access": "north"},
-    {"id": "lot-jardins-05", "center": [-9250, -13800, 0], "size": [1400, 1350], "access": "south"}
+    {
+      "id": "home-jardins-2",
+      "center": [
+        -7250,
+        -15800,
+        0
+      ],
+      "size": [
+        1400,
+        1350
+      ],
+      "access": "north",
+      "entrance": [
+        -7250,
+        -15125,
+        0
+      ]
+    },
+    {
+      "id": "lot-jardins-03",
+      "center": [
+        -9250,
+        -15800,
+        0
+      ],
+      "size": [
+        1400,
+        1350
+      ],
+      "access": "north",
+      "entrance": [
+        -9250,
+        -15125,
+        0
+      ]
+    },
+    {
+      "id": "lot-jardins-04",
+      "center": [
+        -11250,
+        -15800,
+        0
+      ],
+      "size": [
+        1400,
+        1350
+      ],
+      "access": "north",
+      "entrance": [
+        -11250,
+        -15125,
+        0
+      ]
+    },
+    {
+      "id": "lot-jardins-05",
+      "center": [
+        -9250,
+        -13800,
+        0
+      ],
+      "size": [
+        1400,
+        1350
+      ],
+      "access": "south",
+      "entrance": [
+        -9250,
+        -14475,
+        0
+      ]
+    }
   ]
 }
