@@ -44,8 +44,17 @@ def build():
     previous = [a for a in actors.get_all_level_actors() if TAG in a.tags]
     if previous:
         raise RuntimeError("Façades déjà présentes ; édition locale préservée.")
-    originals = [a for a in actors.get_all_level_actors()
-                 if a.get_actor_label() in {"Maison normande", "Café normand"}]
+    def is_legacy_house(actor):
+        if not isinstance(actor, unreal.StaticMeshActor):
+            return False
+        mesh = actor.get_editor_property("static_mesh_component").get_editor_property("static_mesh")
+        if not mesh:
+            return False
+        path = mesh.get_path_name()
+        return any(path.startswith("/Game/Civilisation/Port/" + folder + "/")
+                   for folder in ("MaisonNormande", "CafeNormand"))
+
+    originals = [a for a in actors.get_all_level_actors() if is_legacy_house(a)]
     cube = files.load_asset("/Engine/BasicShapes/Cube.Cube")
     if not cube:
         raise RuntimeError("Forme de base Unreal indisponible.")
