@@ -5,7 +5,7 @@ LEVEL = "/Game/Civilisation/Maps/RuePilote"
 PORT = "/Game/Civilisation/Port"
 
 def run():
-    if unreal.SystemLibrary.get_project_name() != "CivJeannette":
+    if unreal.Paths.get_base_filename(unreal.Paths.get_project_file_path(), True) != "CivJeannette":
         raise RuntimeError("Projet incorrect ; aucune scène modifiée.")
     files = unreal.get_editor_subsystem(unreal.EditorAssetSubsystem)
     lev = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
@@ -106,7 +106,6 @@ def run():
     place(models["leonie"], "Léonie", (320,-355,7), 166, -90, models["marche_leonie"])
     sun = spawn(unreal.DirectionalLight, "Soleil de la rue", (-600,-400,1100),unreal.Rotator(pitch=-45,yaw=35))
     sky = spawn(unreal.SkyLight, "Lumière ambiante", (0,0,500))
-    sky.get_editor_property("light_component").set_editor_property("real_time_capture", True)
     camera = spawn(unreal.CameraActor, "Caméra isométrique", (loc.x,loc.y,loc.z), look)
     lens = camera.get_editor_property("camera_component")
     lens.set_editor_property("projection_mode", unreal.CameraProjectionMode.ORTHOGRAPHIC)
