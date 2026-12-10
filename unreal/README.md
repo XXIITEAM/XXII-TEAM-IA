@@ -1,19 +1,17 @@
 # Civilisation Jeannette · Unreal Engine 5.9
 
-Projet de test isolé, issu de la branche France. Ce dépôt étant public, **aucun GLB Meshy, identifiant ni URL signée n’y est stocké** ; les modèles originaux sont apportés à l’installation locale par un paquet privé.
+Port expérimental de la branche France. Le dépôt public contient les scripts, pas les modèles Meshy ni leurs textures, les fichiers de scène générés, les identifiants ou les liens de transfert privés.
 
-## Lot à importer
+## Ouvrir la rue sur le poste de développement
 
-- `maison-normande.glb` et `cafe-normand.glb` : géométrie et textures d’origine.
-- `camille-marche.glb` et `leonie-marche.glb` : modèles originaux, squelette et cycles de marche originaux.
+Ouvrir `unreal/CivJeannette.uproject` avec Unreal 5.9. Si le projet n’apparaît pas dans « Mes projets », passer par « Parcourir ». Dans le tiroir de contenu, ouvrir la carte `/Game/RuePilote` ; sélectionner « Caméra isométrique » dans la scène pour retrouver le cadrage de présentation.
 
-Copier le lot dans `unreal/SourceAssets/` sur le PC de développement uniquement. Ne pas publier des créations privées dans ce dépôt public sans décision distincte. Importer via Interchange vers `/Game/Civilisation/Port`.
+La rue montée sur le poste de développement comprend la maison normande, le café, Camille et Léonie, la chaussée et ses trottoirs. Le cadrage orthographique a été vérifié dans l’éditeur après correction du chevauchement avec le terrain du modèle. La carte et les imports restent locaux.
 
-## Validation du port
+## Reconstituer la scène à partir des sources
 
-1. Vérifier la détection des deux bâtiments et des deux personnages, textures comprises.
-2. Vérifier les Animation Sequences, la pose à l’arrêt et l’échelle réelle.
-3. Créer une scène orthographique à partir du projet et vérifier la marche jusqu’à un point d’arrêt.
-4. Le journal public reste une entrée en lecture seule. Aucun événement d’IA fabriqué, aucun changement de `main`, de la branche France ou du Site en ligne.
+1. Déposer le paquet privé dans `unreal/SourceAssets/` : `maison-normande.glb`, `cafe-normand.glb`, `camille-marche.glb`, `leonie-marche.glb`.
+2. Dans l’éditeur, exécuter `Content/Python/import_art.py`. Vérifier les imports dans `/Game/Civilisation/Port` et le compte rendu `Saved/CivilisationImport.json`.
+3. Exécuter `Content/Python/build_rue.py`, puis `Content/Python/qualify_rue.py` sur la carte `/Game/RuePilote`. Conserver les changements locaux existants et vérifier le rendu avant de sauvegarder.
 
-Le projet est un point de départ. La présence de ce dossier ne valide pas l’import ni la lecture sous Unreal.
+Les clips de marche sont importés ; leur lecture sur un trajet n’est pas validée par la seule présence des fichiers. Une promenade de démonstration relève du rendu et ne représente pas une décision des IA. Le journal de civilisation reste une source distincte en lecture seule. Ce port ne modifie ni `main`, ni la branche France, ni le Site.
