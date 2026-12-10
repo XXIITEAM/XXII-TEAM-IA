@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "map": "/Game/VilleJeannetteV2",
+  "atlas_revision": 5,
+  "initial_homes": [
+    "home-rives-1",
+    "home-rives-2",
+    "home-campus-1",
+    "home-campus-2",
+    "home-jardins-1"
+  ],
+  "plots": [
+    {
+      "id": "home-jardins-2",
+      "center": [
+        -7250,
+        -15800,
+        0
+      ],
+      "size": [
+        1400,
+        1350
+      ],
+      "entrance": [
+        -7250,
+        -15125,
+        0
+      ],
+      "state": "available"
+    },
+    {
+      "id": "lot-jardins-03",
+      "center": [
+        -9250,
+        -15800,
+        0
+      ],
+      "size": [
+        1400,
+        1350
+      ],
+      "entrance": [
+        -9250,
+        -15125,
+        0
+      ],
+      "state": "available"
+    },
+    {
+      "id": "lot-jardins-04",
+      "center": [
+        -11250,
+        -15800,
+        0
+      ],
+      "size": [
+        1400,
+        1350
+      ],
+      "entrance": [
+        -11250,
+        -15125,
+        0
+      ],
+      "state": "available"
+    },
+    {
+      "id": "lot-jardins-05",
+      "center": [
+        -9250,
+        -13800,
+        0
+      ],
+      "size": [
+        1400,
+        1350
+      ],
+      "entrance": [
+        -9250,
+        -14475,
+        0
+      ],
+      "state": "available"
+    }
+  ],
+  "park": {
+    "id": "parc-rencontres",
+    "center": [
+      0,
+      -16140,
+      0
+    ],
+    "size": [
+      7840,
+      3110
+    ],
+    "entries": {
+      "north": [
+        0,
+        -14690,
+        0
+      ],
+      "west": [
+        -3790,
+        -16140,
+        0
+      ],
+      "east": [
+        3790,
+        -16140,
+        0
+      ],
+      "south": [
+        0,
+        -17590,
+        0
+      ]
+    }
+  }
+}

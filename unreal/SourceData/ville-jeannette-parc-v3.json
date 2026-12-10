@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "map": "/Game/VilleJeannetteV3",
+  "park": {
+    "center": [
+      0,
+      -15600,
+      0
+    ],
+    "size": [
+      6800,
+      2700
+    ],
+    "gates": {
+      "north": [
+        0,
+        -14250
+      ],
+      "west": [
+        -3400,
+        -15600
+      ],
+      "east": [
+        3400,
+        -15600
+      ],
+      "south": [
+        0,
+        -16950
+      ]
+    }
+  },
+  "houses": [
+    {
+      "id": "home-rives-1",
+      "center": [
+        -4600,
+        -14820
+      ]
+    },
+    {
+      "id": "home-rives-2",
+      "center": [
+        -4600,
+        -16510
+      ]
+    },
+    {
+      "id": "home-campus-1",
+      "center": [
+        4700,
+        -15520
+      ]
+    },
+    {
+      "id": "home-campus-2",
+      "center": [
+        -1750,
+        -18000
+      ]
+    },
+    {
+      "id": "home-jardins-1",
+      "center": [
+        1750,
+        -18000
+      ]
+    }
+  ]
+}
