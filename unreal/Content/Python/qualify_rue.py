@@ -52,6 +52,8 @@ def run():
             comp.override_animation_data(clip, True, False, 0.0, 1.0)
             comp.set_position(0.0, False)
         camera = by_label["Caméra isométrique"]
+        camera.modify()
+        camera.get_editor_property("camera_component").set_editor_property("ortho_width", 2920.0)
         levels.pilot_level_actor(camera)
         if not levels.save_current_level():
             raise RuntimeError("Corrigé mais non enregistré ; vérifier l'éditeur.")
