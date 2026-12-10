@@ -5,13 +5,13 @@ from math import hypot, isfinite
 PALETTE={"district_paving":(.43,.391,.323)}
 PARK_GATES={"north":(0,1350),"east":(3400,0),"south":(0,-1350),"west":(-3400,0)}
 
-def build_plan(park=(0,-15600)):
+def build_plan(park=(0,-15600), east_walk_x=3950):
     """Moving the park moves its four gate joints, not the existing streets."""
     x,y=park
     fixed={"street-west":(-6100,-11680),"crossing-north":(0,-11680),
            "west-approach":(-6100,-15600),"southwest":(-6100,-17300),
-           "south-crossing":(0,-17300),"southeast":(5480,-17300),
-           "east-approach":(5480,-15600)}
+           "south-crossing":(0,-17300),"southeast":(east_walk_x,-17300),
+           "east-approach":(east_walk_x,-15600)}
     gates={name:(x+offset[0], y+offset[1]) for name,offset in PARK_GATES.items()}
     for name,p in {**fixed,**gates}.items():
         if len(p)!=2 or not all(isfinite(q) for q in p):
@@ -80,8 +80,8 @@ def united_rectangles(rects):
         out.extend((a,lo,b,ys[-1]) for (a,b),lo in active.items())
     return out
 
-def build_park_linkways(box,park=(0,-15600),surface_z=8):
-    plan=build_plan(park)
+def build_park_linkways(box,park=(0,-15600),surface_z=8,east_walk_x=3950):
+    plan=build_plan(park,east_walk_x)
     for i,(x0,y0,x1,y1) in enumerate(plan["rectangles"],1):
         box(f"Trottoir lié {i:02}",((x0+x1)/2,(y0+y1)/2,surface_z-5),
             (x1-x0,y1-y0,10),"district_paving",collision=True)
