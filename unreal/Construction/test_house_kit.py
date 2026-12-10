@@ -29,6 +29,16 @@ class KitTest(unittest.TestCase):
         p["parts"].append(deepcopy(wall))
         with self.assertRaises(ValueError): validate(p,(1200,1100))
 
+    def test_porches_and_door_sizes(self):
+        for kind in ("small-door-wall","wide-door-wall"):
+            p=starter("jardin")
+            door=next(r for r in p["parts"] if r["kind"]=="door-wall")
+            door["kind"]=kind
+            p["parts"].append(dict(door,kind="entry-porch"))
+            validate(p,(1200,1100))
+            p["parts"][-1]["cell"]=[0,0,0]
+            with self.assertRaises(ValueError): validate(p,(1200,1100))
+
     def test_no_floating_storey(self):
         p=starter("bourg")
         p["parts"].append(dict(kind="floor",cell=[0,0,3],turn="S"))

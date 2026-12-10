@@ -7,8 +7,10 @@ STOREY_CM = 285
 KINDS = {
  "solid-wall": "edge", "window-wall": "edge", "door-wall": "edge",
  "flat-roof":"roof", "pitched-roof":"roof", "rain-gutter":"edge",
+ "small-door-wall":"edge", "wide-door-wall":"edge", "entry-porch":"edge",
  "downspout":"point", "floor":"cell"
 }
+DOOR_TYPES = {"door-wall", "small-door-wall", "wide-door-wall"}
 STYLES = ("longere", "bourg", "jardin", "artisans", "terrasse")
 ORIENTATIONS = ("N","E","S","W")
 
@@ -48,7 +50,7 @@ def validate(blueprint,plot_size_cm):
             s=floor if k=="floor" else roof
             require(xyz not in s,"Pièces superposées sur la même case.")
             s.add(xyz)
-        elif k in {"solid-wall","window-wall","door-wall"}:
+        elif k in {"solid-wall","window-wall"} | DOOR_TYPES:
             slot=edge((*xyz,t))
             require(slot not in walls,"Deux murs sur la même jonction.")
             walls[slot]=k
@@ -62,17 +64,21 @@ def validate(blueprint,plot_size_cm):
     require(all(any(c in floor for c in occupied_cells(s)) for s in walls),"Mur sans sol adjacent.")
     ground={c for c in floor if c[2]==0}
     entries=set()
+    door_edges=set()
     for slot,k in walls.items():
         a,b=occupied_cells(slot)
-        if k=="door-wall" and slot[2]==0 and ((a in ground)!=(b in ground)):
+        if k in DOOR_TYPES and slot[2]==0 and ((a in ground)!=(b in ground)):
+            door_edges.add(slot)
             entries.add(a if a in ground else b)
     require(entries,"Aucune porte extérieure au rez-de-chaussée.")
+    require(all(edge(slot[:4]) in door_edges for slot in accents if slot[-1]=="entry-porch"),
+            "Le porche doit se trouver devant une porte extérieure.")
     seen=set(entries);q=deque(entries)
     while q:
         x,y,z=q.popleft()
         for i,j,side in ((x+1,y,"E"),(x-1,y,"W"),(x,y+1,"N"),(x,y-1,"S")):
             n=(i,j,z)
-            if n in ground and n not in seen and walls.get(edge((x,y,z,side))) in (None,"door-wall"):
+            if n in ground and n not in seen and walls.get(edge((x,y,z,side))) in ({None} | DOOR_TYPES):
                 seen.add(n);q.append(n)
     require(seen==ground,"Zone du rez-de-chaussée isolée des portes.")
     return {"pieces":len(parts),"counts":dict(histogram),"entrances":len(entries),
