@@ -1,7 +1,7 @@
 """Build the first CivJeannette block after the pinned GLB imports."""
 import unreal
 
-LEVEL = "/Game/Civilisation/Maps/RuePilote"
+LEVEL = "/Game/RuePilote"
 PORT = "/Game/Civilisation/Port"
 
 def run():
