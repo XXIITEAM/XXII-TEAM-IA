@@ -20,6 +20,9 @@ CREATE TABLE IF NOT EXISTS transactions (
     kind TEXT NOT NULL CHECK(kind IN ('hold','pay','refund')),
     account TEXT NOT NULL REFERENCES accounts(id), amount INTEGER NOT NULL CHECK(amount > 0),
     PRIMARY KEY (commission,kind));
+CREATE TABLE IF NOT EXISTS reviews (
+    commission TEXT PRIMARY KEY REFERENCES commissions(id),
+    score INTEGER NOT NULL CHECK(score BETWEEN 1 AND 5));
 """
 KEY = re.compile(r"[a-z0-9][a-z0-9_-]{0,62}\Z")
 LIMIT = 1_000_000_000
@@ -135,6 +138,16 @@ class TownEconomy:
             if job["lot"] is not None:
                 self.db.execute("UPDATE lots SET state='open',owner=NULL WHERE id=? AND state='reserved'",(job["lot"],))
             self.db.execute("UPDATE commissions SET state='cancelled' WHERE id=?",(cid,))
+
+    def review(self, sponsor, cid, score):
+        """One optional rating of the settled deliverable, never of the resident."""
+        if type(score) is not int or not 1 <= score <= 5:
+            raise ValueError("Note fictive de 1 à 5 attendue.")
+        with self.atomic():
+            job=self.contract(cid)
+            if job["sponsor"]!=sponsor or job["state"]!="settled":
+                raise ValueError("Seul le commanditaire note ce livrable après validation.")
+            self.db.execute("INSERT INTO reviews VALUES (?,?)",(cid,score))
 
     def circulating_and_reserved(self):
         balance=self.db.execute("SELECT coalesce(sum(balance),0) FROM accounts").fetchone()[0]

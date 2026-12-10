@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "map": "/Game/VilleJeannette",
+  "unit": "centimeter",
+  "plots": [
+    {"id": "home-jardins-2", "center": [-7250, -15800, 0], "size": [1400, 1350], "access": "north"},
+    {"id": "lot-jardins-03", "center": [-9250, -15800, 0], "size": [1400, 1350], "access": "north"},
+    {"id": "lot-jardins-04", "center": [-11250, -15800, 0], "size": [1400, 1350], "access": "north"},
+    {"id": "lot-jardins-05", "center": [-9250, -13800, 0], "size": [1400, 1350], "access": "south"}
+  ]
+}

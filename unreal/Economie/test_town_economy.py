@@ -36,6 +36,16 @@ class EconomyTest(unittest.TestCase):
         self.assertEqual(self.e.account("human")["balance"],100)
         self.assertEqual(self.e.scenery_snapshot(),[{"id":"lot-01","state":"open"}])
 
+    def test_optional_review_of_deliverable(self):
+        self.e.commission("human","site-1",15)
+        self.e.claim("tailor","site-1")
+        self.e.submit("tailor","site-1","fixture-1")
+        with self.assertRaises(ValueError): self.e.review("human","site-1",4)
+        self.e.approve("human","site-1")
+        with self.assertRaises(ValueError): self.e.review("tailor","site-1",4)
+        self.e.review("human","site-1",4)
+        self.assertEqual(self.e.account("tailor")["balance"],15)
+
     def test_persistent_and_claim_once(self):
         with TemporaryDirectory() as d:
             filename=d+"/game.sqlite"
