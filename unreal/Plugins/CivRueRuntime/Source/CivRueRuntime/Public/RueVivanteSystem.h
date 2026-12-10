@@ -6,6 +6,7 @@
 class ASkeletalMeshActor;
 class UAnimationAsset;
 class ACameraActor;
+class AActor;
 UCLASS()
 class CIVRUERUNTIME_API URueVivanteSystem : public UTickableWorldSubsystem {
     GENERATED_BODY()
@@ -15,6 +16,25 @@ public:
     TStatId GetStatId() const override;
     void Deinitialize() override;
 private:
+    enum class Phase : uint8 { Outdoors, ApproachIn, WaitDoorIn, Entering, Indoors, IndoorMove, ApproachOut, WaitDoorOut, Leaving };
+    struct DoorPiece {
+        TWeakObjectPtr<AActor> Actor;
+        FTransform Closed;
+    };
+    struct CutPiece {
+        TWeakObjectPtr<AActor> Actor;
+        bool bOriginallyHidden = false;
+    };
+    struct House {
+        TArray<DoorPiece> DoorPieces;
+        TArray<CutPiece> CutPieces;
+        FVector Hinge=FVector::ZeroVector;
+        FVector DoorCenter=FVector::ZeroVector;
+        double CutAfter=-1, CutUntil=-1;
+        float Openness=0;
+        bool bWantOpen=false;
+        bool Ready() const { return DoorPieces.Num()>0; }
+    };
     struct Resident {
         FString Name;
         TWeakObjectPtr<ASkeletalMeshActor> Actor;
@@ -22,6 +42,8 @@ private:
         FRandomStream Mind;
         FVector Home = FVector::ZeroVector;
         FVector Box = FVector::ZeroVector;
+        Phase Access=Phase::Outdoors;
+        int32 Index=INDEX_NONE, IndoorChoices=0;
         TArray<FVector> Path;
         FString Goal;
         double NextChoice = 0, NextOffer = 0, HoldUntil = 0;
@@ -29,6 +51,8 @@ private:
         bool bWalking = false;
     };
     Resident Pair[2];
+    House Houses[2];
+    int32 CurrentCut=INDEX_NONE;
     TWeakObjectPtr<ACameraActor> Camera;
     FString Trace;
     int32 OfferedBy = INDEX_NONE;
@@ -41,6 +65,12 @@ private:
     void Step(Resident& R, float Dt);
     void SetMoving(Resident& R, bool bMove);
     void Face(Resident& R, const FVector& Target);
+    void FindHouses();
+    void TickHouses(float Dt);
+    void OnPathEnd(Resident& R);
+    void TickAccess(Resident& R);
+    void CloseDoor(House& H);
+    void ToggleCut(int32 Index, bool bActive);
     void Change(const FString& Kind, const Resident* R = nullptr, const FString& Detail = FString(), const Resident* Other = nullptr);
     void Social();
 };

@@ -9,6 +9,7 @@
 #include "EngineUtils.h"
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/Pawn.h"
+#include "Components/SceneComponent.h"
 #include "HAL/FileManager.h"
 #include "Kismet/GameplayStatics.h"
 #include "Misc/FileHelper.h"
@@ -31,6 +32,7 @@ TStatId URueVivanteSystem::GetStatId() const {
 }
 
 void URueVivanteSystem::Deinitialize() {
+    if(CurrentCut!=INDEX_NONE) ToggleCut(CurrentCut,false);
     if (bReady) Change(TEXT("session_end"));
     Super::Deinitialize();
 }
@@ -86,6 +88,7 @@ bool URueVivanteSystem::FindCast() {
     const float HomeX[2]{-525.f,490.f}, BoxX[2]{-480.f,445.f};
     for (int32 I=0; I<2; ++I) {
         auto& R=Pair[I];
+        R.Index=I;
         R.Name=I==0 ? TEXT("Camille"):TEXT("Léonie");
         R.Actor=Cast[I];
         R.Walk=Cast[I]->GetSkeletalMeshComponent()->AnimationData.AnimToPlay;
@@ -100,6 +103,7 @@ bool URueVivanteSystem::FindCast() {
         Cast[I]->SetActorLocation(FVector(HomeX[I], R.Lane, Z),false);
     }
     Change(TEXT("session_start"), nullptr, FString::Printf(TEXT("map=RueVivante seed=%d; local rules, no external activity"),Seed));
+    FindHouses();
     return true;
 }
 
@@ -122,6 +126,32 @@ void URueVivanteSystem::SetMoving(Resident& R, bool bMove) {
 void URueVivanteSystem::Think(Resident& R) {
     if (!R.Actor.IsValid()) return;
     const FVector P=R.Actor->GetActorLocation();
+    auto& H=Houses[R.Index];
+    if(R.Access==Phase::Indoors) {
+        if(CurrentTime < R.NextChoice || !H.Ready()) return;
+        const int32 Pick=R.IndoorChoices==0 ? R.Mind.RandRange(0,2) : R.Mind.RandRange(0,4);
+        ++R.IndoorChoices;
+        if(Pick>=3) {
+            R.Goal=TEXT("sortie_maison");
+            R.Access=Phase::ApproachOut;
+            R.Path={FVector(H.DoorCenter.X,H.DoorCenter.Y+58.0,P.Z)};
+            Change(TEXT("exit_chosen"), &R, TEXT("decides to go outside"));
+        } else if(Pick==0) {
+            R.NextChoice=CurrentTime+R.Mind.FRandRange(1.7f,3.8f);
+            Change(TEXT("indoor_activity_chosen"),&R,TEXT("reste dans le salon"));
+            if(GEngine) GEngine->AddOnScreenDebugMessage(420+R.Index,1.8f,FColor::Cyan,R.Name+TEXT(" se repose au salon."));
+        } else {
+            R.Goal=Pick==1?TEXT("coin_salon"):TEXT("coin_repas");
+            const double TargetX=H.DoorCenter.X+(Pick==1?-45.:45.);
+            const double TargetY=Pick==1?526.:550.;
+            R.Path={FVector(TargetX,TargetY,P.Z)};
+            R.Access=Phase::IndoorMove;
+            Change(TEXT("indoor_activity_chosen"),&R,R.Goal);
+            if(GEngine) GEngine->AddOnScreenDebugMessage(420+R.Index,1.8f,FColor::Cyan,R.Name+(Pick==1?TEXT(" rejoint le salon."):TEXT(" fait un tour vers la table.")));
+        }
+        return;
+    }
+    if(R.Access!=Phase::Outdoors) return;
     const float Choice=R.Mind.FRand();
     FVector Target;
     if (Choice<.28f && FVector::DistSquared2D(P,R.Box)>900.0) {
@@ -130,6 +160,7 @@ void URueVivanteSystem::Think(Resident& R) {
     } else if (Choice<.54f && FVector::DistSquared2D(P,R.Home)>900.0) {
         R.Goal=TEXT("retour_maison");
         Target=R.Home;
+        if(H.Ready()) R.Access=Phase::ApproachIn;
     } else {
         R.Goal=TEXT("promenade");
         const float Waypoints[6]{-950.f,-670.f,-215.f,235.f,665.f,950.f};
@@ -148,6 +179,7 @@ void URueVivanteSystem::Think(Resident& R) {
 
 void URueVivanteSystem::Step(Resident& R, float Dt) {
     if (!R.Actor.IsValid() || CurrentTime < R.HoldUntil) { SetMoving(R,false); return; }
+    TickAccess(R);
     if (R.Path.IsEmpty() && CurrentTime>=R.NextChoice) Think(R);
     if (R.Path.IsEmpty()) { SetMoving(R,false); return; }
     const FVector P=R.Actor->GetActorLocation(), Target=R.Path[0];
@@ -156,12 +188,7 @@ void URueVivanteSystem::Step(Resident& R, float Dt) {
     if (Range<=Budget || Range<1.) {
         R.Actor->SetActorLocation(Target,false);
         R.Path.RemoveAt(0);
-        if(R.Path.IsEmpty()) {
-            R.NextChoice=CurrentTime+R.Mind.FRandRange(1.0f,2.9f);
-            SetMoving(R,false);
-            Change(TEXT("arrived"), &R, R.Goal);
-            if(R.Goal==TEXT("boite_aux_lettres")) Change(TEXT("local_mailbox_checked"), &R, TEXT("prop checked; no connected mailbox"));
-        }
+        if(R.Path.IsEmpty()) OnPathEnd(R);
     } else {
         Face(R,Target);
         SetMoving(R,true);
@@ -172,7 +199,8 @@ void URueVivanteSystem::Step(Resident& R, float Dt) {
 void URueVivanteSystem::Social() {
     auto& A=Pair[0]; auto& B=Pair[1];
     if(!A.Actor.IsValid() || !B.Actor.IsValid()) return;
-    const bool bClose=FVector::DistSquared2D(A.Actor->GetActorLocation(),B.Actor->GetActorLocation())<195.*195.;
+    const bool bOut=(A.Access==Phase::Outdoors && B.Access==Phase::Outdoors);
+    const bool bClose=bOut && FVector::DistSquared2D(A.Actor->GetActorLocation(),B.Actor->GetActorLocation())<195.*195.;
     if(OfferedBy!=INDEX_NONE) {
         if(CurrentTime<AnswerAt) return;
         auto& From=Pair[OfferedBy]; auto& To=Pair[1-OfferedBy];
@@ -226,7 +254,6 @@ void URueVivanteSystem::Tick(float Dt) {
     if(!bViewReady && CurrentTime>.6) {
         if(APlayerController* PC=UGameplayStatics::GetPlayerController(W,0)) {
             PC->SetViewTarget(Camera.Get());
-            // A spectator view: hide only the demo's default local pawn.
             if(APawn* Pawn=PC->GetPawn()) {
                 Pawn->SetActorHiddenInGame(true);
                 Pawn->SetActorEnableCollision(false);
@@ -238,6 +265,148 @@ void URueVivanteSystem::Tick(float Dt) {
             if(GEngine) GEngine->AddOnScreenDebugMessage(410,4.f,FColor::Cyan,TEXT("Rue vivante — décisions locales, démonstration"));
         }
     }
+    const float StepTime=FMath::Min(Dt,.1f);
+    TickHouses(StepTime);
     Social();
-    for(auto& R:Pair) Step(R,FMath::Min(Dt,.1f));
+    for(auto& R:Pair) Step(R,StepTime);
+}
+
+
+void URueVivanteSystem::FindHouses() {
+    UWorld* W=GetWorld();
+    if(!W) return;
+    for(TActorIterator<AActor> It(W); It; ++It) {
+        auto* A=*It;
+        const int32 I=A->ActorHasTag(FName(TEXT("CIV_HOME_CAMILLE"))) ? 0
+            : A->ActorHasTag(FName(TEXT("CIV_HOME_LEONIE"))) ? 1 : INDEX_NONE;
+        if(I==INDEX_NONE) continue;
+        auto& H=Houses[I];
+        const bool bDoor=A->ActorHasTag(FName(TEXT("CIV_HOME_DOOR")));
+        const bool bHandle=A->ActorHasTag(FName(TEXT("CIV_HOME_HANDLE")));
+        if(bDoor || bHandle) {
+            if(auto* Root=A->GetRootComponent()) Root->SetMobility(EComponentMobility::Movable);
+            H.DoorPieces.Add({A,A->GetActorTransform()});
+            if(bDoor) {
+                H.DoorCenter=A->GetActorLocation();
+                H.Hinge=H.DoorCenter + FVector(-46.,0.,0.);
+            }
+        }
+        if(A->ActorHasTag(FName(TEXT("CIV_HOME_CUT")))) H.CutPieces.Add({A,A->IsHidden()});
+    }
+    for(int32 I=0; I<2; ++I) {
+        auto& H=Houses[I];
+        auto& R=Pair[I];
+        if(H.Ready() && H.DoorCenter.Y>260. && H.DoorCenter.Y<450.) {
+            const double Z=R.Actor->GetActorLocation().Z;
+            R.Home=FVector(H.DoorCenter.X,H.DoorCenter.Y-62.,Z);
+            R.Box=FVector(H.DoorCenter.X+33.,210.,Z);
+            Change(TEXT("home_ready"),&R,FString::Printf(TEXT("door=(%.0f,%.0f) pieces=%d cutaway=%d"),H.DoorCenter.X,H.DoorCenter.Y,H.DoorPieces.Num(),H.CutPieces.Num()));
+        } else {
+            H.DoorPieces.Reset();
+            Change(TEXT("home_unavailable"),&R,TEXT("no valid tagged doorway; exterior routines remain"));
+        }
+    }
+}
+
+void URueVivanteSystem::ToggleCut(int32 Index, bool bActive) {
+    auto& H=Houses[Index];
+    for(auto& Item:H.CutPieces) if(Item.Actor.IsValid()) {
+        Item.Actor->SetActorHiddenInGame(bActive || Item.bOriginallyHidden);
+    }
+    Change(bActive?TEXT("cutaway_on"):TEXT("cutaway_off"),&Pair[Index],
+        TEXT("visual only; no resident hidden, no collision changes"));
+}
+
+void URueVivanteSystem::TickHouses(float Dt) {
+    for(int32 I=0;I<2;++I) {
+        auto& H=Houses[I];
+        const float Old=H.Openness;
+        H.Openness=FMath::FInterpConstantTo(Old,H.bWantOpen?1.f:0.f,Dt,2.85f);
+        if(Old!=H.Openness) {
+            const float Yaw=87.f*H.Openness;
+            const FQuat Q(FVector::UpVector,FMath::DegreesToRadians(Yaw));
+            for(auto& P:H.DoorPieces) if(P.Actor.IsValid()) {
+                const FVector V=H.Hinge + Q.RotateVector(P.Closed.GetLocation()-H.Hinge);
+                P.Actor->SetActorLocationAndRotation(V,Q*P.Closed.GetRotation(),false,nullptr,ETeleportType::TeleportPhysics);
+            }
+            if(H.Openness>=1.f) Change(TEXT("door_open"),&Pair[I],TEXT("hinged door fully open"));
+            if(H.Openness<=0.f) Change(TEXT("door_closed"),&Pair[I],TEXT("hinged door fully closed"));
+        }
+    }
+    if(CurrentCut!=INDEX_NONE && CurrentTime>=Houses[CurrentCut].CutUntil) {
+        ToggleCut(CurrentCut,false);
+        CurrentCut=INDEX_NONE;
+    }
+    if(CurrentCut!=INDEX_NONE) return;
+    for(int32 I=0;I<2;++I) {
+        auto& H=Houses[I];
+        if(H.CutAfter>=0 && CurrentTime>=H.CutAfter && !H.CutPieces.IsEmpty() && (Pair[I].Access==Phase::Indoors || Pair[I].Access==Phase::IndoorMove)) {
+            H.CutAfter=-1;
+            H.CutUntil=CurrentTime+3.0;
+            CurrentCut=I;
+            ToggleCut(I,true);
+            break;
+        }
+    }
+}
+
+void URueVivanteSystem::CloseDoor(House& H) {
+    H.bWantOpen=false;
+}
+
+void URueVivanteSystem::TickAccess(Resident& R) {
+    if(R.Access!=Phase::WaitDoorIn && R.Access!=Phase::WaitDoorOut) return;
+    auto& H=Houses[R.Index];
+    if(H.Openness<.97f) return;
+    const double Z=R.Actor->GetActorLocation().Z;
+    const double X=H.DoorCenter.X,Y=H.DoorCenter.Y;
+    if(R.Access==Phase::WaitDoorIn) {
+        R.Access=Phase::Entering;
+        R.Path={FVector(X,Y+62.,Z),FVector(X,505.,Z)};
+        Change(TEXT("entry_started"),&R,TEXT("walk through open door"));
+    } else {
+        R.Access=Phase::Leaving;
+        R.Path={FVector(X,Y-56.,Z),FVector(X,R.Lane,Z)};
+        Change(TEXT("exit_started"),&R,TEXT("walk through open door"));
+    }
+}
+
+void URueVivanteSystem::OnPathEnd(Resident& R) {
+    auto& H=Houses[R.Index];
+    SetMoving(R,false);
+    switch(R.Access) {
+        case Phase::ApproachIn:
+            R.Access=Phase::WaitDoorIn;
+            H.bWantOpen=true;
+            Change(TEXT("door_requested"),&R,TEXT("entry; outside threshold"));
+            return;
+        case Phase::Entering:
+            R.Access=Phase::Indoors;
+            R.IndoorChoices=0;
+            R.NextChoice=CurrentTime+R.Mind.FRandRange(1.7f,2.7f);
+            H.CutAfter=CurrentTime+1.25;
+            CloseDoor(H);
+            Change(TEXT("inside_home"),&R,TEXT("resident arrived in living room"));
+            return;
+        case Phase::IndoorMove:
+            R.Access=Phase::Indoors;
+            R.NextChoice=CurrentTime+R.Mind.FRandRange(1.5f,3.8f);
+            Change(TEXT("indoor_activity_arrived"),&R,R.Goal);
+            return;
+        case Phase::ApproachOut:
+            R.Access=Phase::WaitDoorOut;
+            H.bWantOpen=true;
+            Change(TEXT("door_requested"),&R,TEXT("exit; inside threshold"));
+            return;
+        case Phase::Leaving:
+            R.Access=Phase::Outdoors;
+            CloseDoor(H);
+            R.NextChoice=CurrentTime+R.Mind.FRandRange(.6f,2.0f);
+            Change(TEXT("outside_again"),&R,TEXT("resident returned to the sidewalk"));
+            return;
+        default: break;
+    }
+    R.NextChoice=CurrentTime+R.Mind.FRandRange(1.0f,2.9f);
+    Change(TEXT("arrived"),&R,R.Goal);
+    if(R.Goal==TEXT("boite_aux_lettres")) Change(TEXT("local_mailbox_checked"),&R,TEXT("prop checked; no connected mailbox"));
 }

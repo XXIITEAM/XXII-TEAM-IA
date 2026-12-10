@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "districtId": "rue-vivante",
+  "unit": "centimeter",
+  "navigation": "geometry",
+  "residents": [
+    {"id": "resident-001", "displayName": "Camille", "actorTag": "CivRueCamille", "homeId": "home-001"},
+    {"id": "resident-002", "displayName": "Léonie", "actorTag": "CivRueLeonie", "homeId": "home-002"}
+  ],
+  "homes": [
+    {"id": "home-001", "actorTag": "CIV_HOME_CAMILLE", "label": "Longère cauchoise"},
+    {"id": "home-002", "actorTag": "CIV_HOME_LEONIE", "label": "Maison de bourg"}
+  ],
+  "entrances": [
+    {"id": "entry-001", "homeId": "home-001", "doorTag": "CIV_HOME_DOOR", "position": [-480, 372, 0]},
+    {"id": "entry-002", "homeId": "home-002", "doorTag": "CIV_HOME_DOOR", "position": [445, 372, 0]}
+  ],
+  "places": [
+    {"id": "mail-001", "kind": "mailbox", "homeId": "home-001", "scope": "outside", "access": "resident", "position": [-480, 225, 0]},
+    {"id": "mail-002", "kind": "mailbox", "homeId": "home-002", "scope": "outside", "access": "resident", "position": [445, 225, 0]},
+    {"id": "room-001", "kind": "living-room", "homeId": "home-001", "scope": "inside", "access": "resident-or-invited", "position": [-480, 505, 0]},
+    {"id": "room-002", "kind": "living-room", "homeId": "home-002", "scope": "inside", "access": "resident-or-invited", "position": [445, 505, 0]},
+    {"id": "street-001", "kind": "street", "scope": "outside", "access": "public"}
+  ]
+}
