@@ -7,6 +7,10 @@
 #include "Animation/SkeletalMeshActor.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
+#include "NavigationSystem.h"
+#include "NavigationPath.h"
+#include "UnrealClient.h"
+#include "CollisionQueryParams.h"
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/Pawn.h"
 #include "Components/SceneComponent.h"
@@ -123,6 +127,66 @@ void URueVivanteSystem::SetMoving(Resident& R, bool bMove) {
     C->bPauseAnims=!bMove;
 }
 
+bool URueVivanteSystem::PlanNav(Resident& R, const FVector& Target) {
+    auto* W=GetWorld();
+    if(!W || !R.Actor.IsValid()) return false;
+    auto* N=FNavigationSystem::GetCurrent<UNavigationSystemV1>(W);
+    if(!N) return false;
+    const auto P=R.Actor->GetActorLocation();
+    const auto Feet=P-FVector(0,0,R.NavFootOffset);
+    const auto Goal=Target-FVector(0,0,R.NavFootOffset);
+    const FVector Ext(32,32,115);
+    FNavLocation Start, End;
+    if(!N->ProjectPointToNavigation(Feet,Start,Ext) || !N->ProjectPointToNavigation(Goal,End,Ext)) return false;
+    if(!R.bFootOffsetReady) {
+        R.NavFootOffset=P.Z-Start.Location.Z;
+        R.bFootOffsetReady=true;
+    }
+    const auto* Found=UNavigationSystemV1::FindPathToLocationSynchronously(W, Start.Location, End.Location);
+    if(!Found || !Found->IsValid() || Found->IsPartial() || Found->PathPoints.IsEmpty()) return false;
+    TArray<FVector> Planned;
+    for(const FVector& V : Found->PathPoints) {
+        const FVector Point=V+FVector(0,0,R.NavFootOffset);
+        if(Planned.IsEmpty() && FVector::DistSquared(P,Point)<25.) continue;
+        Planned.Add(Point);
+    }
+    if(Planned.IsEmpty()) return false;
+    R.Path=MoveTemp(Planned);
+    Change(TEXT("nav_path"),&R,FString::Printf(TEXT("%s; Recast points=%d goal=(%.1f,%.1f)"),*R.Goal,R.Path.Num(),End.Location.X,End.Location.Y));
+    return true;
+}
+
+bool URueVivanteSystem::TryMoveNav(Resident& R, const FVector& Position) {
+    if(!R.Actor.IsValid()) return false;
+    const auto P=R.Actor->GetActorLocation();
+    const FVector CapsuleLift(0,0,85.-R.NavFootOffset);
+    FCollisionObjectQueryParams Objects;
+    Objects.AddObjectTypesToQuery(ECC_WorldStatic);
+    Objects.AddObjectTypesToQuery(ECC_WorldDynamic);
+    FCollisionQueryParams Query(SCENE_QUERY_STAT(CivRueNavMove),false);
+    for(const auto& Other:Pair) if(Other.Actor.IsValid()) Query.AddIgnoredActor(Other.Actor.Get());
+    FHitResult Hit;
+    if(GetWorld()->SweepSingleByObjectType(Hit,P+CapsuleLift,Position+CapsuleLift,FQuat::Identity,Objects,FCollisionShape::MakeCapsule(18.,74.),Query)) {
+        Change(TEXT("nav_collision_stop"),&R,GetNameSafe(Hit.GetActor()));
+        return false;
+    }
+    R.Actor->SetActorLocation(Position,false);
+    return true;
+}
+
+void URueVivanteSystem::AbortNav(Resident& R) {
+    const auto Old=R.Access;
+    const double Y=R.Actor->GetActorLocation().Y;
+    auto& H=Houses[R.Index];
+    R.Path.Reset();
+    SetMoving(R,false);
+    const bool bIn=(Old==Phase::IndoorMove || Old==Phase::Indoors || Old==Phase::ApproachOut || Old==Phase::WaitDoorOut
+        || ((Old==Phase::Entering || Old==Phase::Leaving) && Y>H.DoorCenter.Y));
+    R.Access=bIn?Phase::Indoors:Phase::Outdoors;
+    CloseDoor(H);
+    R.NextChoice=CurrentTime+1.4;
+}
+
 void URueVivanteSystem::Think(Resident& R) {
     if (!R.Actor.IsValid()) return;
     const FVector P=R.Actor->GetActorLocation();
@@ -134,7 +198,7 @@ void URueVivanteSystem::Think(Resident& R) {
         if(Pick>=3) {
             R.Goal=TEXT("sortie_maison");
             R.Access=Phase::ApproachOut;
-            R.Path={FVector(H.DoorCenter.X,H.DoorCenter.Y+58.0,P.Z)};
+            if(!PlanNav(R,FVector(H.DoorCenter.X,H.DoorCenter.Y+58.0,P.Z))) { AbortNav(R); return; }
             Change(TEXT("exit_chosen"), &R, TEXT("decides to go outside"));
         } else if(Pick==0) {
             R.NextChoice=CurrentTime+R.Mind.FRandRange(1.7f,3.8f);
@@ -144,7 +208,7 @@ void URueVivanteSystem::Think(Resident& R) {
             R.Goal=Pick==1?TEXT("coin_salon"):TEXT("coin_repas");
             const double TargetX=H.DoorCenter.X+(Pick==1?-45.:45.);
             const double TargetY=Pick==1?526.:550.;
-            R.Path={FVector(TargetX,TargetY,P.Z)};
+            if(!PlanNav(R,FVector(TargetX,TargetY,P.Z))) { AbortNav(R); return; }
             R.Access=Phase::IndoorMove;
             Change(TEXT("indoor_activity_chosen"),&R,R.Goal);
             if(GEngine) GEngine->AddOnScreenDebugMessage(420+R.Index,1.8f,FColor::Cyan,R.Name+(Pick==1?TEXT(" rejoint le salon."):TEXT(" fait un tour vers la table.")));
@@ -163,17 +227,22 @@ void URueVivanteSystem::Think(Resident& R) {
         if(H.Ready()) R.Access=Phase::ApproachIn;
     } else {
         R.Goal=TEXT("promenade");
-        const float Waypoints[6]{-950.f,-670.f,-215.f,235.f,665.f,950.f};
-        TArray<float> Far;
-        for(float X:Waypoints) if(FMath::Abs(P.X-X)>210.0) Far.Add(X);
-        if(Far.IsEmpty()) return;
-        Target=FVector(Far[R.Mind.RandRange(0,Far.Num()-1)],R.Lane,P.Z);
+        bool bSelected=false;
+        for(int32 Attempt=0; Attempt<8; ++Attempt) {
+            const float Angle=R.Mind.FRandRange(0.f,2.f*PI), Radius=R.Mind.FRandRange(230.f,780.f);
+            Target=P+FVector(FMath::Cos(Angle)*Radius,FMath::Sin(Angle)*Radius,0.);
+            // Eligibility for the outdoor activity, not intermediate route nodes.
+            if(Target.Y>290. || !PlanNav(R,Target)) continue;
+            bSelected=true;
+            break;
+        }
+        if(!bSelected) { Change(TEXT("nav_destination_unavailable"),&R,R.Goal); AbortNav(R); return; }
     }
-    R.Path.Reset();
-    if(FMath::Abs(P.Y-R.Lane)>6.) R.Path.Add(FVector(P.X,R.Lane,P.Z));
-    if(FMath::Abs(P.X-Target.X)>6.) R.Path.Add(FVector(Target.X,R.Lane,P.Z));
-    if(FMath::Abs(Target.Y-R.Lane)>6.) R.Path.Add(Target);
-    if(R.Path.IsEmpty()) R.Path.Add(Target);
+    if(R.Goal!=TEXT("promenade") && !PlanNav(R,Target)) {
+        Change(TEXT("nav_destination_unavailable"),&R,R.Goal);
+        AbortNav(R);
+        return;
+    }
     Change(TEXT("destination_chosen"), &R, R.Goal+FString::Printf(TEXT(" (%.0f, %.0f)"),Target.X,Target.Y));
 }
 
@@ -184,15 +253,15 @@ void URueVivanteSystem::Step(Resident& R, float Dt) {
     if (R.Path.IsEmpty()) { SetMoving(R,false); return; }
     const FVector P=R.Actor->GetActorLocation(), Target=R.Path[0];
     const FVector D=Target-P;
-    const double Range=D.Size2D(), Budget=R.Speed*Dt;
+    const double Range=D.Size(), Budget=R.Speed*Dt;
     if (Range<=Budget || Range<1.) {
-        R.Actor->SetActorLocation(Target,false);
+        if(!TryMoveNav(R,Target)) { AbortNav(R); return; }
         R.Path.RemoveAt(0);
         if(R.Path.IsEmpty()) OnPathEnd(R);
     } else {
         Face(R,Target);
         SetMoving(R,true);
-        R.Actor->SetActorLocation(P+D*(Budget/Range),false);
+        if(!TryMoveNav(R,P+D*(Budget/Range))) { AbortNav(R); return; }
     }
 }
 
@@ -265,6 +334,15 @@ void URueVivanteSystem::Tick(float Dt) {
             if(GEngine) GEngine->AddOnScreenDebugMessage(410,4.f,FColor::Cyan,TEXT("Rue vivante — décisions locales, démonstration"));
         }
     }
+    if(FParse::Param(FCommandLine::Get(),TEXT("CivRueVisualQA"))) {
+        const double Times[3]{.66,3.8,7.3};
+        if(QAFrame<3 && CurrentTime>=Times[QAFrame]) {
+            ++QAFrame;
+            const FString Dir=FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("Logs"));
+            FScreenshotRequest::RequestScreenshot(
+                FPaths::Combine(Dir,FString::Printf(TEXT("RueNav-QA-%d.png"),QAFrame)),false,false,true);
+        }
+    }
     const float StepTime=FMath::Min(Dt,.1f);
     TickHouses(StepTime);
     Social();
@@ -299,7 +377,7 @@ void URueVivanteSystem::FindHouses() {
         if(H.Ready() && H.DoorCenter.Y>260. && H.DoorCenter.Y<450.) {
             const double Z=R.Actor->GetActorLocation().Z;
             R.Home=FVector(H.DoorCenter.X,H.DoorCenter.Y-62.,Z);
-            R.Box=FVector(H.DoorCenter.X+33.,210.,Z);
+            R.Box=FVector(H.DoorCenter.X+33.,178.,Z);
             Change(TEXT("home_ready"),&R,FString::Printf(TEXT("door=(%.0f,%.0f) pieces=%d cutaway=%d"),H.DoorCenter.X,H.DoorCenter.Y,H.DoorPieces.Num(),H.CutPieces.Num()));
         } else {
             H.DoorPieces.Reset();
@@ -357,18 +435,22 @@ void URueVivanteSystem::CloseDoor(House& H) {
 void URueVivanteSystem::TickAccess(Resident& R) {
     if(R.Access!=Phase::WaitDoorIn && R.Access!=Phase::WaitDoorOut) return;
     auto& H=Houses[R.Index];
-    if(H.Openness<.97f) return;
+    if(H.Openness<.99f || CurrentTime<R.NextPathTry) return;
+    R.NextPathTry=CurrentTime+.16;
     const double Z=R.Actor->GetActorLocation().Z;
-    const double X=H.DoorCenter.X,Y=H.DoorCenter.Y;
-    if(R.Access==Phase::WaitDoorIn) {
-        R.Access=Phase::Entering;
-        R.Path={FVector(X,Y+62.,Z),FVector(X,505.,Z)};
-        Change(TEXT("entry_started"),&R,TEXT("walk through open door"));
-    } else {
-        R.Access=Phase::Leaving;
-        R.Path={FVector(X,Y-56.,Z),FVector(X,R.Lane,Z)};
-        Change(TEXT("exit_started"),&R,TEXT("walk through open door"));
+    const double X=H.DoorCenter.X;
+    const bool bIn=R.Access==Phase::WaitDoorIn;
+    R.Goal=bIn?TEXT("entree_maison"):TEXT("sortie_maison");
+    if(!PlanNav(R,FVector(X,bIn?505.:R.Lane,Z))) {
+        if(CurrentTime>=R.DoorWaitDeadline) {
+            Change(TEXT("nav_door_unavailable"),&R,R.Goal);
+            AbortNav(R);
+        }
+        return;
     }
+    R.Access=bIn?Phase::Entering:Phase::Leaving;
+    Change(bIn?TEXT("entry_started"):TEXT("exit_started"),&R,TEXT("Recast found a route through open door"));
+
 }
 
 void URueVivanteSystem::OnPathEnd(Resident& R) {
@@ -378,6 +460,7 @@ void URueVivanteSystem::OnPathEnd(Resident& R) {
         case Phase::ApproachIn:
             R.Access=Phase::WaitDoorIn;
             H.bWantOpen=true;
+            R.DoorWaitDeadline=CurrentTime+4.0;
             Change(TEXT("door_requested"),&R,TEXT("entry; outside threshold"));
             return;
         case Phase::Entering:
@@ -396,6 +479,7 @@ void URueVivanteSystem::OnPathEnd(Resident& R) {
         case Phase::ApproachOut:
             R.Access=Phase::WaitDoorOut;
             H.bWantOpen=true;
+            R.DoorWaitDeadline=CurrentTime+4.0;
             Change(TEXT("door_requested"),&R,TEXT("exit; inside threshold"));
             return;
         case Phase::Leaving:

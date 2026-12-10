@@ -46,13 +46,15 @@ private:
         int32 Index=INDEX_NONE, IndoorChoices=0;
         TArray<FVector> Path;
         FString Goal;
+        double NavFootOffset = 0, DoorWaitDeadline = 0, NextPathTry = 0;
+        bool bFootOffsetReady = false;
         double NextChoice = 0, NextOffer = 0, HoldUntil = 0;
         float Lane = 147, Speed = 120;
         bool bWalking = false;
     };
     Resident Pair[2];
     House Houses[2];
-    int32 CurrentCut=INDEX_NONE;
+    int32 CurrentCut=INDEX_NONE, QAFrame=0;
     TWeakObjectPtr<ACameraActor> Camera;
     FString Trace;
     int32 OfferedBy = INDEX_NONE;
@@ -61,6 +63,9 @@ private:
     bool bReady = false, bMap = false, bInspectedMap = false, bViewReady = false;
 
     bool FindCast();
+    bool PlanNav(Resident& R, const FVector& Target);
+    bool TryMoveNav(Resident& R, const FVector& Position);
+    void AbortNav(Resident& R);
     void Think(Resident& R);
     void Step(Resident& R, float Dt);
     void SetMoving(Resident& R, bool bMove);
