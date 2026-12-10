@@ -4,3 +4,9 @@
 /Intermediate/
 /Saved/
 /.vs/
+
+# Le dépôt est public : les imports et cartes générées restent sur le poste.
+/Content/**/*.uasset
+/Content/**/*.umap
+/Content/**/*.uexp
+/Content/**/*.ubulk
