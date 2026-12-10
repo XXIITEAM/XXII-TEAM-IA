@@ -32,10 +32,11 @@ def run():
     if files.does_asset_exist(LEVEL):
         if not lev.load_level(LEVEL):
             raise RuntimeError("La carte existante n'a pas pu être ouverte.")
-        editor.set_level_viewport_camera_info(loc, look)
-        unreal.log("RuePilote existe déjà ; ouverte sans écraser d'édition.")
-        return
-    if not lev.new_level(LEVEL):
+        if any(a.get_actor_label() == "Caméra isométrique" for a in actors.get_all_level_actors()):
+            editor.set_level_viewport_camera_info(loc, look)
+            unreal.log("RuePilote déjà montée ; ouverte sans écraser d'édition.")
+            return
+    elif not lev.new_level(LEVEL):
         raise RuntimeError("Création de RuePilote refusée ou annulée.")
 
     def spawn(cls, label, p, rot=None):
