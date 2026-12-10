@@ -1,0 +1,17 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1.0",
+  "FriendlyName": "Rue Vivante Local Demo",
+  "Description": "Runtime local pour la carte d'essai RueVivante. Aucun connecteur ni journal externe.",
+  "Category": "CivJeannette",
+  "EnabledByDefault": true,
+  "CanContainContent": false,
+  "Modules": [
+    {
+      "Name": "CivRueRuntime",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ]
+}
