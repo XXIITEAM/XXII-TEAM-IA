@@ -1,0 +1,12 @@
+# 06 — Habitant fictif : ouvrir une activité artisanale
+
+**Carte fictive au 10 décembre 2026 :** personne seule sans employé, réparation de vélos, prestation artisanale en BIC, régime micro-social ordinaire sans Acre. Hypothèse : une seule activité de main-d’œuvre et franchise de TVA vérifiée pour le scénario. Aucune inscription et aucune facture réelle.
+
+1. **Création.** Simuler une déclaration d’entreprise individuelle au guichet des formalités, puis un dossier à valider avant de produire un identifiant fictif. Le monde doit distinguer métier déclaré, régime et état de l’immatriculation. Ne générer aucun SIREN réel.
+2. **Facture.** Émettre une pièce fictive de 300 € pour une intervention. En franchise, ne pas ajouter de TVA et appliquer la mention en vigueur à la date d’émission. Le statut micro ne signifie pas automatiquement franchise. Dépense d’atelier hypothétique distincte : 45 €.
+3. **Encaissement.** Facture émise mais non payée : 0 € d’encaissement, 0 € de cotisation sur cette ligne. Si le paiement arrive le mois suivant : 300 € de CA encaissé, 63,60 € de cotisations micro-sociales (taux 21,2 %). Après les 45 € dépensés et cette réserve, reste 191,40 € sur l’ensemble de l’opération, **avant** contribution à la formation, impôt, autres charges et frais éventuels. Ne pas traiter les 45 € comme une déduction de l’assiette micro-sociale.
+4. **Déclaration.** Le monde doit mémoriser le choix de périodicité et les échéances, même si le chiffre d’affaires est nul. Le taux de base dépend de la nature de l’activité ; un encaissement mixte nécessiterait de séparer services et vente.
+
+**Écarts transmis au responsable Entreprises :** le parcours a besoin d’états devis → facture → paiement et de quatre colonnes séparées (facturé, encaissé, charges opérationnelles, prélèvements). Mettre un indicateur distinct pour TVA, Acre, CFP, CFE et impôt ; « non renseigné » n’est pas zéro. Ajouter des tests de paiement sur une période différente, de zéro encaissement et de vente mixte. Ce contrôle est documentaire, pas une recette du moteur.
+
+Sources : [Guichet des formalités de l’INPI](https://procedures.inpi.fr/), [taux et assiette micro-sociale](https://entreprendre.service-public.gouv.fr/vosdroits/F37353), [déclaration et échéances](https://www.service-public.gouv.fr/entreprendre/vosdroits/F36232), [DGFiP, TVA et franchise](https://www.impots.gouv.fr/professionnel/questions/en-tant-que-micro-entrepreneur-puis-je-etre-redevable-de-la-tva).
