@@ -17,8 +17,8 @@ ASSETS = {
 }
 
 def run():
-    if unreal.SystemLibrary.get_project_name() != "CivilisationJeannette":
-        raise RuntimeError("Ce script est réservé à CivilisationJeannette.")
+    if unreal.SystemLibrary.get_project_name() != "CivJeannette":
+        raise RuntimeError("Ce script est réservé à CivJeannette.")
     for name, (_, digest, _) in ASSETS.items():
         path = PROJECT / "SourceAssets" / name
         if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
